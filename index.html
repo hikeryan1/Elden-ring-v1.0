@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Fallen Kingdom • Ravenbrook V3.4.3</title><style>
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Fallen Kingdom • Ravenbrook V3.5</title><style>
 *{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;overflow:hidden;background:#131619;color:#fff3d7;font:15px Georgia,serif}canvas,main,#screen{position:absolute;inset:0}main{pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 47%,#0e090754 100%);text-shadow:0 2px 4px #000,0 0 9px #151111}header{display:flex;justify-content:space-between;padding:3vh 3vw;align-items:flex-start}small{font:600 11px Arial;letter-spacing:2px;text-transform:uppercase;color:#eed6a3}#bars{width:min(26vw,300px);padding-top:7px}.bar{height:10px;background:#191611;border:1px solid #c9ad72;margin:5px 0;box-shadow:0 2px 6px #0009;transform:skew(-16deg)}i{display:block;height:100%;background:linear-gradient(#bb5043,#7e201e)}#sta{background:linear-gradient(#94ad7b,#465e39)}#quest{text-align:right;max-width:35vw;background:linear-gradient(90deg,transparent,#100f10aa);padding:10px 14px;border-right:2px solid #b89a5b}#task{margin:5px 0;font-size:17px}#title{position:absolute;top:18%;width:100%;text-align:center;letter-spacing:7px;font-size:clamp(24px,4vw,55px);transition:opacity 1s}#title div{width:36%;height:1px;background:linear-gradient(90deg,transparent,#ffedbc,transparent);margin:8px auto}footer,#prompt,#line,#enemy{text-align:center;position:absolute;left:50%;transform:translateX(-50%)}footer{width:100%;bottom:2%;font:12px Arial;color:#fff6e1}#prompt,#line{bottom:12%;background:linear-gradient(90deg,transparent,#100f10ed 15%,#100f10ed 85%,transparent);padding:12px 44px;max-width:92vw}#line{bottom:20%;width:min(600px,85%);font-style:italic;font-size:18px}#line:empty,#prompt:empty{display:none}#enemy{width:36%;bottom:6%}button{pointer-events:auto;color:#ffebbe;border:1px solid #ba995b99;background:#171614d9;padding:11px 15px;font:14px Georgia;cursor:pointer}button:hover{background:#685037}#pause{position:absolute;top:4vh;left:49%}#screen{background:#0c0d10b8;display:grid;place-content:center;z-index:4;backdrop-filter:blur(5px)}article{max-width:490px;background:#161715ee;border:1px solid #a7905a;padding:26px;line-height:1.6;max-height:92vh;overflow:auto;touch-action:pan-y}h1{font-weight:400;margin:7px 0;font-size:36px}#screen[hidden]{display:none}#touch,#pad{display:none;position:absolute;bottom:5%;pointer-events:auto}#pad{left:4%;width:128px;height:128px;border:1px solid #fff7;border-radius:50%;background:#12121355}#stick{margin:40px;width:46px;height:46px;border-radius:50%;background:#e2cca5bb}#touch{right:3%;width:172px;text-align:right}#touch button{padding:12px;margin:2px}@media(pointer:coarse),(hover:none){#pad,#touch{display:block}footer{display:none}#prompt{bottom:28%;font-size:13px}#line{bottom:40%}}@media(max-width:660px){#task{font-size:13px}small{font-size:9px}#quest{padding:6px;max-width:40vw}#pause{left:41%}#line{font-size:14px}#prompt{padding:8px;width:60%}}
 </style><style>
 .mob31{position:fixed;transform:translate(-50%,-100%);height:4px;background:#160f0d;border:1px solid #281815;box-shadow:0 1px 3px #0009;pointer-events:none;z-index:1}
@@ -34,7 +34,7 @@ input{font-size:max(16px,1em)}
 <div id=columns><div><svg id=atlas viewBox="-200 -200 400 400"></svg><p>▲ Your position　◇ Shrine　· Gold marks your objective</p><small id=camp31></small><div id=field></div><div id=armory32></div><small id=persist>Progress saves in this browser</small><p>Choose a quest to track it. Visit its golden shrine after finishing the objective. Press E at the well, a roadside fire or a golden shrine to save and refill flasks. The golden arrow points to your objective.</p></div>
 <div><small id=wallet></small><div id=stats30></div><p id=kit></p><small>Quests &amp; destinations</small><div id=list30></div></div></div></div></section>
 <dialog id=bond style="background:#172627;color:#ffe6ae;border:1px solid #bf9e62;padding:28px;text-align:center"><form method=dialog><small>THE FORGOTTEN STEED</small><h2>Name your steed</h2><p>Iona · Give her a name and she’ll answer your call.</p><input id=horseName maxlength=32 style="user-select:text;touch-action:auto;font:18px Georgia;padding:10px"><p><button value=save>Confirm</button> <button value=later>Later</button></p></form></dialog><style>#shop{background:#132122;color:#f4dcac;border:1px solid #ac8954;text-align:center;width:min(90vw,370px)}#stock button,#field button{display:block;width:100%;margin:4px 0}#stock button:disabled{opacity:.48}#season{font-size:12px;color:#ffdb94}</style><dialog id=shop><small>RAVENBROOK · TRADERS</small><h2>Market stall</h2><div id=stock></div><form method=dialog><button>Leave market</button></form></dialog><div id=gallery hidden style="position:fixed;inset:0;z-index:99;text-align:center;touch-action:none;color:#ebd7ab;letter-spacing:3px;padding:3vh;text-shadow:0 2px 5px black"><small>RAVENBROOK　 /　 THE GILDED LION</small><div style="position:absolute;bottom:4%;left:0;width:100%"><button id=zoom35>Detail</button> <button id=turn35>Turn</button> <button id=exit35>Return · C</button></div></div><main>
-<header><div id=bars><small>✦ &nbsp; Knight of the Vale · V3.4.3</small><div class=bar><i id=hp></i></div><div class=bar style="width:80%"><i id=sta></i></div><small id=potions></small><button id=open30>M · Map &amp; stats</button><button id=inspect style="padding:5px;font-size:12px">C · Armor</button><div id=season></div><div id=skills30 style="flex-wrap:wrap"><button hidden id=rideBtn data-k=v>V Ride</button><button hidden id=jumpBtn data-k=" ">Jump</button><button hidden id=sun30 data-k=f></button><button hidden id=dash30 data-k=r></button></div></div><div id=quest><div id=nav31><small id=heading31></small><div id=dial31><div id=needle31>N</div><div id=arrow31>▲</div></div></div><small id=chapter>Ⅰ &nbsp; The Silent Bell</small><div id=task>Speak to Mara at the well</div><small id=range></small></div></header>
+<header><div id=bars><small>✦ &nbsp; Knight of the Vale · V3.5</small><div class=bar><i id=hp></i></div><div class=bar style="width:80%"><i id=sta></i></div><small id=potions></small><button id=open30>M · Map &amp; stats</button><button id=inspect style="padding:5px;font-size:12px">C · Armor</button><div id=season></div><div id=skills30 style="flex-wrap:wrap"><button hidden id=rideBtn data-k=v>V Ride</button><button hidden id=jumpBtn data-k=" ">Jump</button><button hidden id=sun30 data-k=f></button><button hidden id=dash30 data-k=r></button></div></div><div id=quest><div id=nav31><small id=heading31></small><div id=dial31><div id=needle31>N</div><div id=arrow31>▲</div></div></div><small id=chapter>Ⅰ &nbsp; The Silent Bell</small><div id=task>Speak to Mara at the well</div><small id=range></small></div></header>
 <button id=pause>Ⅱ</button><div id=title><small>Fallen Kingdom</small><div></div>Ravenbrook<div></div></div>
 <div id=line></div><div id=prompt></div><div id=enemy hidden><span id=ename>The Hollow Warden</span><div class=bar><i id=ehp></i></div></div>
 <footer>WASD &nbsp; Move　 Shift &nbsp; Run　 Drag / ← → &nbsp; Look　 E &nbsp; Interact　 K &nbsp; Slash　 H Heavy　 I &nbsp; Dodge　 J &nbsp; Block　 O &nbsp; Heal　 Q &nbsp; Follow　 Esc &nbsp; Menu</footer>
@@ -3960,16 +3960,11 @@ return {root,body,arm,blade,shield,cape,limbs}}
 let hero=knight(),foe=knight(true);foe.root.scale.setScalar(1.68);foe.root.position.set(0,0,-14)
 let people=[]
 function villager(x,z,color,name,text){
-let o=group(x,0,z)
-shape(o,new T.CylinderGeometry(.19,.36,1,14),color,0,.67,0,1,1.15,1)
-orb(o,color,0,1.26,0,.289,.296,.216);post(o,brown,0,1,0,.258,.1,.24)
-orb(o,0xbb8663,0,1.596,.036,.164,.21,.173);orb(o,color,0,1.68,-.028,.206,.237,.191)
-for(let s of [-1,1]){orb(o,color,.26*s,1.15,0,.095,.3,.114,0,0,.17*s);orb(o,0xb47f60,.306*s,.88,0,.067,.104,.082);orb(o,black,.063*s,1.62,.198,.015,.012,.018)}
-people.push({x,z,o,name,text});if(people.length>4)obstacle(x,z,.52,.52)}
+ people.push({x,z,o:group(x,0,z),name,text,tint:color})}
 villager(-1.85,1.96,0x3e625c,'Mara','Our bell has gone silent. Both houses with open doors hold an ember. Carry them to the bell tower.')
-villager(3.45,-5,0x795335,'Alden','Wait for the Warden to raise his sword. Roll past him, then strike.')
-villager(-3.4,6,0x563348,'Elsa','Press O to drink a healing flask. The well will refill it.')
-villager(5.9,14,0x475467,'Finn','Look for the gold lanterns on the open doors. The houses face each other.')
+villager(3,-4,0x795335,'Alden','Wait for the Warden to raise his sword. Roll past him, then strike.')
+villager(-2.8,6,0x563348,'Elsa','Press O to drink a healing flask. The well will refill it.')
+villager(5,15,0x475467,'Finn','Look for the gold lanterns on the open doors. The houses face each other.')
 villager(-12,-2,0x675039,'Otto','I remember when the bell rang at every sunrise.')
 for(let s of [-1,1]){
 let x=s*12.7,z=10
@@ -4843,7 +4838,7 @@ post(whistle,gold,0,0,0,.065,.48,.065,0,0,.83)
 orb(whistle,hot,0,0,0,.105,.105,.105)
 for(let s of [-1,1])shape(mark33,cone,hot,0,s*.13,0,.15,.26,.15,s<0?pi:0)
 function trail33(){
- if(!g.trail33||done(7)||g.trail33===3)return [109,1,done(7)?'Rename your steed':'Speak to Iona at East Stables']
+ if(!g.trail33||done(7)||g.trail33===3)return [people[6].x,people[6].z,done(7)?'Rename your steed':'Speak to Iona at East Stables']
  if(g.trail33===1)return [120,50,'Inspect the hoofprints in the pines']
  if(keeper33.hp)return [keeper33.o.position.x,keeper33.o.position.z,'Defeat the Thorn Rider']
  return [120,94,'Take the whistle below Highwatch']
@@ -4852,7 +4847,12 @@ for(let i=0;i<6;i++)orb(S,0x413328,120+(i%2?.24:-.24),.011,48+i*.65,.098,.027,.1
 function quest33(use){
  let [x,z,msg]=trail33()
  if(distance(x,z)>2.45||msg.startsWith('Defeat'))return ''
+ if(!g.trail33||g.trail33===3||done(7)){
+ if(people[6].inside)return 'Iona is indoors · Rest until morning'
+ if(use){people[6].chat=clock+3;g.talk35.Iona=(g.talk35.Iona||0)+1}
+ }
  if(use){
+ 
  if(g.trail33===3||done(7)){name33();return msg}
  g.route34=null;g.hunt=null;g.track=7;g.trail33=(g.trail33||0)+1
  say(['','Iona · My mare fled south. Look for tracks among the pines.','The tracks lead to Highwatch. Recover the silver whistle.','A distant whinny answers. Return to Iona.'][g.trail33],5)
@@ -5116,11 +5116,11 @@ pulse=0;ring30.visible=false
  for(let s of shots31)s.o.removeFromParent();shots31=[]
  for(let m of mobs){m.o.position.set(m.x,0,m.z);m.alert=m.wind=m.back=0;m.o.visible=false;if(m.hp)m.hp=m.life}
  grace31=3
- say('M · Track East Stables to earn a steed',4)}
+ say('Meet the villagers · E to talk · M for markets and rest',4)}
 
 function target(){
  if(!below&&g.route34!=null)return stops[g.route34]
- if(!below&&!quest&&night&&g.hunt==null&&!g.track)return [0,18,'M · Rest until morning to meet Mara']
+ if(!below&&!quest&&(night||people[0].inside)&&g.hunt==null&&!g.track)return [0,18,'M · Rest until morning to meet Mara']
 if(!below&&g.hunt!=null&&!g.found.includes(g.hunt)){let [x,z,n]=loot32[g.hunt];return [x,z,'Find '+n]}
 if(!below&&g.track)return destination(g.track)
 if(below)return !enemyHP?[0,17,'Return to the bell tower']:!fight?[0,10,push<1?'Push open the iron doors':'Enter the vault']:[A.x,A.z,'Defeat the Hollow Warden']
@@ -5142,8 +5142,9 @@ if(enemyHP&&embers.every(e=>e.taken)&&distance(0,-18.5)<2.4){if(use)cellar(true)
 for(let e of embers)if(!e.taken&&distance(e.x,e.z)<1.85){
 if(use){e.taken=true;quest=1;store30();tone(640);tone(960);say(embers.every(b=>b.taken)?'Both embers burn. Enter the cellar beneath the bell tower.':'One ember remains in the house across the street.')}
 return 'Take ember'}
-for(let p of people)if(p.o.visible&&distance(p.x,p.z)<2.15){
-if(use){if(p===people[0]&&!quest){quest=1;store30()}say(p.name+' — '+(p===people[0]&&quest===3?'You brought our village back to life.':p.text),6)}
+let p=people.filter(p=>p.o.visible&&distance(p.x,p.z)<2.15).sort((a,b)=>distance(a.x,a.z)-distance(b.x,b.z))[0]
+if(p){
+if(use){if(p===people[0]&&!quest)quest=1;town35.speak(p)}
 return 'Talk to '+p.name}
 if(distance(0,-18.5)<2.4){
 if(use){if(!embers.every(b=>b.taken)||enemyHP)say('The bell needs two embers and the Warden’s defeat.')
@@ -5301,7 +5302,6 @@ if(flash>0)C.position.x+=sin(clock*80)*flash*.21
 let [a,b,t]=target(),dist=distance(a,b)
 marker.visible=halo.visible=g.route34!=null||!!g.track||quest!==3||g.hunt!=null;marker.position.set(a,2.78+.12*sin(clock*2.9),b);marker.rotation.y=clock*1.6;halo.position.copy(marker.position)
 for(let e of embers){e.gem.visible=e.halo.visible=!e.taken;e.gem.rotation.y=clock*1.5;e.gem.position.y=1.34+.08*sin(clock*3)}
-for(let p of people){p.o.rotation.y=Math.atan2(P.x-p.x,P.z-p.z);p.o.scale.y=1+.006*sin(clock*2+p.x)}
 for(let f of flames){f.l.intensity=12+sin(clock*17)*2;f.f.scale.y=.29+.08*sin(clock*12)}
 for(let o of leaves){o.position.y=(o.position.y+.0);o.rotation.set(clock+o.position.x,clock*1.4,clock);o.position.y=10-((clock*.81+o.id*1.618)%10);o.position.x=11*sin(clock*.17+o.id)}
 bell.rotation.z=.65*sin((clock-bellTime)*4)*Math.exp(-.46*(clock-bellTime))
@@ -5332,12 +5332,8 @@ let strain=0,quiet=0,queuedRoll=false,recoilTime=0,sideHit=0,impactBack=0,dizzy=
 const owns=i=>g.goods.includes(i)
 const market=[['Falcon sabre',55,'Fast blade · 38 damage'],['Brigandine',65,'8% more defense'],['Flask refill',10,'Restore every flask'],['Sunsteel tack',45,'Faster gallop and gold saddle']]
 const stops=[[4,13,'Ravenbrook market'],[112,-1,'Alderwick market'],[60,3,'East Road camp'],[-120,54,'Westwood camp'],[0,149,'Southwood camp']]
-const folk=people.slice(0,4).map((p,i)=>({p,x:p.x,z:p.z,i}))
-function person34(x,z,col){
- let o=people[0].o.clone();S.add(o);o.position.set(x,0,z)
- o.children[0].material=o.children[1].material=new T.MeshStandardMaterial({color:col})
- return o
-}
+const vendors35=[]
+function person34(x,z,col){return group(x,0,z)}
 function add34(x,z,k,name,hp34,boss=false){
  monster(x,z,k,90)
  let m=mobs.at(-1);m.title=name;m.elite=boss;m.life=hp34;m.hp=g.kills.includes(m.id)?0:hp34
@@ -5352,7 +5348,7 @@ function soldier34(m,dark=false){
 const camps34=[]
 stops.forEach(([x,z,n],i)=>{
  if(i<2){
- person34(x,z,0x84382c)
+ vendors35.push(person34(x,z,0x84382c))
  for(let s of [-1,1])post(S,wood,x+s,1.14,z-.6,.06,2.28,.06)
  for(let j=-3;j<=3;j++)box(S,j%2?red:gold,x+j*.34,2.32,z,.345,.09,1.6,.16)
  box(S,wood,x,.65,z+.55,1.96,.79,.52)
@@ -5443,14 +5439,7 @@ function seasons34(dt){
  let axis=m.route,p=m.o.position,d=m[axis]+16*sin(clock*.22+m.id)-p[axis]
  if(Math.abs(d)>.25){p[axis]+=Math.sign(d)*dt*1.9;m.o.rotation.y=axis==='x'?-Math.sign(d)*pi/2:d>0?pi:0}
  }
- for(let {p,x,z,i} of folk){
- let tx=night?(i%2?8:-8):x+sin(clock*.37+i)*1.55,tz=night?10:z+sin(clock*.51+i)*.75
- let d=Math.hypot(tx-p.x,tz-p.z),s=Math.min(1,dt*1.55/(d||1))
- p.x+=(tx-p.x)*s;p.z+=(tz-p.z)*s;p.o.position.set(p.x,d>.1?.035*Math.abs(sin(clock*8)):0,p.z)
- p.o.visible=!night||d>.3
- p.o.rotation.x=!night&&d<.45?.17*Math.abs(sin(clock*2)):0
- if(!night&&d<.45)p.o.children[5].rotation.x=.6+.54*sin(clock*3)
- }
+ town35.tick(dt)
  for(let {o,x,z,i,rabbit} of animals){
  let p=o.position,d=distance(p.x,p.z);o.visible=d<39;if(!o.visible)continue
  let a=d<7?Math.atan2(p.x-P.x,p.z-P.z):Math.atan2(x+3*sin(clock*.4+i)-p.x,z+3*cos(clock*.4+i)-p.z)
@@ -5493,11 +5482,322 @@ $('stock').onclick=e=>{
  gear();store30();tone(634);goods34()
 }
 $('shop').onclose=()=>{paused=false;keys={}}
+// Ravenbrook 3.5 — town life. Local coordinates face +Z.
+function village35(){
+ const residents=[],shops=[],extras=[],props=[],mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.78})
+ const leather=0x543623,hide=0x392822,brass=0xc09851,steel=0x717985,linen=0xd5bc91,ink=0x241c1b
+ const bead=new T.SphereGeometry(1,10,7),pipe=new T.CylinderGeometry(1,1,1,10)
+ const oval=(p,c,...a)=>shape(p,bead,c,...a),rod=(p,c,...a)=>shape(p,pipe,c,...a)
+ // Bake rigid pieces into a single draw per joint, keeping the skeleton mobile.
+ function bake(p){
+ let meshes=p.children.filter(o=>o.isMesh)
+ if(meshes.length<2)return
+ let xyz=[],norm=[],colors=[],indices=[],v=V(),n=new T.Matrix3()
+ for(let mesh of meshes){
+ let geo=mesh.geometry,offset=xyz.length/3,c=mesh.material.color
+ mesh.updateMatrix();n.getNormalMatrix(mesh.matrix)
+ for(let i=0;i<geo.attributes.position.count;i++){
+ v.fromBufferAttribute(geo.attributes.position,i).applyMatrix4(mesh.matrix);xyz.push(v.x,v.y,v.z)
+ v.fromBufferAttribute(geo.attributes.normal,i).applyMatrix3(n).normalize();norm.push(v.x,v.y,v.z)
+ colors.push(c.r,c.g,c.b)
+ }
+ if(geo.index)for(let k of geo.index.array)indices.push(offset+k)
+ else for(let k=0;k<geo.attributes.position.count;k++)indices.push(offset+k)
+ p.remove(mesh)}
+ let geo=new T.BufferGeometry()
+ for(let [key,arr] of [['position',xyz],['normal',norm],['color',colors]])geo.setAttribute(key,new T.Float32BufferAttribute(arr,3))
+ geo.setIndex(indices);p.add(new T.Mesh(geo,mat))
+ }
+ function figure(o,i,role,color){
+ o.clear()
+ const smith=role==='Smith',guard=role==='Guard',elder=role==='Elder',farmer=role==='Farmer',stable=role==='Stablekeeper',trader=role==='Merchant',braid=stable||i===0||i===2
+ let skin=[0xb7805d,0x98654a,0xe1ab83,0xb57651,0xc89979,0x986145,0xc68e69,0x9c674f,0xc69772,0xa5734e][i%10]
+ let hair=elder?0xbeb8aa:[0x42271e,0x392219,0x9a5528,0x614127,0x47372a,0x241b18][i%6]
+ let width=smith?1.2:elder?.91:trader?1.09:guard?1.1:.99
+ let hip=group(0,.85,0,o),torso=group(0,0,0,hip),head=group(0,.635,.012,torso),eyes=group(0,.114,.13,head),jaw=group(0,.05,.126,head)
+ o.scale.set(width,smith?1.09:elder?.96:.96+.025*(i%5),1)
+ let face=braid?.129:.138
+ oval(head,skin,0,.11,0,face,.18,.14)
+ oval(head,skin,0,.047,.036,face*.84,.108,.105)
+ oval(head,skin,0,.092,.136,.022,.044,.031)
+ oval(jaw,0x663e35,0,0,.012,.036,.006,.006)
+ rod(torso,skin,0,.612,0,.079,.122,.08)
+ for(let s of [-1,1]){
+ oval(head,skin,s*face,.088,.005,.023,.043,.026)
+ oval(head,skin,s*.065,.078,.095,.043,.032,.031)
+ oval(eyes,linen,s*.051,0,0,.024,.011,.009)
+ oval(eyes,ink,s*.051,0,.008,.009,.011,.005)
+ box(head,hair,s*.052,.141,.132,.065,.011,.013,0,s*.3,s*.12)
+ for(let j=0;j<5;j++)oval(head,0x8e5743,s*(.044+.011*j),.08+.008*sin(j*3+i),.129-.003*j,.003,.0028,.002)
+ if(elder)for(let j=0;j<3;j++)box(head,0x946d57,s*.081,.088+j*.007,.114,.033,.002,.003,0,s*.58,s*.12)
+ }
+ if(smith){
+ for(let j=0;j<18;j++)oval(head,0x664430,-.06+.018*sin(j*8),.073+.012*cos(j*5),.127,.007,.005,.005)
+ for(let j=0;j<3;j++){box(torso,steel,.2,.063,.076-j*.055,.046,.181,.023,0,0,.21);box(torso,leather,.21,.134,.076-j*.055,.064,.074,.032)}
+ }
+ if(farmer){
+ box(torso,leather,.231,.048,0,.032,.241,.031,0,0,-.2)
+ for(let j=0;j<9;j++)box(torso,steel,.251+.074*sin(.34*j),-.124+.077*cos(.34*j),0,.039,.027,.015,0,0,-.34*j)
+ }
+ if(guard)for(let j=0;j<4;j++)box(head,0x804b3d,-.068+.009*j,.116-.014*j,.126,.007,.014,.005,0,0,.48)
+ if(smith||elder||trader||guard){
+ for(let j=-4;j<=4;j++)oval(head,hair,j*.022,.012,.106-.003*j*j,.026,(elder?.195:smith?.103:.054)-.002*j*j,.043,.17)
+ for(let s of [-1,1])oval(head,hair,s*.03,.059,.152,.039,.014,.016,0,0,-s*.22)
+ }
+ oval(head,hair,0,elder?.185:.201,-.026,.148,elder?.085:.119,.149)
+ for(let j=0;j<14;j++){
+ let a=j*2.4;if(elder&&cos(a)>.12)continue
+ oval(head,hair,.112*sin(a),.166+.064*cos(a),.104*cos(a)-.018,.045,.065+.019*sin(j*4),.052,0,a,.16*sin(j))}
+ if(braid)for(let j=0;j<9;j++)oval(head,j===7?brass:hair,.016*sin(j*3.6),.139-.045*j,-.148-.008*j,.046-.002*j,.048,.046)
+ if(farmer){
+ rod(head,0xad8043,0,.23,0,.264,.028,.258,0,0,-.08);oval(head,0xbc944e,0,.248,0,.16,.12,.16)
+ rod(head,leather,0,.264,0,.16,.027,.16)}
+ if(guard){
+ oval(head,steel,0,.217,-.016,.164,.135,.168)
+ rod(head,0x414850,0,.171,0,.17,.041,.171)
+ box(head,steel,0,.126,.161,.021,.113,.018)
+ for(let s of [-1,1])box(head,steel,s*.144,.091,.025,.034,.152,.12)}
+ let coat=guard?0x40464d:color
+ oval(torso,coat,0,.346,0,.231,.317,.163)
+ shape(torso,new T.CylinderGeometry(.17,.248,.344,16),color,0,.01,0,1,1,.78)
+ for(let j=-7;j<=7;j++){
+ let a=j*.215
+ box(torso,j%3?color:hide,.217*sin(a),-.066+.012*sin(j*7),.177*cos(a),.024,.19+.045*sin(j*4),.014,-.13,a)}
+ rod(torso,leather,0,.127,0,.221,.069,.176)
+ box(torso,brass,0,.13,.18,.079,.056,.016);box(torso,hide,0,.13,.191,.049,.029,.009)
+ box(torso,leather,-.198,.059,.097,.105,.13,.097);box(torso,brass,-.197,.07,.151,.017,.018,.01)
+ for(let j=0;j<6;j++)box(torso,linen,0,.385+j*.023,.169,.039,.004,.005,0,0,j%2?.36:-.36)
+ let cloak=group(0,.555,-.106,torso)
+ for(let j=-6;j<=6;j++){
+ let h=(stable||smith?.34:elder?.96:.62)+.045*sin(j*4+i)
+ box(cloak,j%2?color:coat,j*.038,-h/2,-.066*cos(j*.47),.049,h,.033,.13,0,j*.025)}
+ rod(torso,stable?leather:color,0,.565,0,.18,.071,.16)
+ oval(torso,brass,.107,.55,.138,.025,.024,.013)
+ if(smith||guard||stable||farmer){
+ box(torso,smith?0x44291b:stable?leather:color,0,.333,.167,.263,.374,.032)
+ box(torso,smith?leather:color,0,-.032,.185,.31,.279,.036,-.12)
+ for(let j=0;j<16;j++)box(torso,smith?ink:linen,.116*sin(j*4),-.142+.014*j,.218-.0017*j,.018,.005,.005,0,0,j*.4)
+ if(guard){box(torso,brass,0,.36,.19,.026,.202,.015);box(torso,brass,0,.4,.19,.13,.024,.015)}
+ }
+ if(trader||stable){
+ for(let j=0;j<3;j++){rod(torso,trader?linen:leather,.13+j*.027,.12,.144,.023,.192,.024,.19,0,-.42);rod(torso,brass,.13+j*.027,.124,.145,.025,.019,.026,.19,0,-.42)}
+ }
+ const limbs=[]
+ for(let s of [-1,1]){
+ let thigh=group(.109*s,0,0,hip),shin=group(0,-.392,0,thigh)
+ oval(thigh,hide,0,-.195,0,.101,.256,.109)
+ rod(shin,leather,0,-.178,0,.084,.342,.094)
+ rod(shin,hide,0,-.059,0,.091,.052,.099)
+ oval(shin,hide,0,-.378,.054,.092,.084,.164)
+ for(let j=0;j<3;j++)box(shin,0x876345,0,-.173-.044*j,.089,.098,.009,.008,0,0,j%2?.17:-.17)
+ let arm=group(.237*s,.48,0,torso),fore=group(0,-.305,0,arm),hand=group(0,-.279,0,fore)
+ oval(arm,coat,0,-.124,0,.09,.209,.099)
+ rod(arm,smith?linen:hide,0,-.227,0,.091,.055,.095)
+ if(guard){oval(arm,steel,0,.026,0,.122,.105,.14);for(let j=0;j<5;j++)rod(arm,steel,0,-.07-.026*j,0,.092,.011,.1)}
+ oval(fore,smith||farmer?skin:coat,0,-.119,0,smith?.082:.067,.186,.073)
+ rod(fore,guard?steel:leather,0,-.232,0,.066,.063,.069)
+ oval(hand,stable||guard?hide:skin,0,0,0,.059,.082,.062)
+ oval(hand,stable||guard?leather:skin,-s*.048,.01,.035,.024,.045,.026)
+ limbs.push({arm,fore,hand,thigh,shin,s})}
+ const right=limbs[0].hand,left=limbs[1].hand,tool=group(0,0,0,right)
+ if(smith){rod(tool,leather,0,0,.119,.024,.54,.024,pi/2);box(tool,steel,0,0,.361,.204,.122,.117)}
+ if(guard){
+ box(tool,hide,0,0,0,.041,.045,.34);box(tool,brass,0,0,.14,.29,.038,.038);box(tool,steel,0,0,.57,.067,.034,.875)
+ shape(tool,cone,steel,0,0,1.07,.046,.145,.021,pi/2)
+ rod(left,steel,0,0,.093,.302,.067,.302,pi/2);rod(left,color,0,0,.131,.27,.046,.27,pi/2);oval(left,brass,0,0,.162,.074,.074,.034)}
+ if(stable)box(tool,leather,0,0,.084,.1,.064,.146)
+ if(trader)rod(tool,brass,0,0,.069,.043,.016,.043,pi/2)
+ let basket=group(0,.037,.396,torso)
+ if(farmer){for(let j=0;j<6;j++)rod(basket,j%2?0x987043:0x75522b,0,j*.035,0,.168+j*.01,.04,.153+j*.01)
+ for(let j=0;j<8;j++)oval(basket,j%2?0xb95628:0x7b933e,.12*sin(j*3),.207,.114*cos(j*3),.057,.054,.058)}
+ let staff=group(-.326,0,.24,o)
+ if(elder){rod(staff,leather,0,.69,0,.025,1.38,.025);oval(staff,brass,0,1.39,0,.046,.077,.044)}
+ let parts=[];o.traverse(m=>{if(m.isGroup)parts.push(m)})
+ parts.forEach(bake)
+ return {hip,torso,head,eyes,jaw,cloak,limbs,tool,basket,staff}
+ }
+ const jobs=['Keeper','Guard','Farmer','Farmer','Elder','Smith','Stablekeeper','Merchant','Merchant','Guard']
+ const homes=[[-9,10],[7.2,-10],[-10,10],[9,10],[-7.1,-10],[127.6,10],[112,-10],[7.1,20],[112,10],[127.6,-10]]
+ const names=['Oren','Lysa','Garrick']
+ g.talk35??={}
+ function add(p,i,color){
+ let role=jobs[i],rig=figure(p.o,i,role,color)
+ Object.assign(p,{i,role,rig,work:[p.x,p.z],home:homes[i],phase:i*1.83,mode:'work',path:[],dest:'',think:0,chat:0,cool:0,walking:0})
+ residents.push(p);return p}
+ people.forEach((p,i)=>add(p,i,p.tint))
+ for(let j=0;j<2;j++){
+ let [x,z]=stops[j];shops.push(add({x,z,o:vendors35[j],name:names[j]},7+j,j?0x555937:0x762e33))}
+ let sentry={x:121,z:7,o:group(121,0,7),name:'Garrick',text:'Wolves stalk the pine road. Stay close to the lamps.'}
+ people.push(sentry);add(sentry,9,0x354d62)
+ camps34.forEach((c,i)=>{let npc=c.prisoner.children[0];figure(npc,10+i,'Captive',0x595563);npc.scale.multiplyScalar(.94)})
+ function prop(x,z){let o=group(x,0,z);props.push(o);return o}
+ let forge=prop(117,3.87)
+ rod(forge,hide,0,.36,0,.27,.72,.27);box(forge,steel,0,.8,0,.68,.17,.36)
+ box(forge,ink,0,.93,0,.79,.132,.42)
+ shape(forge,cone,steel,.52,.93,0,.117,.35,.135,0,0,-pi/2)
+ box(forge,0xe26425,-.15,1.012,0,.35,.036,.067)
+ let coal=orb(forge,hot,-.19,1.05,0,.088,.026,.044)
+ let pony=mare.clone();pony.visible=true;pony.position.set(109,0,1.94);pony.rotation.y=-pi/2;pony.scale.setScalar(.93);S.add(pony)
+ pony.traverse(o=>{if(o.material===mats[coat])o.material=mats[leather];if(o.material===mats[mane])o.material=mats[hide]})
+ let horseHead=pony.children[0]
+ let manger=prop(110.82,1.98);box(manger,leather,0,.59,0,.58,.49,1);box(manger,0xb79c43,0,.85,0,.5,.06,.92)
+ for(let p of residents.filter(p=>p.role==='Farmer')){
+ let plot=prop(p.x,p.z+.99)
+ box(plot,0x583c2b,0,.031,0,1.6,.093,.96)
+ for(let j=0;j<18;j++)shape(plot,cone,j%2?0x7a8a42:0x8b9b4a,j%6*.26-.64,.24,Math.floor(j/6)*.28-.3,.105,.42,.103,.1,0,j*.2)
+ bake(plot)}
+ let bench=prop(-3,2.77)
+ box(bench,leather,0,.45,0,1.88,.117,.465)
+ for(let s of [-1,1])box(bench,hide,s*.72,.228,0,.13,.46,.31)
+ const lights=[]
+ for(let [x,z] of [[-3.98,2.77],[3,13],[116,3.85],[108,1]]){
+ let post35=prop(x,z);rod(post35,hide,0,1,0,.046,2,.046)
+ let flame=box(post35,hot,0,2,0,.154,.276,.154)
+ shape(post35,cone,ink,0,2.22,0,.19,.19,.19)
+ lights.push(flame)}
+ // Half-metre route grid, bounded to each settlement.
+ function pathTo(p,tx,tz){
+ let cx=p.work[0]>80?120:0,unit=.5
+ let key=(x,z)=>(x+36)*100+z+36
+ let sx=Math.round((p.x-cx)*2),sz=Math.round(p.z*2)
+ let queue=[{x:sx,z:sz,prev:null}],seen=new Set([key(sx,sz)]),best=null,score=Infinity
+ for(let j=0;j<queue.length;j++){
+ let q=queue[j],d=Math.hypot(cx+q.x*unit-tx,q.z*unit-tz)
+ if(d<score){score=d;best=q}
+ if(d<.36)break
+ for(let [u,v] of [[1,0],[-1,0],[0,1],[0,-1]]){
+ let x=q.x+u,z=q.z+v,k=key(x,z)
+ if(Math.abs(x)>32||z< -31||z>48||seen.has(k))continue
+ seen.add(k)
+ if(blockedWild(cx+x*unit,z*unit,.27))continue
+ queue.push({x,z,prev:q})
+ }}
+ let route=[]
+ for(let q=best;q?.prev;q=q.prev)route.push([cx+q.x*unit,q.z*unit])
+ return route.reverse()
+ }
+ function choose(p){
+ let h=g.time34%24,storm=Math.floor(g.time34/3)%6===3,guard=p.role==='Guard',eastern=p.work[0]>80
+ let threat=null,range=guard?14:9
+ for(let m of mobs){
+ if(!m.hp||m===keeper33&&!(g.trail33>=2))continue
+ let pos=m.o.position,d=Math.hypot(pos.x-p.x,pos.z-p.z)
+ if(d<range&&(clear31(p.x,p.z,pos.x,pos.z)||(!guard&&residents.some(a=>a.role==='Guard'&&a.threat===m&&Math.hypot(a.x-p.x,a.z-p.z)<12)))){range=d;threat=m}}
+ p.threat=threat
+ let mode='work',dest=p.work
+ if(threat&&guard){p.searchUntil=clock+4;p.lastSeen=[threat.o.position.x,threat.o.position.z]}
+ if(threat){mode=guard?'fight':'flee';dest=guard?[threat.o.position.x,threat.o.position.z]:p.home}
+ else if(guard&&clock<p.searchUntil){mode='search';dest=p.lastSeen}
+ else if(guard){
+ let routes=eastern?[[121,7],[121,19],[120,1],[120,-12]]:[[3,-4],[3,10],[3,19],[-3,19],[-3,-9]]
+ mode='patrol';dest=routes[Math.floor(clock/11)%routes.length]
+ }else if(night||storm){mode=night?'sleep':'shelter';dest=p.home}
+ else if((p.i===0||p.i===4)&&h>=12&&h<14){mode='talk';dest=p.i===0?[-2.5,2.5]:[-3.5,2.5]}
+ else if(p.role==='Farmer'&&h>14&&h<16){mode='deliver';dest=p.i===2?[-2,12]:[4,11]}
+ else if(h>=18&&p.i===0){mode='lamp';dest=[-3.5,3]}
+ else if(p.i===4){mode='wander';dest=clock%26<13?[-5,-2]:[-10,-2]}
+ p.mode=mode
+ let id=mode+':'+dest.map(Math.round).join()
+ if(id!==p.dest){p.dest=id;p.path=pathTo(p,...dest)}
+ }
+ function animate(p,dt){
+ let {o,rig:r,role,mode,i}=p,t=clock+p.phase,d=distance(p.x,p.z)
+ let walking=p.walking,work=mode==='work'&&!walking,panic=mode==='flee',sit=mode==='talk'&&!walking,combat=mode==='fight',talk=p.chat>clock||sit
+ let wave=sin(t*3),cycle=sin(p.phase),smith=role==='Smith',farm=role==='Farmer',guard=role==='Guard',elder=role==='Elder'
+ let wipe=work&&smith&&t%10>8,hammer=work&&smith&&!wipe,stroke=(1-cos(t*4.6))*.5
+ let cough=elder&&t%16<1.1?Math.abs(sin(t*10)):0
+ let desired=p.dir??0
+ if(!walking&&work)desired=0
+ if(mode==='lamp'&&!walking)desired=-1.8
+ if(mode==='search'&&!walking)desired+=sin(clock*4)
+ if(!walking&&sit)desired=i===0?-.72:.72
+ if(combat&&p.threat)desired=Math.atan2(p.threat.o.position.x-p.x,p.threat.o.position.z-p.z)
+ if(d<2.6&&!combat&&!panic&&!walking&&!smith&&role!=='Stablekeeper')desired=Math.atan2(P.x-p.x,P.z-p.z)
+ o.rotation.y+=Math.atan2(sin(desired-o.rotation.y),cos(desired-o.rotation.y))*Math.min(1,dt*7)
+ let yaw=Math.atan2(P.x-p.x,P.z-p.z)-o.rotation.y
+ r.head.rotation.y=d<4&&!combat?clamp(Math.atan2(sin(yaw),cos(yaw)),-.63,.63):.11*sin(t*.88)
+ r.head.rotation.x=.029*wave+(work&&(smith||farm||role==='Merchant')?.22:0)+cough*.24
+ r.eyes.scale.y=t%3.68<.135?.08:1
+ r.jaw.position.y=.05-(talk?.013*Math.abs(sin(t*12)):0)
+ r.hip.position.y=(sit?.49:.85)+walking*.041*Math.abs(cycle)+.005*sin(t*2.3)
+ r.torso.rotation.x=(elder?.18:0)+(panic?.26:0)+(hammer?.19*stroke:0)+(farm&&work?.62+.22*wave:0)+cough*.21
+ r.cloak.rotation.x=-.21-.28*walking-.064*sin(t*3)
+ r.cloak.rotation.z=.055*sin(t*2.1)
+ r.basket.visible=mode==='deliver'
+ r.staff.rotation.x=elder?.06*cycle*walking:0
+ for(let {s,arm,fore,thigh,shin,hand} of r.limbs){
+ thigh.rotation.x=sit?-1.5:.59*s*cycle*walking
+ shin.rotation.x=sit?1.49:.71*Math.max(0,-s*cycle)*walking
+ arm.rotation.z=s*.125;arm.rotation.x=-.55*s*cycle*walking;fore.rotation.x=-.19-.31*walking;hand.rotation.x=0
+ if(guard){
+ let draw=clamp((p.draw||0)+(combat?dt:-dt)*3.2,0,1)
+ if(s<0)p.draw=draw
+ arm.rotation.x=s<0?.19+draw*(-1.4+sin(t*5)*.73):-.54;fore.rotation.x=-.42;r.tool.rotation.x=1.76-2.42*draw
+ }
+ if(hammer&&s<0){arm.rotation.x=-1.66+1.59*stroke;fore.rotation.x=-.74;hand.rotation.x=.7;coal.scale.y=.027+.06*stroke**14}
+ if(wipe&&s>0){arm.rotation.x=-1.43;fore.rotation.x=-1.65;arm.rotation.z=-.52}
+ if(work&&role==='Stablekeeper'){arm.rotation.x=-1.1+.34*wave;fore.rotation.x=-.4;horseHead.rotation.x=-.26+.21*sin(t*1.6)}
+ if(work&&role==='Merchant'){arm.rotation.x=-.58+.26*s*wave;fore.rotation.x=-1.19+.22*wave}
+ if(farm&&work)arm.rotation.x=-.49-.32*s*wave
+ if(mode==='deliver'){arm.rotation.x=-.39;fore.rotation.x=-1.15;arm.rotation.z=-s*.14}
+ if(elder&&s<0){arm.rotation.x=-.32;fore.rotation.x=-.37}
+ if((talk||cough)&&s>0){arm.rotation.x=-.62-.22*wave;fore.rotation.x=-1.14-cough*.72}
+ if(mode==='lamp'&&!walking&&s<0)arm.rotation.x=-2.45
+ if(!walking&&!talk&&t%19>17.4&&s>0&&mode==='wander'){arm.rotation.x=-1.6;fore.rotation.x=-1.64;arm.rotation.z=-.38}
+ }
+ }
+ function tick(dt){
+ let h=g.time34%24
+ for(let flame of lights)flame.visible=h>=18.35||h<6
+ for(let o of props)o.visible=distance(o.position.x,o.position.z)<40
+ pony.visible=distance(109,2)<38
+ for(let p of residents){
+ p.think-=dt;p.cool-=dt
+ if(p.think<=0){choose(p);p.think=.37+.013*p.i}
+ let pos=p.threat?.o.position,near=pos&&Math.hypot(pos.x-p.x,pos.z-p.z)<1.94
+ let walking=false
+ if(p.path.length&&!(near&&p.mode==='fight')&&!(p.chat>clock&&!p.threat)){
+ let [x,z]=p.path[0],dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz)
+ let speed=p.threat?3.65:p.role==='Elder'?.92:1.56,f=Math.min(1,dt*speed/(d||1))
+ if(!blockedWild(p.x+dx*f,p.z+dz*f,.225)){p.x+=dx*f;p.z+=dz*f;p.dir=Math.atan2(dx,dz);walking=true;p.phase+=dt*speed*4.45}
+ else{p.path=[];p.dest=''}
+ if(f===1||d<.01)p.path.shift()
+ }
+ if(p.mode==='fight'&&near&&p.cool<=0&&p.threat.hp&&clear31(p.x,p.z,pos.x,pos.z)){
+ let m=p.threat;p.cool=1.24
+ if(!m.elite&&m!==keeper33){m.hp=Math.max(m.q?1:0,m.hp-24);m.flinch=.16;if(!m.hp){m.o.visible=false;m.resp=65}}
+ }
+ p.walking=Number(walking)
+ p.inside=!p.path.length&&['sleep','shelter','flee'].includes(p.mode)
+ p.o.position.set(p.x,0,p.z);p.o.visible=!p.inside&&distance(p.x,p.z)<32
+ if(p.o.visible)animate(p,dt)
+ }}
+ function speak(p){
+ p.chat=clock+3.8
+ let seen=g.talk35[p.name]||0;g.talk35[p.name]=seen+1
+ let msg=p.text
+ if(p.mode==='flee')msg='Run! Get inside before they reach us!'
+ else if(p.mode==='fight')msg='Stay behind me!'
+ else if(p.name==='Mara'&&quest===3)msg='The bell rings again. I can finally sleep through the night.'
+ else if(p.name==='Bren'&&done(3))msg='That blade carries my mark. Keep its edge clean.'
+ else if(p.name==='Otto'&&g.veyr)msg='The midnight hoofbeats have stopped. I know what you did.'
+ else if(p.role==='Guard'&&g.rescued.length)msg='You brought '+g.rescued.length+' of our people home. We owe you.'
+ else if(seen&&p.name==='Elsa')msg='Back again? The well is still sweet. Fill your flasks.'
+ else if(seen&&p.name==='Finn')msg='I saved a basket for market. Look for Oren by the south road.'
+ else if(seen&&p.name==='Mara')msg='You remember the two lit doorways? Bring their embers to the tower.'
+ store30();say(p.name+' · '+p.role+' — '+msg,5)}
+ return {tick,speak,shops,residents}
+}
+const town35=village35()
+
 function event34(use){
  for(let [i,[x,z,n]] of stops.entries()){
  if(distance(x,z)>2.4)continue
  if(i<2){
- if(use){g.route34=null;store30();keys={};jx=jz=0;paused=true;goods34();$('shop').showModal()}
+ if(people.some(p=>p.o.visible&&distance(p.x,p.z)<Math.min(2.1,distance(x,z))))continue
+ if(town35.shops[i].path.length&&town35.shops[i].mode==='work')return 'The merchant is on the way'
+ if(town35.shops[i].inside||town35.shops[i].mode!=='work')return 'Market closed · Return in fair daylight'
+ if(use){let trader=town35.shops[i];trader.chat=clock+3;g.talk35[trader.name]=(g.talk35[trader.name]||0)+1;$('shop').querySelector?.('h2')?.replaceChildren(trader.name+(g.talk35[trader.name]>1?' · Welcome back':' · Market stall'));g.route34=null;store30();keys={};jx=jz=0;paused=true;goods34();$('shop').showModal()}
  return 'Trade · '+n}
  if(g.rescued.includes(i))continue
  let c=camps34[i-2]
@@ -5514,10 +5814,10 @@ function stagger34(dt){
  if(!dizzy&&queuedRoll){queuedRoll=false;press('i');keys.i=0}
 }
 function field34(){
- $('field').innerHTML='<p>Trade & rescue · '+g.rescued.length+'/3 freed</p>'+stops.map(([x,z,n],i)=>'<button data-stop="'+i+'">'+(g.rescued.includes(i)?'✓ ':'')+n+'</button>').join('')+'<p>'+(g.veyr?'Sir Veyr defeated · Nightfall unlocked':'After dark, leave Ravenbrook to face Sir Veyr.')+'</p><button id="wait34">Rest until '+(night?'morning':'night')+'</button>'
+ $('field').innerHTML='<p>Trade & rescue · '+g.rescued.length+'/3 freed</p>'+stops.map(([x,z,n],i)=>'<button data-stop="'+i+'">'+(g.rescued.includes(i)?'✓ ':'')+n+'</button>').join('')+'<p>'+(g.veyr?'Sir Veyr defeated · Nightfall unlocked':'After dark, leave Ravenbrook to face Sir Veyr.')+'</p><button id="wait34">Rest until '+(night||Math.floor(g.time34/3)%6===3?'morning':'night')+'</button>'
  $('wait34').onclick=()=>{
  if(below||mobs.some(m=>m.hp&&distance(m.o.position.x,m.o.position.z)<14)){$('wait34').textContent='Move away from enemies first';return}
- g.time34+=((night?7:20)-g.time34%24+24)%24;store30();menu30()}
+ g.time34+=((night||Math.floor(g.time34/3)%6===3?7:20)-g.time34%24+24)%24;store30();menu30()}
 }
 $('field').onclick=e=>{
  if(e.target.dataset.stop==null)return
