@@ -68,7 +68,7 @@ input{font-size:max(16px,1em)}
 #pack60 button:hover,#pack60 .worn{background:#564526;border-color:#e8c381}#pack60 small,#pack60 span{display:block;color:#c1d6d4;font:13px system-ui;letter-spacing:0;margin:5px 0}
 #pack60 h3{font:21px Georgia;color:#efcd8b;margin:19px 0 7px}#pack60 .rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:7px}#pack60 p{font:15px/1.5 system-ui;color:#e2e4d6}
 </style>
-<link rel="stylesheet" href="vale62.css"><link rel="stylesheet" href="satchel63.css"><script src="satchel66.js"></script><style>.cols63 img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 4px #000a)}.cols63 aside img{width:min(26vh,80%);margin:auto;background:radial-gradient(#b89d622b,transparent 70%)}@media(max-width:590px){.cols63 aside img{width:25%;float:right}}</style><link rel="stylesheet" href="touch65.css"><section id=pack60 hidden><article><nav><button data-tab="Inventory">Inventory</button><button data-tab="Equipment">Equipment</button><button data-tab="Close" style="margin-left:auto">Close ×</button></nav><div id=body60></div></article></section>
+<link rel="stylesheet" href="vale62.css"><link rel="stylesheet" href="satchel63.css"><script src="vale67.js"></script><script src="satchel66.js"></script><style>.cols63 img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 4px #000a)}.cols63 aside img{width:min(26vh,80%);margin:auto;background:radial-gradient(#b89d622b,transparent 70%)}@media(max-width:590px){.cols63 aside img{width:25%;float:right}}</style><link rel="stylesheet" href="touch65.css"><section id=pack60 hidden><article><nav><button data-tab="Inventory">Inventory</button><button data-tab="Equipment">Equipment</button><button data-tab="Close" style="margin-left:auto">Close ×</button></nav><div id=body60></div></article></section>
 <section hidden id=journal><div id=book><button id=close30 style="float:right">Return · M</button>
 <div id=mapOnly38><small>RAVENBROOK</small><h2>The Outer Vale</h2>
 <button id=zoom39>Local</button><svg id=atlas viewBox="-200 -200 400 400"></svg><p>▲ You　◇ Shrine　◆ Grace　◎ Destination · Tap a region or local shrine to track it</p></div>
@@ -3811,9 +3811,12 @@ let stone=surface('stone',0xa39e91,16,8),wood=surface('wood',0x67442d,1,9),slate
 let rust=slate.clone();rust.color.setHex(0x95533b)
 const cube=new T.BoxGeometry(),cyl=new T.CylinderGeometry(1,1,1,12),ball=new T.SphereGeometry(1,16,12),rock=new T.DodecahedronGeometry(1),cone=new T.ConeGeometry(1,1,9),mats={},batches=new Map(),walls=[],flames=[],trees=[]
 let gold=new T.MeshStandardMaterial({color:0xcb9a49,metalness:.69,roughness:.34}),iron=new T.MeshStandardMaterial({color:0x556476,metalness:.78,roughness:.34}),black=0x241f1c,brown=0x573824,red=0x812d25,light=new T.MeshBasicMaterial({color:0xffbc57}),hot=new T.MeshBasicMaterial({color:0xffea9f})
+const craft=craft67()
 function group(x=0,y=0,z=0,parent=S){let o=new T.Group();o.position.set(x,y,z);parent.add(o);return o}
 function shape(p,g,m,x,y,z,w,h,d,rx=0,ry=0,rz=0){
+g=craft.form(p,g,m,w,h,d)
 if(!m.isMaterial)m=mats[m]??=new T.MeshStandardMaterial({color:m})
+craft.finish(m,g)
 let o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz,'YXZ');o.scale.set(w,h,d);o.castShadow=o.receiveShadow=true
 if(p)p.add(o);else{let k=g.id+'-'+m.id;if(!batches.has(k))batches.set(k,[]);batches.get(k).push(o)}return o}
 const box=(p,...a)=>shape(p,cube,...a),orb=(p,...a)=>shape(p,ball,...a),post=(p,...a)=>shape(p,cyl,...a)
@@ -3923,8 +3926,8 @@ let x=s*(27+rnd()*48),z=rnd()*140-70,h=8+rnd()*22
 post(null,brown,x,h*.35,z,.35,h*.7,.35)
 for(let a=0;a<5;a++)shape(null,cone,0x263f32,x,h*(.4+a*.11),z,4-a*.6,h*.42,4-a*.6)}}
 function barrel(x,z){
-obstacle(x,z,.72,.72);post(null,wood,x,.48,z,.43,.93,.43)
-for(let y of [.09,.31,.76,.91])post(null,black,x,y,z,.446,.058,.446)}
+obstacle(x,z,.72,.72);shape(null,craft.cask,wood,x,.48,z,.43,.93,.43)
+for(let y of [.09,.31,.76,.91])post(null,iron,x,y,z,.443-.12*(y-.5)**2,.048,.443-.12*(y-.5)**2)}
 for(let j of [-20,-10,10,20])for(let a of [-1,1])for(let k=0;k<3;k++)barrel(a*(6.87-k*.59),j+2.9+.45*(k%2))
 for(let s of [-1,1]){
 let z=s===1?-6:6,x=s*5
@@ -4195,7 +4198,7 @@ rgb.push(c.r,c.g,c.b)
 if(i*j)ix.push(k-26,k-1,k,k-26,k,k-25)}
 let geo=new T.BufferGeometry()
 geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3));geo.setIndex(ix);geo.computeVertexNormals()
-let o=new T.Mesh(geo,landMat39);o.receiveShadow=true;S.add(o);return o}
+craft.land(geo,landMat39);let o=new T.Mesh(geo,landMat39);o.receiveShadow=true;S.add(o);return o}
 for(let a=-10;a<=10;a++)for(let b=-10;b<=10;b++){
 if(Math.max(Math.abs(a),Math.abs(b))<2)continue
 let x=96*a,z=96*b
@@ -4319,6 +4322,7 @@ if(tall){window56(s*1.36,4.13,2,s,true);window56(s*2.5,4.13,-.6,s,false)}
 }
 if(tall)add(wood,0,3.02,0,5.27,.25,4.29)
 add(wood,0,1.2,2.09,1.34,2.4,.16)
+for(let k=-4;k<=4;k++)detail(stone,.88*sin(k*.35),2.39+.53*cos(k*.35),2.19,.29,.25,.25,-k*.35)
 detail(wood,0,2.44,2.15,1.7,.2,.29)
 for(let i=-2;i<=2;i++)detail(trim,i*.24,1.17,2.19,.226,2.23,.06)
 for(let y of [.42,1.91])detail(iron,-.29,y,2.24,.63,.09,.06)
@@ -5545,7 +5549,7 @@ const root=new T.Group(),body=group(0,0,0,root),fur=0x50463e,mane=0x302e2b,cream
 function bone(parent,x,y,z,name){let o=group(x,y,z,parent);o.name=name;return o}
 function rod(p,m,a,b,r,t){let u=V(...a),v=V(...b),o=shape(p,new T.CylinderGeometry(t,r,u.distanceTo(v),8),m,...u.clone().lerp(v,.5).toArray(),1,1,1);o.quaternion.setFromUnitVectors(V(0,1,0),v.sub(u).normalize());return o}
 if(k===0){
-orb(body,fur,0,.78,.14,.265,.30,.69);orb(body,mane,0,.83,-.32,.31,.41,.4)
+shape(body,craft.wolf,fur,0,.81,0,1,1,1,pi/2)
 orb(body,cream,0,.78,-.54,.227,.32,.21)
 let skull=bone(body,0,.976,-.645,'head')
 orb(skull,fur,0,.05,-.09,.225,.236,.29);rod(skull,fur,[0,.022,-.189],[0,-.06,-.51],.164,.086)
@@ -5575,7 +5579,7 @@ orb(h,mane,0,-.31,-b-.04,.077,.062,.121)}
 let hood=bone(body,0,1.88,0,'head')
 orb(hood,0x252336,0,0,0,.315,.377,.31);orb(hood,black,0,-.026,-.134,.246,.316,.24)
 for(let s of [-1,1])orb(hood,ice31,s*.083,0,-.36,.056,.017,.018)
-rod(body,0x343044,[0,.56,0],[0,1.57,0],.33,.39)
+shape(body,craft.shroud,0x343044,0,1.08,0,1,1,1)
 for(let j=0;j<14;j++){let a=j*pi/7,l=bone(body,.283*sin(a),1.38,.276*cos(a),'rag'+j)
 rod(l,j%2?0x27233c:0x413450,[0,0,0],[.23*sin(a),-1.09-.22*cos(j*8),.23*cos(a)+.2],.135,.004)}
 for(let s of [-1,1]){
@@ -5602,7 +5606,7 @@ for(let j=-1;j<=1;j++)box(a,iron,s*.18+j*.146,-1.24,-.34,.127,.24,.117)
 post(a,gold,s*.18,-1.067,-.062,.288,.046,.322)
 for(let j=0;j<3;j++)rod(a,obsidian31,[s*.14,.21,j*.18-.18],[s*.29,.56,j*.21-.18],.098,.002)}
 }else{
-orb(body,obsidian31,0,.554,.31,.434,.39,.606);orb(body,0x391d22,0,.47,-.33,.338,.26,.36)
+shape(body,craft.shell67,obsidian31,0,.554,.31,1,1,1,pi/2);orb(body,0x391d22,0,.47,-.33,.338,.26,.36)
 for(let s of [-1,1]){
 for(let j=0;j<3;j++){orb(body,ember31,s*(.054+j*.065),.52+j*.024,-.683+j*.032,.04,.039,.044)
 orb(body,red,s*.19,.87-j*.049,.26+j*.15,.085,.045,.125)}
@@ -5640,8 +5644,7 @@ keeper33.o.scale.setScalar(1.18);bossModel50(keeper33,8,0x9fb75b)
 for(let s of [-1,1])shape(keeper33.body,cone,hot,s*.31,2.2,0,.12,.65,.12,0,0,-s*.44)
 let safe33=null,riding=false,air=0,vy33=0,beat33=0
 const mare=group(),coat=0x334861,mane=0x83e4e1,tack=0x563933,legs33=[],neck33=group(0,1.34,-.56,mare),tail33=group(0,1.36,.8,mare)
-orb(mare,coat,0,1.2,0,.405,.41,.94)
-orb(mare,coat,0,1.23,.56,.414,.43,.48)
+shape(mare,craft.horse,coat,0,1.21,0,1,1,1,pi/2)
 orb(mare,0x175259,0,1.48,.1,.444,.19,.49)
 orb(mare,tack,0,1.59,.06,.36,.1,.4)
 orb(neck33,coat,0,.32,-.19,.26,.59,.3,-.52)
@@ -5652,6 +5655,8 @@ for(let i=0;i<7;i++)orb(neck33,mane,0,.84-i*.11,-.25+i*.076,.105,.18,.116,.5)
 for(let s of [-1,1]){
 shape(neck33,cone,coat,s*.135,1,-.38,.078,.31,.09,0,0,-s*.23)
 orb(neck33,hot,s*.205,.77,-.57,.032,.043,.05)
+orb(neck33,black,s*.088,.59,-.977,.034,.021,.011)
+limb62(neck33,tack,[.19*s,.64,-.68],[.21*s,.84,-.37],.019)
 for(let j of [-1,1]){
 let a=group(.23*s,1.22,j*.57,mare),b=group(0,-.58,0,a)
 orb(a,coat,0,-.22,0,.167,.402,.212)
@@ -6243,7 +6248,7 @@ let starter=bag60.suit==='wrap'
 hero.shield.visible=!starter||shield||guard>.05||cast37?.i===22||bag60.guard!=='kite'
 if(hero.blade.parent)hero.blade.visible=!starter||!!bag60.extra||blade()!==0||atk>0||shield||!!cast37
 }
-groundActors39();glint52();terrain39();sky.position.copy(P);sun.target.position.copy(P);sun.position.set(P.x-34,P.y+41,P.z-24);flames38(clock);hud37();skyTick34()
+groundActors39();glint52();terrain39();craft.meadow();sky.position.copy(P);sun.target.position.copy(P);sun.position.set(P.x-34,P.y+41,P.z-24);flames38(clock);hud37();skyTick34()
 let [mx,mz]=trail33()
 mark33.visible=!below&&!g.track&&!g.trail33&&distance(109,1)<22
 mark33.position.set(mx,2.5+.14*sin(clock*3),mz)
@@ -6255,7 +6260,7 @@ if(riding)$('jumpBtn').textContent='Jump'
 if(riding&&!dizzy)$('season').textContent+=velocity>10?' · H Charge':' · K Slash'
 
 chests32.forEach(({lid,gem,shine},i)=>{gem.visible=shine.visible=!g.found.includes(i);gem.rotation.y=clock*2;gem.position.y=1.19+.08*sin(clock*3);if(!gem.visible)lid.rotation.x=Math.max(-1.78,lid.rotation.x-.09)})
-if(!below)for(let {x,z,o,near} of terrainChunks)o.visible=(P.x-x)**2+(P.z-z)**2<(near?(high?123:92):high?1800:1500)**2
+if(!below)for(let {x,z,o,near} of terrainChunks){let d=(P.x-x)**2+(P.z-z)**2;o.visible=d<(near?(high?123:92):high?1800:1500)**2;o.castShadow=d<76**2;craft.range(o,d)}
 let duel=below&&fight&&enemyHP>0, d=4.55,dx=sin(cam),dz=-cos(cam)
 for(let i=.16;i<4.55;i+=.12)if(blocked(P.x-dx*i,P.z-dz*i,.12,2)){d=Math.max(.23,i-.18);break}
 let inside=!below&&Math.abs(P.x)>7.35&&Math.abs(P.x)<15.1&&Math.abs(P.z-10)<3.95
@@ -6461,14 +6466,14 @@ mesh.updateMatrix();n.getNormalMatrix(mesh.matrix)
 for(let i=0;i<geo.attributes.position.count;i++){
 v.fromBufferAttribute(geo.attributes.position,i).applyMatrix4(mesh.matrix);xyz.push(v.x,v.y,v.z)
 v.fromBufferAttribute(geo.attributes.normal,i).applyMatrix3(n).normalize();norm.push(v.x,v.y,v.z)
-colors.push(c.r,c.g,c.b)
+let shade=.92+.08*v.y+.033*sin(v.x*143+v.y*264);colors.push(c.r*shade,c.g*shade,c.b*shade)
 }
 if(geo.index)for(let k of geo.index.array)indices.push(offset+k)
 else for(let k=0;k<geo.attributes.position.count;k++)indices.push(offset+k)
 p.remove(mesh)}
 let geo=new T.BufferGeometry()
 for(let [key,arr] of [['position',xyz],['normal',norm],['color',colors]])geo.setAttribute(key,new T.Float32BufferAttribute(arr,3))
-geo.setIndex(indices);p.add(new T.Mesh(geo,mat))
+geo.setIndex(indices);let part=new T.Mesh(geo,mat);part.castShadow=part.receiveShadow=true;p.add(part)
 }
 function figure(o,i,role,color){
 o.clear()
@@ -6479,8 +6484,7 @@ let width=smith?1.2:elder?.91:trader?1.09:guard?1.1:.99
 let hip=group(0,.85,0,o),torso=group(0,0,0,hip),head=group(0,.635,.012,torso),eyes=group(0,.114,.13,head),jaw=group(0,.05,.126,head)
 o.scale.set(width,smith?1.09:elder?.96:.96+.025*(i%5),1)
 let face=braid?.129:.138
-oval(head,skin,0,.11,0,face,.18,.14)
-oval(head,skin,0,.047,.036,face*.84,.108,.105)
+shape(head,craft.head,skin,0,.11,0,face,1,.14)
 oval(head,skin,0,.092,.136,.022,.044,.031)
 oval(jaw,0x663e35,0,0,.012,.036,.006,.006)
 rod(torso,skin,0,.612,0,.079,.122,.08)
@@ -6520,19 +6524,13 @@ rod(head,0x414850,0,.171,0,.17,.041,.171)
 box(head,steel,0,.126,.161,.021,.113,.018)
 for(let s of [-1,1])box(head,steel,s*.144,.091,.025,.034,.152,.12)}
 let coat=guard?0x40464d:color
-oval(torso,coat,0,.346,0,.231,.317,.163)
-shape(torso,new T.CylinderGeometry(.17,.248,.344,16),color,0,.01,0,1,1,.78)
-for(let j=-7;j<=7;j++){
-let a=j*.215
-box(torso,j%3?color:hide,.217*sin(a),-.066+.012*sin(j*7),.177*cos(a),.024,.19+.045*sin(j*4),.014,-.13,a)}
+shape(torso,craft.tunic,coat,0,0,0,1,1,1)
 rod(torso,leather,0,.127,0,.221,.069,.176)
 box(torso,brass,0,.13,.18,.079,.056,.016);box(torso,hide,0,.13,.191,.049,.029,.009)
 box(torso,leather,-.198,.059,.097,.105,.13,.097);box(torso,brass,-.197,.07,.151,.017,.018,.01)
 for(let j=0;j<6;j++)box(torso,linen,0,.385+j*.023,.169,.039,.004,.005,0,0,j%2?.36:-.36)
 let cloak=group(0,.555,-.106,torso)
-for(let j=-6;j<=6;j++){
-let h=(stable||smith?.34:elder?.96:.62)+.045*sin(j*4+i)
-box(cloak,j%2?color:coat,j*.038,-h/2,-.066*cos(j*.47),.049,h,.033,.13,0,j*.025)}
+drape67(cloak,coat,stable||smith?.34:elder?.96:.62)
 rod(torso,stable?leather:color,0,.565,0,.18,.071,.16)
 oval(torso,brass,.107,.55,.138,.025,.024,.013)
 if(smith||guard||stable||farmer){
@@ -7768,16 +7766,16 @@ if(!o.isMesh)continue
 o.updateMatrix()
 let geo=o.geometry,idx=geo.index,p=geo.attributes.position,n=geo.attributes.normal
 let list=batches.get(o.material)
-if(!list)batches.set(o.material,list={v:[],n:[],i:[]})
+if(!list)batches.set(o.material,list={v:[],n:[],i:[],uv:[]})
 let normal=new T.Matrix3().getNormalMatrix(o.matrix),base=list.v.length/3,v=V()
 for(let j=0;j<p.count;j++){
-v.fromBufferAttribute(p,j).applyMatrix4(o.matrix);list.v.push(v.x,v.y,v.z)
+v.fromBufferAttribute(p,j).applyMatrix4(o.matrix);list.v.push(v.x,v.y,v.z);list.uv.push(geo.attributes.uv?.getX(j)||0,geo.attributes.uv?.getY(j)||0)
 v.fromBufferAttribute(n,j).applyNormalMatrix(normal);list.n.push(v.x,v.y,v.z)}
 for(let j=0;j<(idx?idx.count:p.count);j++)list.i.push(base+(idx?idx.getX(j):j))
 g.remove(o)}
 for(let [m,b] of batches){
 let geo=new T.BufferGeometry()
-geo.setAttribute('position',new T.Float32BufferAttribute(b.v,3));geo.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));geo.setIndex(b.i)
+geo.setAttribute('position',new T.Float32BufferAttribute(b.v,3));geo.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));geo.setAttribute("uv",new T.Float32BufferAttribute(b.uv,2));geo.setIndex(b.i)
 let mesh=new T.Mesh(geo,m);mesh.castShadow=!m.isMeshBasicMaterial;mesh.receiveShadow=true;g.add(mesh)}
 }
 const relics52=[],ivory52=0xe3d3aa,onyx52=0x15131c
@@ -8159,7 +8157,7 @@ limb62(o,brown,[-.199,.302,-.23],[.19,.274,.18],.025)}
 function tree62(o){
 let bark=0x815022
 limb62(o,bark,[0,-.3,0],[.18,2.15,0],.183)
-let leaves=new T.InstancedMesh(rock,light,336),u=new T.Object3D()
+let leaves=new T.InstancedMesh(craft.leaf,light,336),u=new T.Object3D()
 for(let i=0;i<12;i++){
 let a=i*2.4,x=sin(a),z=cos(a),r=1.64-i*.09,y=2.55+i*.18
 limb62(o,bark,[0,.14,0],[x,-.12,z],.098)
@@ -8184,7 +8182,7 @@ box(o,wood,0,.31,0,1.24,.62,.74)
 t.lid=group(0,.62,-.37,o);box(t.lid,wood,0,.105,.37,1.25,.21,.76)
 for(let s of [-1,1]){
 box(o,iron,.43*s,.33,0,.095,.66,.8);box(t.lid,gold,.43*s,.12,.37,.1,.24,.8)}
-box(o,gold,0,.51,.402,.18,.27,.055)
+box(o,gold,0,.51,.402,.18,.27,.055);detail67(t)
 }else if(type==='Remains'){
 fallen62(o,finds60.length)
 }else if(type==='Golden Seed'){
