@@ -4144,7 +4144,7 @@ function raw39(x,z){
  if(e<85)y+=((l.i%3===0?27:l.i%3===1?6:13)-y)*blend39((85-e)/62)
  }
  let s=shore39(x,z)
- return (Math.max(.2,y)*blend39(s/84)+Math.min(0,s)*.48)*blend39((m-216)/91)
+ let edge=blend39((m-216)/155);return (Math.max(.2,y)*blend39(s/84)+Math.min(0,s)*.48)*edge
 }
 const field39=new Map()
 function node39(x,z){
@@ -4156,7 +4156,7 @@ function height39(x,z){
  let h=node39(a,b),k=node39(a+4,b+4)
  return u>v?h*(1-u)+k*v+node39(a+4,b)*(u-v):h*(1-v)+k*u+node39(a,b+4)*(v-u)
 }
-const tiles39=[],landMat39=new T.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true})
+const tiles39=[],landMat39=new T.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:false})
 box(S,0x25475a,0,-2.65,0,2500,.2,2500)
 function makeTile39(tile){
  let pos=[],rgb=[],ix=[],c=new T.Color(),{x,z}=tile
@@ -4176,15 +4176,15 @@ for(let a=-10;a<=10;a++)for(let b=-10;b<=10;b++){
  tiles39.push({x,z})}
 function terrain39(){
  for(let t of tiles39){
- let near=(P.x-t.x)**2+(P.z-t.z)**2<(high?202:164)**2
+ let near=(P.x-t.x)**2+(P.z-t.z)**2<(high?250:210)**2
  if(near&&!t.o)t.o=makeTile39(t)
  if(t.o)t.o.visible=near}}
 function layout39(){
  for(let l of lands39){
  let {x,z,h,i,color}=l
- let floor=h-.04
- function wall(a,b,w,d,H,m=stone){box(null,m,x+a,floor+H/2,z+b,w,H,d);obstacle(x+a,z+b,w,d)}
- function roof(a,b,H,r,m){shape(null,cone,m,x+a,h+H,z+b,r,r*1.7,r)}
+ let floor=height39(x,z)-.04
+ function wall(a,b,w,d,H,m=stone){box(null,m,x+a,height39(x+a,z+b)-.04+H/2,z+b,w,H,d);obstacle(x+a,z+b,w,d)}
+ function roof(a,b,H,r,m){shape(null,cone,m,x+a,height39(x+a,z+b)+H,z+b,r,r*1.7,r)}
  if(i===0||i===6){
  for(let [a,b,H] of [[-13,-8,17],[10,-13,11],[14,6,20],[-9,12,9]]){
  wall(a,b,5,5,H);if(i===0)roof(a,b,H+4,5,rust)
@@ -4882,8 +4882,8 @@ async function voice41(name,msg,person){
  if(line!==speaker41||!level40||document.hidden)return
  const s=line.source=audio.createBufferSource(),v=line.gain=audio.createGain()
  s.buffer=b;v.gain.value=.96;
- const rate=name==='Otto'?.84:1;s.playbackRate.value=rate;
- if(name==='Otto'){const tone=audio.createBiquadFilter();tone.type='highshelf';tone.frequency.value=2200;tone.gain.value=-3;s.connect(tone);tone.connect(v)}else s.connect(v)
+ const rate=name==='Otto'?.96:1;s.playbackRate.value=rate;
+ if(name==='Otto'){const tone=audio.createBiquadFilter();tone.type='highshelf';tone.frequency.value=2200;tone.gain.value=-1;s.connect(tone);tone.connect(v)}else s.connect(v)
  line.started=audio.currentTime
  if(person&&audio.createStereoPanner){line.pan=audio.createStereoPanner();v.connect(line.pan);line.pan.connect(master40)}
  else v.connect(master40)
@@ -6294,7 +6294,8 @@ function village35(){
  else if(seen&&p.name==='Finn')msg="I've got a basket set aside for market. Oren's down by the south road."
  else if(seen&&p.name==='Mara')msg="See those two lit doorways? That's where the embers are. Take them to the tower."
  store30();say(p.name+' · '+p.role+' — '+msg,Math.max(5,msg.split(' ').length*.44));voice41(p.name,msg,p)}
- return {tick,speak,shops,residents}
+ const guides=lands39.map((l,i)=>{let x=l.grace[0]+3,z=l.grace[1]+2,o=group(x,height39(x,z),z);figure(o,i+10,'Farmer',l.tint);return {x,z,o,l,name:['Edric','Astrid','Rowan','Neris','Tomas','Mabel','Cedric','Lyra'][i]}});
+ return {tick,speak,shops,residents,guides}
 }
 const town35=village35()
 
@@ -6983,6 +6984,7 @@ function focus39(l){
  if(p===1&&l.chief.hp)return [l.chief.o.position.x,l.chief.o.position.z,'Defeat '+l.boss]
  return [...l.grace,p===2?l.name+' · Rest':'Claim '+l.reward+' at Grace']}
 function quest39(use){
+ for(const p of town35.guides){if(distance(p.x,p.z)<2.5){if(use){g.dest39=p.l.i;store30();say(p.name+' · '+p.l.quest+' — '+focus39(p.l)[2],7)}return 'Talk to '+p.name}}
  for(let l of lands39){
  let p=g.front39[l.i]
  if(distance(...l.stop)<2.6&&!p){
