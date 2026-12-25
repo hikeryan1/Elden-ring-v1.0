@@ -63,7 +63,7 @@ input{font-size:max(16px,1em)}
 <button id=zoom39>Local</button><svg id=atlas viewBox="-200 -200 400 400"></svg><p>▲ You　◇ Shrine　◆ Grace　◎ Destination · Tap a region or local shrine to track it</p></div>
 <div id=restContent38><small>RESTING AT GRACE</small><h2 id=restName38></h2>
 <small id=wallet></small><p id=kit></p><button id=restBack38>‹ Back</button>
-<div id=restHome38><details><summary>Travel between Graces</summary><div id=travel39></div></details><button id=golevels38>Level up</button><button id=goarmory32>Equipment &amp; abilities</button><button id=goroutes38>Quests &amp; destinations</button><button id=inspect>Inspect armor</button><div id=time38></div><small id=camp31></small><p id=persist>Progress saves in this browser</p></div>
+<div id=restHome38><details><summary>Travel between Graces</summary><div id=travel39></div></details><button id=golevels38>Level up</button><button id=goarmory32>Equipment &amp; abilities</button><button id=goroutes38>Quests &amp; destinations</button><button id=boss52>Inspect bosses</button><button id=inspect>Inspect armor</button><div id=time38></div><small id=camp31></small><p id=persist>Progress saves in this browser</p></div>
 <div id=levels38 hidden><div id=stats30></div></div><div id=armory32 hidden></div><div id=routes38 hidden><div id=lands39></div><div id=field></div><div id=list30></div></div></div></div></section>
 <dialog id=bond style="background:#172627;color:#ffe6ae;border:1px solid #bf9e62;padding:28px;text-align:center"><form method=dialog><small>THE FORGOTTEN STEED</small><h2>Name your steed</h2><p>Iona · Oh, she likes you. What'll you call her?</p><input id=horseName maxlength=32 style="user-select:text;touch-action:auto;font:18px Georgia;padding:10px"><p><button value=save>Confirm</button> <button value=later>Later</button></p></form></dialog><style>#shop{background:#132122;color:#f4dcac;border:1px solid #ac8954;text-align:center;width:min(90vw,370px)}#stock button,#field button{display:block;width:100%;margin:4px 0}#stock button:disabled{opacity:.48}#season{font-size:12px;color:#ffdb94}#lands39 button,#travel39 button{width:100%;margin:4px 0}#atlas [data-zone],summary{cursor:pointer}</style><dialog id=shop><small>RAVENBROOK · TRADERS</small><h2>Market stall</h2><p id=welcome41></p><div id=stock></div><form method=dialog><button>Leave market</button></form></dialog><div id=gallery hidden style="position:fixed;inset:0;z-index:99;text-align:center;touch-action:none;color:#ebd7ab;letter-spacing:3px;padding:3vh;text-shadow:0 2px 5px black"><small id=label36>RAVENBROOK　 /　 THE GILDED LION</small><div id=pager36 hidden><div id=note36 style="letter-spacing:normal;font-size:14px;margin-top:6px"></div><button id=prev36 aria-label="Previous item" style="position:absolute;left:2%;top:46%">‹</button><button id=next36 aria-label="Next item" style="position:absolute;right:2%;top:46%">›</button></div><div style="position:absolute;bottom:4%;left:0;width:100%"><button id=zoom35>Detail</button> <button id=turn35>Turn</button> <button id=exit35>Return · C</button></div></div><main><div id=horizon38><div id=tape38></div><span id=focus38>▼</span><span id=goal38>◆</span><span id=restPin38>✦</span></div>
 <header><div id=bars><small>✦ &nbsp; Knight of the Vale · V4.3</small><div class=bar><i id=hp></i></div><div class=bar style="width:80%"><i id=sta></i></div><small id=potions></small><button id=open30>M · Map</button><div id=season></div><div id=skills30 style="flex-wrap:wrap"><button id=special37 data-k=b>B · Special</button><button id=quick37 data-k=n>N · Item</button><button hidden id=rideBtn data-k=v>V Ride</button><button hidden id=jumpBtn data-k=" ">Jump</button><button hidden id=sun30 data-k=f></button><button hidden id=dash30 data-k=r></button></div></div><div id=quest><div id=nav31><small id=heading31></small><div id=dial31><div id=needle31>N</div><div id=arrow31>▲</div></div></div><small id=chapter>Ⅰ &nbsp; The Silent Bell</small><div id=task>Speak to Mara at the well</div><small id=range></small></div></header>
@@ -5782,7 +5782,7 @@ pose37();if(below&&!fight)poseW(dt)
 shakeW=Math.max(0,shakeW-dt)
 
 }
-function draw(){groundActors39();terrain39();sky.position.copy(P);sun.target.position.copy(P);sun.position.set(P.x-34,P.y+41,P.z-24);flames38(clock);hud37();skyTick34()
+function draw(){groundActors39();glint52();terrain39();sky.position.copy(P);sun.target.position.copy(P);sun.position.set(P.x-34,P.y+41,P.z-24);flames38(clock);hud37();skyTick34()
  let [mx,mz]=trail33()
  mark33.visible=!below&&!g.track&&!g.trail33&&distance(109,1)<22
  mark33.position.set(mx,2.5+.14*sin(clock*3),mz)
@@ -6869,7 +6869,7 @@ function hud37(){
 
 
 let item36=-1
-function gallery36(id){
+function gallery36(id){if(archive52)return archiveView52(id);
  item36=(id+smith36.labels.length)%smith36.labels.length
  let i=item36
  if(show35)stage35.remove(show35)
@@ -6911,14 +6911,14 @@ function inspect35(){
  document.querySelectorAll('.mob31').forEach(b=>b.hidden=true)
 }
 function preview35(){
- let aspect=innerWidth/innerHeight,y=detail35&&item36<0?1.53:1.025
+ let aspect=innerWidth/innerHeight,y=detail35&&archive52?1.33:detail35&&item36<0?1.53:1.025
  lens35.aspect=aspect;lens35.updateProjectionMatrix()
  if(spin35)angle35+=item36>=0?.006:.004
  show35.rotation.y=angle35
  lens35.position.set(0,y+.07,-(detail35?2.24:4.25)*Math.max(1,(item36>=0?1.02:.87)/aspect))
  lens35.lookAt(0,y,0);R.render(stage35,lens35)
 }
-function close35(){
+function close35(){archive52=false;
  if(!show35)return
  stage35.remove(show35);show35=null;drag35=null;
  if(item36>=0){
@@ -7089,7 +7089,7 @@ function bossModel50(m,i,color){
  post(a.body,fabric,0,.94,0,.35,.095,.25);box(a.body,trim,0,.94,-.25,.12,.1,.035);
  for(let j=0;j<7;j++)box(a.body,metal,(j-3)*.083,.72,-.13,.078,.29,.09,0,0,(j-3)*.045);
  if(i===4){a.root.scale.set(1.12,1.2,1.06);for(let j=0;j<7;j++){let x=(j-3)*.075;box(a.body,fabric,x,.63,.22,.09,.55+.09*sin(j*4),.055,0,0,x*.4)}}
- m.model50={root,torso:a.body,arms:[left,a.arm],legs:a.limbs,eye,i};if(i===4)m.model50.scythe=harvestGrip51(a,left,metal,trim);m.next50=1;m.move50=null;
+ m.model50={actor:a,metal,trim,fabric,root,torso:a.body,arms:[left,a.arm],legs:a.limbs,eye,i};if(i===4)m.model50.scythe=harvestGrip51(a,left,metal,trim);m.next50=1;m.move50=null;
 }
 function bossBrain50(m,dt){
  let p=m.o.position,b=m.model50,d=distance(p.x,p.z);m.o.visible=!!m.hp&&d<65;if(!m.hp)return;
@@ -7173,6 +7173,289 @@ function travel39(j){
  fx40('magic',.46,.65);leave38();P.set(x+1.85*sin(q),0,z+1.85*cos(q));groundActors39()
  g.camp=[P.x,P.z,n];store30();say(n+' · Grace reached')
 }
+
+// Bake the small fixed ornaments on each moving part into material batches.
+function cast52(g){
+ const batches=new Map()
+ for(let o of [...g.children]){
+ if(!o.isMesh)continue
+ o.updateMatrix()
+ let geo=o.geometry,idx=geo.index,p=geo.attributes.position,n=geo.attributes.normal
+ let list=batches.get(o.material)
+ if(!list)batches.set(o.material,list={v:[],n:[],i:[]})
+ let normal=new T.Matrix3().getNormalMatrix(o.matrix),base=list.v.length/3,v=V()
+ for(let j=0;j<p.count;j++){
+ v.fromBufferAttribute(p,j).applyMatrix4(o.matrix);list.v.push(v.x,v.y,v.z)
+ v.fromBufferAttribute(n,j).applyNormalMatrix(normal);list.n.push(v.x,v.y,v.z)}
+ for(let j=0;j<(idx?idx.count:p.count);j++)list.i.push(base+(idx?idx.getX(j):j))
+ g.remove(o)}
+ for(let [m,b] of batches){
+ let geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(b.v,3));geo.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));geo.setIndex(b.i)
+ let mesh=new T.Mesh(geo,m);mesh.castShadow=!m.isMeshBasicMaterial;mesh.receiveShadow=true;g.add(mesh)}
+}
+const relics52=[],ivory52=0xe3d3aa,onyx52=0x15131c
+function dress52(m,i,body,weapon,metal,trim,glow,cloth,legs){
+ let pieces=[],motion=[]
+ function mount(o){let p=group(0,0,0,o);pieces.push(p);return p}
+ let b=mount(body),w=weapon&&mount(weapon),dark=onyx52,bone=ivory52
+ const gem=(p,c,x,y,z,r,l=r,d=r,a=0)=>shape(p,jewel52,c,x,y,z,r,l,d,0,0,a)
+ function spine(p,c,a,b,r,t=.002){
+ let u=V(...a),v=V(...b),dif=v.clone().sub(u)
+ let o=shape(p,new T.CylinderGeometry(t,r,dif.length(),7),c,...u.lerp(v,.5).toArray(),1,1,1)
+ o.quaternion.setFromUnitVectors(V(0,1,0),dif.normalize())}
+ function horn(p,c,r,...pts){for(let j=1;j<pts.length;j++)spine(p,c,pts[j-1],pts[j],r*(1-(j-1)/(pts.length-1)),Math.max(.002,r*(1-j/(pts.length-1))))}
+ function ring(p,c,x,y,z,r,t,rx=0,ry=0){shape(p,new T.TorusGeometry(r,t,6,40),c,x,y,z,1,1,1,rx,ry)}
+ function halo(p,x,y,z,r,num,axis='z'){
+ let h=mount(p);h.position.set(x,y,z);ring(h,trim,0,0,0,r,.014)
+ for(let j=0;j<num;j++){let a=j*pi*2/num;gem(h,j%2?trim:glow,r*sin(a),r*cos(a),0,.034,j%3?.067:.125,.033,-a)}
+ motion.push(t=>h.rotation[axis]=t*.21);return h}
+ let sides=[-1,1],beast=i===2||i===7,eel=i===3
+ if(i<10&&i!==4){
+ let fist=mount(m.model50.arms[0]),hand=mount(m.model50.arms[1])
+ spine(fist,metal,[0,-.27,0],[-.08,-.578,-.136],.105,.134)
+ orb(fist,metal,-.083,-.617,-.166,.116,.124,.106)
+ for(let j=0;j<4;j++){
+ let y=-.33-j*.061
+ box(fist,j===0?trim:metal,-.036-j*.015,y,-.13-.028*j,.21,.059,.086,.32,0,-.23)
+ box(hand,j===0?trim:metal,.049,-.204-j*.053,-.117,.185,.046,.045)
+ let x=-.16+j*.05
+ orb(fist,trim,x,-.645,-.231,.029,.054,.042)
+ if(beast||eel)horn(fist,bone,.026,[x,-.664,-.255],[x,-.754,-.277],[x+.011,-.792,-.228])
+ }
+ if(i===6||i===9||i===8){
+ let shield=mount(m.model50.arms[0]);shield.position.set(-.09,-.53,-.31);shield.rotation.y=.33
+ orb(shield,metal,0,0,0,.313,.31,.062)
+ ring(shield,trim,0,0,-.025,.306,.019)
+ for(let j=0;j<12;j++){let t=j*pi/6;gem(shield,trim,.247*sin(t),.247*cos(t),-.046,.015,.026,.018,-t)}
+ if(i===6){
+ for(let s of sides)horn(shield,trim,.045,[0,-.181,-.069],[s*.09,.04,-.068],[s*.06,.198,-.064])
+ gem(shield,glow,0,.037,-.094,.051,.089,.026)}
+ else if(i===9)shape(shield,new T.TorusGeometry(.15,.032,6,28,pi*1.43),glow,0,0,-.072,1,1,1,0,0,.43)
+ else for(let j=0;j<9;j++){let t=j*pi*2/9;gem(shield,trim,.123*sin(t),.123*cos(t),-.075,.043,.117,.022,-t)}
+ }
+ }
+ // Breastplate, articulated knee cops, riveted lames and heraldic pendants.
+ for(let s of sides){
+ let l=legs&&mount(legs[s<0?0:1])
+ if(l){
+ gem(l,metal,0,-.405,-.128,.125,.162,.066)
+ gem(l,trim,0,-.407,-.184,.049,.078,.021)
+ for(let j=0;j<3;j++)post(l,j===1?trim:metal,0,-.54-.087*j,0,.123-j*.008,.034,.127-j*.009)
+ box(l,metal,0,-.775,-.222,.206,.063,.107,.15)}
+ for(let j=0;j<4;j++){
+ let y=1.44-j*.079
+ spine(b,j===0?trim:metal,[s*.28,y,-.158],[0,y-.14,-.264],.043,.027)
+ gem(b,trim,s*(.18+.017*j),y-.062,-.213,.021)}
+ for(let j=0;j<5;j++)gem(b,trim,s*(.28+.056*j),1.44-j*.019,-.19,.017)
+ for(let j=0;j<3;j++)gem(b,j===1?trim:metal,s*(.127+.034*j),.859,-.228,.051,.125,.029,-s*.16)
+ }
+ ring(b,trim,0,1.32,-.278,.102,.019);gem(b,glow,0,1.32,-.29,.064,.1,.032)
+ if(![1,2,3,4,5,7].includes(i)){
+ box(b,dark,0,1.763,-.241,.36,.09,.058)
+ for(let s of sides){
+ box(b,glow,s*.085,1.76,-.274,.105,.024,.014,0,0,s*.21)
+ box(b,trim,s*.109,1.817,-.245,.234,.033,.059,0,0,s*.22)
+ gem(b,metal,s*.147,1.683,-.218,.083,.145,.053,-s*.22)
+ for(let j=0;j<3;j++)box(b,dark,s*(.035+.032*j),1.666,-.265,.012,.073-j*.012,.018)}
+ gem(b,trim,0,1.778,-.278,.037,.171,.026)}
+ if(w&&![0,1,4,5].includes(i)){
+ for(let j=0;j<7;j++)gem(w,j%2?trim:glow,0,.044,-.41-.154*j,.034,.012,.061)
+ for(let s of sides)horn(w,trim,.046,[s*.08,0,-.16],[s*.248,0,-.197],[s*.32,0,-.32])
+ gem(w,glow,0,0,.202,.062,.062,.083)}
+ if(i===0){
+ // A furnace mask, twin exhaust stacks and a banded forge hammer.
+ for(let j=-3;j<=3;j++)box(b,glow,j*.033,1.673,-.283,.014,.087,.012)
+ for(let s of sides){
+ let x=s*.355
+ post(b,metal,x,1.76,.264,.114,.86,.114)
+ for(let j=0;j<5;j++)post(b,trim,x,1.8+.092*j,.264,.13,.036,.13)
+ post(b,glow,x,2.2,.264,.096,.036,.096)
+ for(let j=0;j<4;j++)gem(b,glow,x+.06*cos(j*2),2.26+j*.064,.26,.022,.062,.023)
+ box(w,trim,s*.227,0,-1.3,.053,.37,.38)
+ for(let j=-1;j<=1;j++)box(w,glow,s*.133,.18,-1.3+j*.078,.087,.017,.024)}
+ for(let j=0;j<5;j++)box(b,j%2?glow:metal,0,1.19-.042*j,-.264,.33,.031,.046)}
+ if(i===1||i===5){
+ let frost=i===1
+ halo(b,0,1.856,.26,frost?.397:.48,frost?12:7)
+ for(let j=0;j<18;j++){
+ let a=j*pi/9,r=.39+.045*cos(j*4)
+ spine(b,j%3?cloth:metal,[.253*sin(a),1.12,.211*cos(a)],[r*sin(a),.12+.13*sin(j*7),r*cos(a)],.073,.052)
+ if(j%3===0)gem(b,trim,r*sin(a),.1+.13*sin(j*7),r*cos(a),.046,.12,.042)}
+ for(let s of sides){
+ for(let j=0;j<6;j++){
+ let x=s*(.23+j*.063)
+ if(frost)gem(b,j%2?trim:glow,x,1.57+.11*cos(j*.6),.055,.07,.39-j*.035,.06,-s*(.2+.14*j))
+ else horn(b,j%2?metal:cloth,.066,[x,1.53,.12],[x*1.24,1.19,.14],[x*1.06,.63,.28],[x*1.37,.39,.29])}
+ horn(w,trim,.044,[0,0,-1.32],[s*.245,0,-1.55],[s*.212,0,-1.81],[0,0,-1.94])
+ if(!frost)for(let j=0;j<6;j++)ring(b,trim,s*.242,1.7-.086*j,-.193,.05,.011,0,j%2*1.25)}
+ if(frost)for(let j=-3;j<=3;j++)gem(b,trim,j*.066,2.014,-.162,.048,.231-.037*Math.abs(j),.046,-j*.13)
+ else{ring(w,trim,0,0,-1.61,.31,.025,pi/2);for(let j=-3;j<=3;j++)box(b,metal,j*.036,1.656,-.292,.019,.163-.027*Math.abs(j),.018)}}
+ if(beast||eel){
+ // Replace the human visor with a muzzle or a deep-sea jaw.
+ let long=i===2?.55:eel?.44:.38
+ orb(b,metal,0,1.74,-.207,.26,.23,.29)
+ orb(b,dark,0,1.623,-long*.73,.189,.091,long*.48)
+ orb(b,metal,0,1.71,-long*.73,.197,.086,long*.52)
+ orb(b,metal,0,1.55,-long*.71,.167,.062,long*.48)
+ for(let s of sides){
+ for(let j=0;j<5;j++)spine(b,bone,[s*(.093+.017*j),1.681,-long*(1.13-.128*j)],[s*(.08+.017*j),j===1?1.493:1.588,-long*(1.15-.128*j)],.026)
+ for(let j=0;j<(i===2?1:3);j++)orb(b,glow,s*(.139+.033*j),1.819+.052*j,-.412+.044*j,.052,.024,.042)
+ for(let j=0;j<8;j++){
+ let u=j/7
+ horn(b,j%3?metal:trim,.082,[s*.21,1.86-.56*u,.045],[s*(.43+.11*u),1.96-.61*u,.1],[s*(.49+.29*u),2.19-.97*u,.27])}
+ if(i===2){
+ horn(b,bone,.066,[s*.31,2.08,.06],[s*.57,2.16,.1],[s*.73,2.44,.2],[s*.66,2.64,.21])
+ for(let j=0;j<3;j++)horn(b,bone,.041,[s*(.46+.09*j),2.13+.08*j,.11],[s*(.48+.16*j),2.35+.09*j,.043],[s*(.46+.2*j),2.48+.096*j,.08])}
+ if(eel)for(let j=0;j<5;j++)horn(b,trim,.026,[s*.17,1.68-.045*j,-.26],[s*.34,1.64-.061*j,-.23],[s*.28,1.57-.061*j,-.14])
+ }
+ if(eel){horn(b,metal,.038,[0,1.94,0],[0,2.34,-.08],[0,2.44,-.44],[0,2.21,-.603]);orb(b,glow,0,2.17,-.603,.065,.092,.065)}
+ if(i===7){
+ let h=halo(b,0,1.83,.34,.747,13)
+ ring(h,glow,0,0,0,.568,.009,.55)
+ for(let j=0;j<21;j++)gem(h,glow,.643*sin(j*2.4),.643*cos(j*2.4),.126*sin(j),.014+.01*(j%3))
+ orb(b,dark,0,1.31,-.29,.134,.13,.07);ring(b,glow,0,1.31,-.327,.146,.014)}
+ }
+ if(i===4){
+ // Stitched grain sack, straw brim, wheat sheaves and a hooked brass harvest clasp.
+ post(b,0x876030,0,1.98,0,.464,.061,.393,-.12)
+ shape(b,cone,0x947044,0,2.083,.014,.337,.446,.303,-.12)
+ post(b,dark,0,2.047,.01,.282,.069,.26,-.12)
+ for(let j=0;j<36;j++){let a=j*pi/18
+ spine(b,j%3?0xb18745:0x634327,[.3*sin(a),2,.265*cos(a)],[.481*sin(a),1.954+.052*cos(a)+.018*sin(j*8),.401*cos(a)],.016,.007)}
+ for(let j=-3;j<=3;j++)box(b,bone,j*.031,1.695+.013*j*j*.3,-.309,.011,.048,.013,0,0,.39)
+ orb(b,0x997342,-.22,1.216,.355,.324,.392,.275)
+ post(b,0x69401f,-.22,1.566,.36,.13,.089,.135)
+ for(let j=0;j<7;j++){
+ let x=-.22+(j-3)*.079,y=1.91+.14*sin(j*4)
+ spine(b,0xc59b46,[-.22,1.55,.36],[x,y,.4],.012)
+ for(let k=0;k<5;k++)gem(b,trim,x+.019*(k%2?1:-1),y-k*.036,.4,.022,.042,.02,k%2?.47:-.47)}
+ for(let j=0;j<7;j++)post(w,j%2?metal:trim,0,1.007+j*.041,0,.05,.023,.05)
+ ring(w,trim,0,1.37,0,.107,.017,0,pi/2)}
+ if(i===6||i===8||i===9||i===12){
+ let redlord=i===6,thorn=i===8,moon=i===9
+ for(let s of sides){
+ if(thorn){
+ horn(b,0x644733,.084,[s*.153,1.87,0],[s*.303,2.18,.05],[s*.56,2.28,.14],[s*.52,2.55,.19])
+ for(let j=0;j<5;j++){
+ let x=s*(.295+.058*j)
+ horn(b,trim,.035,[x,2.17+j*.03,.087],[x+s*.06,2.31+j*.047,.02],[x+s*.037,2.42+j*.054,.05])}
+ for(let j=0;j<14;j++)gem(b,j%2?0x586638:0x384424,s*(.236+.177*sin(j*2)),1.45+.13*cos(j*3),-.205+.049*cos(j),.055,.13,.038,s*j)
+ for(let j=0;j<6;j++)spine(w,trim,[s*.078,0,-.36-.189*j],[s*.19,0,-.23-.189*j],.041)
+ }else if(redlord){
+ for(let j=0;j<10;j++)gem(b,j%2?0x962325:0x5f1720,s*(.234+.017*j),1.86-.051*j,.05,.087,.262,.154,s*.44)
+ for(let j=0;j<4;j++)gem(b,trim,s*(.287+j*.068),1.44-j*.031,-.184,.069,.146,.061,-s*.35)
+ for(let j=0;j<8;j++)gem(w,trim,s*.144,.02,-.46-.122*j,.044,.024,.066)
+ }else if(moon){
+ for(let j=0;j<6;j++)horn(b,j%2?metal:trim,.043,[s*.161,1.77+j*.041,.01],[s*(.29+j*.035),1.89+j*.066,.112],[s*(.306+j*.045),2.037+j*.09,.34])
+ let bard=mount(warhorse)
+ for(let j=0;j<6;j++){
+ gem(bard,metal,s*.403,1.18,.71-j*.231,.084,.294+.08*sin(j),.149)
+ gem(bard,trim,s*.468,1.135,.71-j*.231,.026,.141,.061)}
+ horn(bard,trim,.043,[s*.21,2.07,-1.04],[s*.29,2.33,-.93],[s*.31,2.48,-.74])
+ orb(bard,glow,s*.217,2.105,-1.141,.045,.034,.06)
+ }else{
+ for(let j=0;j<4;j++)horn(b,metal,.066,[s*(.26+j*.06),1.48,0],[s*(.37+j*.092),1.61,.04],[s*(.42+j*.114),1.97-j*.092,.14])
+ for(let j=0;j<6;j++)ring(b,trim,s*(.08+j*.056),1.195+j*j*.008,-.29,.042,.009,0,j%2*.98)
+ let shield=mount(foe.shield)
+ for(let j=0;j<8;j++){let t=s*j*pi/8;gem(shield,trim,.34*sin(t),.34*cos(t),-.124,.023,.037,.017,-t)}
+ ring(shield,trim,0,0,-.136,.286,.016)
+ }}
+ if(redlord){
+ for(let j=0;j<13;j++)gem(b,j%3?0x932123:trim,0,2.07-.019*j*j*.19,.055*j-.128,.063,.268,.104,.05)
+ gem(b,trim,0,1.737,-.295,.084,.14,.055)}
+ if(moon){
+ let h=mount(b);h.position.set(0,1.99,.34)
+ shape(h,new T.TorusGeometry(.457,.036,7,40,pi*1.48),glow,0,0,0,1,1,1,0,0,.76*pi)
+ for(let j=-2;j<=2;j++)gem(h,trim,j*.124,.47-.03*j*j,0,.025,.076,.03)
+ motion.push(t=>h.position.y=1.99+.045*sin(2*t))}
+ if(i===12){
+ let h=mount(b)
+ for(let j=0;j<12;j++){let a=j*pi/6;gem(h,j%2?glow:trim,.247*sin(a),2.171,.247*cos(a),.047,j%2?.168:.241,.048)}
+ ring(h,trim,0,2.097,0,.245,.027,pi/2)
+ motion.push(t=>{h.rotation.y=.3*t;h.position.y=.04*sin(t*2)})}
+ }
+ if(i===10||i===11){
+ let north=i===11
+ for(let s of sides){
+ let arm=mount(m.bones['arm'+s])
+ for(let j=0;j<5;j++){
+ let x=s*(.44+.118*j)
+ if(north)gem(b,j%2?trim:glow,x,2.15-.066*j,0,.127,.49-j*.035,.19,-s*(.26+j*.19))
+ else gem(b,trim,x,1.89-.049*j,-.365,.085,.231,.096,-s*.35)
+ post(arm,j%2?trim:metal,s*.18,-.64-j*.106,-.064,.303,.054,.33)}
+ for(let j=0;j<4;j++)gem(arm,north?glow:trim,s*.18+.134*(j-1.5),-1.21,-.443,.055,.102,.07)
+ if(north)horn(b,bone,.11,[s*.237,2.33,-.03],[s*.55,2.48,.02],[s*.62,2.73,.09],[s*.46,2.99,.12])
+ else for(let j=0;j<7;j++)gem(b,0x9c3430,s*(.026+j*.071),2.59-.012*j*j,-.06,.073,.324,.15,-s*j*.17)
+ }
+ box(b,glow,0,2.233,-.423,.391,.035,.034)
+ for(let j=-3;j<=3;j++)box(b,trim,j*.051,2.109,-.41,.026,.156,.042)
+ ring(b,trim,0,1.71,-.612,.251,.022)
+ }
+ for(let o of pieces)cast52(o)
+ relics52.push({m,i,pieces,motion,glow,base:glow.color.clone(),body})
+}
+const jewel52=new T.OctahedronGeometry(1)
+function init52(){
+ for(let [i,m] of [...wardens39,keeper33,hunter].entries()){
+ let b=m.model50,a=b.actor
+ if(i===9){
+ a.root.position.y=.97
+ a.limbs.forEach((l,j)=>{l.position.x=j?.32:-.32;l.rotation.z=j?.39:-.39;l.rotation.x=.53})}
+ dress52(m,i,a.body,i===4?b.scythe.haft:a.blade,b.metal,b.trim,b.eye,b.fabric,a.limbs)
+ }
+ roam.forEach((m,j)=>{
+ let metal=new T.MeshStandardMaterial({color:j?0x536980:0x935c34,roughness:.54,metalness:.55})
+ let glow=new T.MeshBasicMaterial({color:j?0x9cedff:0xffa33f})
+ m.body.traverse(o=>{if(o.material===stone)o.material=metal;if(o.material===ember31)o.material=glow})
+ dress52(m,10+j,m.body,null,metal,j?0xa5bbc6:gold,glow,metal,null)})
+ dress52(null,12,torsoW,foe.blade,plateW,gold,new T.MeshBasicMaterial({color:0xff8a43}),plateW,null)
+}
+function glint52(){
+ for(let r of relics52){
+ let {m,i,glow,base}=r
+ if(m?(below||!m.o.visible):!below)continue
+ let near=!m||distance(m.o.position.x,m.o.position.z)<32
+ for(let p of r.pieces)p.visible=near
+ if(!near)continue
+ let cast=m?(m.move50||m.wind):action
+ glow.color.copy(base).multiplyScalar((cast?1.72:1)+.12*sin(clock*3+i))
+ for(let animate of r.motion)animate(clock)
+ if(i===9){
+ hooves.forEach((l,j)=>l.rotation.x=.53*sin(m.stride+(j===0||j===3?pi:0)))
+ m.model50.legs.forEach(l=>l.rotation.x=.53+.04*sin(m.stride))}
+ }}
+let archive52=false
+const titles52=['Varrik, Cinder Smith','Isolde, Winter Veil','Gorsefang','Eel Queen','The Grain Thief','Mother of Mists','Korr the Red','The Star Eater','Thorn Rider','Sir Veyr','The Bronze Marshal','Northwind Reaver','The Hollow Warden']
+function archiveView52(index){
+ if(!resting38)return
+ archive52=true;item36=(index+13)%13
+ let {m,pieces}=relics52[item36]
+ let prior=pieces.map(p=>p.visible)
+ pieces.forEach(p=>p.visible=true)
+ if(!m&&!below)poseW(0)
+ let copy=(m?m.o:foe.root).clone()
+ pieces.forEach((p,i)=>p.visible=prior[i])
+ copy.visible=true;copy.position.set(0,0,0);copy.rotation.set(0,0,0)
+ copy.updateMatrixWorld(true)
+ let bounds=new T.Box3()
+ copy.traverseVisible(o=>{
+ if(!o.isMesh)return
+ if(!o.geometry.boundingBox)o.geometry.computeBoundingBox()
+ bounds.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))})
+ let center=bounds.getCenter(V()),size=bounds.getSize(V()),scale=1.94/Math.max(size.y,Math.hypot(size.x,size.z)*.88)
+ copy.scale.multiplyScalar(scale);copy.position.copy(center).multiplyScalar(-scale)
+ if(show35)stage35.remove(show35)
+ show35=new T.Group();show35.add(copy);show35.position.y=1.025
+ stage35.add(show35);angle35=-.24;spin35=true;detail35=false
+ $('zoom35').textContent='Detail'
+ $('label36').textContent=(item36+1)+' / 13　'+titles52[item36]
+ $('note36').textContent=(lands39[item36]?.name||['Highwatch','Midnight Altar','West Road','North Road','Bell Cellar'][item36-8])
+ $('pager36').hidden=false;$('journal').hidden=true;$('gallery').hidden=false
+ document.querySelector('main').hidden=true
+}
+$('boss52').onclick=()=>archiveView52(0)
+init52()
 
 revive30();draw();requestAnimationFrame(loop)
 
