@@ -7007,27 +7007,22 @@ function quest39(use){
  }
  return ''}
 function bossModel50(m,i,color){
- const root=group(0,0,0,m.o);m.body.visible=false;if(m.avatar)m.avatar.root.visible=false;
- const dark=[0x382c29,0x324b61,0x39462b,0x173c3c,0x60472c,0x332740,0x581f22,0x20243e,0x273b29,0x242632][i],metal=new T.MeshStandardMaterial({color:dark,metalness:.55,roughness:.6}),accent=new T.MeshStandardMaterial({color,metalness:.35,roughness:.55}),eye=new T.MeshBasicMaterial({color});
- const torso=group(0,1.25,0,root),head=group(0,.76,0,torso),arms=[],legs=[];
+ m.body.visible=false;if(m.avatar)m.avatar.root.visible=false;
+ const root=group(0,0,0,m.o),eye=new T.MeshBasicMaterial({color}),metal=new T.MeshStandardMaterial({color:[0x41332e,0x829ba9,0x39462b,0x173c3c,0x69513a,0x51435c,0x802d30,0x252b4c,0x394b32,0x242632][i],metalness:.76,roughness:.48}),trim=new T.MeshStandardMaterial({color,metalness:.65,roughness:.42});
+ const fabric=new T.MeshStandardMaterial({color:[0x38211c,0x526b7c,0x283a24,0x163b39,0x65543b,0x30243d,0x48151c,0x252743,0x283a23,0x171923][i],roughness:.95,side:T.DoubleSide});
+ const a=knight(false);root.add(a.root);a.root.position.set(0,0,0);a.body.traverse(o=>{if(o.isMesh){if(o.material===iron)o.material=metal;else if(o.material===gold)o.material=trim;else if(o.material?.color?.getHex()===0x762521)o.material=fabric}});
+ a.cape.clear();let capeGeo=new T.PlaneGeometry(.87,1.22,32,32),pos=capeGeo.attributes.position;for(let j=0;j<pos.count;j++){let x=pos.getX(j),y=pos.getY(j);pos.setXYZ(j,x*(1.1-y*.2),y-.56+(y<-.55?.045*sin(x*90):0),.045*cos(x*42)+.16*(.6-y)**2)}capeGeo.computeVertexNormals();shape(a.cape,capeGeo,fabric,0,0,.06,1,1,1);
+ let left=group(-.37,1.35,0,a.body);a.shield.visible=false;orb(left,metal,0,-.18,0,.12,.29,.14);
  const beast=i===2||i===7,eel=i===3,ghost=i===1||i===5;
- orb(torso,metal,0,.12,0,beast?.72:.48,.64,beast?.86:.34);
- if(!beast&&!eel)for(let j=0;j<5;j++)box(torso,j%2?metal:accent,0,.36-j*.16,-.24,.76-j*.045,.13,.19);
- if(i===4){shape(head,cone,0x8a7651,0,.14,0,.46,.65,.46);box(head,0x221b17,0,-.04,-.19,.29,.1,.09);for(let j=0;j<7;j++)box(torso,0x756044,(j-3)*.12,-.65,.19,.12,.8+(j%3)*.13,.08,0,0,(j-3)*.08)}
- else{orb(head,metal,0,.1,0,beast?.48:.32,.36,.35);for(let a of [-1,1]){orb(head,eye,a*.13,.12,-.29,.075,.055,.045);if(i!==1&&i!==5)shape(head,cone,accent,a*.25,.46,0,.16,.55,.16,0,0,-a*.38)}}
- for(let a of [-1,1]){
- let arm=group(a*(beast?.61:.49),.35,0,torso);arms.push(arm);orb(arm,accent,0,0,0,.32,.23,.32);post(arm,metal,0,-.34,0,.22,.66,.23);orb(arm,metal,0,-.7,0,.19,.22,.19);
- let leg=group(a*.25,.75,0,root);legs.push(leg);post(leg,metal,0,-.33,0,.23,.65,.24);box(leg,accent,0,-.65,-.09,.32,.18,.43);
- if(beast)for(let j=0;j<3;j++)shape(arm,cone,accent,(j-1)*.13,-.88,-.14,.1,.35,.1,pi);
- }
- const w=group(0,-.7,0,arms[1]);
- if(i===4){post(w,0x4e3420,0,-.65,0,.065,1.9,.065);for(let j=0;j<9;j++){let a=j*.16;box(w,accent,-.1-j*.105,-1.48+ .48*sin(a),0,.22,.13,.07,0,0,a)}}
- else if(i===0){post(w,metal,0,-.6,0,.09,1.45,.09);box(w,accent,0,-1.34,0,.65,.43,.42)}
- else if(ghost){post(w,accent,0,-.65,0,.045,1.8,.045);orb(w,eye,0,-1.56,0,.2,.2,.2);for(let j=0;j<8;j++)shape(torso,cone,metal,(j-3.5)*.12,-.76,.13,.21,1.1,.16,pi)}
- else if(eel){for(let j=0;j<7;j++)orb(root,metal,0,.38-j*.035,.35+j*.24,.42-j*.035,.28,.31);for(let j=0;j<5;j++)shape(torso,cone,accent,0,.4-j*.18,.39,.13,.4,.3,pi/2)}
- else if(!beast){box(w,metal,0,-.22,0,.48,.11,.15);box(w,accent,0,-.85,0,i===6?.34:.2,1.3,.09);shape(w,cone,accent,0,-1.57,0,.22,.32,.1,pi)}
- else for(let j=0;j<6;j++)shape(torso,cone,accent,0,.62,.55-j*.22,.15,.45,.15);
- m.model50={root,torso,arms,legs,eye,i};m.next50=1;m.move50=null;
+ if(i===4||ghost){let hood=new T.SphereGeometry(.28,32,24,0,2*pi,0,pi*.79);shape(a.body,hood,fabric,0,1.8,.025,1.05,1.22,1.03);orb(a.body,0x171514,0,1.77,-.25,.18,.16,.055);for(let j of [-1,1])orb(a.body,eye,j*.07,1.78,-.29,.027,.019,.015)}
+ if(i===0||i===6||i===8||i===9){for(let side of [-1,1])for(let j=0;j<4;j++){let g=new T.ConeGeometry(.055,.22+j*.035,12);shape(a.body,g,trim,side*(.31+j*.045),1.53-j*.055,0,1,1,1,0,0,-side*(.5+j*.2))}}
+ a.blade.clear();
+ if(i===4){post(a.blade,fabric,0,0,-.63,.045,1.75,.045,pi/2);let sh=new T.Shape();sh.moveTo(0,0);sh.bezierCurveTo(.55,-.35,1.12,-.15,1.35,.34);sh.bezierCurveTo(.8,.03,.45,.05,0,.16);sh.closePath();let g=new T.ExtrudeGeometry(sh,{depth:.045,bevelEnabled:true,bevelSize:.018,bevelThickness:.015,bevelSegments:3,steps:1,curveSegments:24});shape(a.blade,g,metal,0,0,-1.42,1,1,1,pi/2)}
+ else if(i===0){post(a.blade,fabric,0,0,-.55,.065,1.5,.065,pi/2);shape(a.blade,new T.BoxGeometry(.63,.34,.35,3,3,3),metal,0,0,-1.3,1,1,1);for(let j of [-1,1])post(a.blade,trim,j*.32,0,-1.3,.18,.07,.18,0,0,pi/2)}
+ else if(ghost){post(a.blade,metal,0,0,-.65,.035,1.8,.035,pi/2);shape(a.blade,new T.IcosahedronGeometry(.19,2),eye,0,0,-1.6,1,1,1)}
+ else{let sh=new T.Shape();sh.moveTo(-.12,0);sh.lineTo(.12,0);sh.lineTo(.09,1.35);sh.lineTo(0,1.65);sh.lineTo(-.09,1.35);sh.closePath();shape(a.blade,new T.ExtrudeGeometry(sh,{depth:.035,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2}),metal,0,0,-.18,i===6?1.5:1,1,1,-pi/2);box(a.blade,trim,0,0,-.16,.43,.08,.09)}
+ if(beast||eel){a.cape.visible=false;a.root.scale.set(beast?1.18:.84,beast?.94:1.1,1.1);for(let j=0;j<7;j++){let t=j/6;orb(a.body,metal,0,.65-t*.5,.25+t*.85,.25*(1-t*.75),.19*(1-t*.6),.27);shape(a.body,new T.ConeGeometry(.09,.28,12),trim,0,1.04-t*.54,.25+t*.85,1,1,1,.4)}for(let side of [-1,1]){let pts=[V(side*.16,1.89,0),V(side*.32,2.03,.02),V(side*.41,2.22,.13),V(side*.29,2.39,.18)];shape(a.body,new T.TubeGeometry(new T.CatmullRomCurve3(pts),20,.055,10,false),trim,0,0,0,1,1,1)}}
+ m.model50={root,torso:a.body,arms:[left,a.arm],legs:a.limbs,eye,i};m.next50=1;m.move50=null;
 }
 function bossBrain50(m,dt){
  let p=m.o.position,b=m.model50,d=distance(p.x,p.z);m.o.visible=!!m.hp&&d<65;if(!m.hp)return;
