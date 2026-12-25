@@ -68,7 +68,7 @@ input{font-size:max(16px,1em)}
 #pack60 button:hover,#pack60 .worn{background:#564526;border-color:#e8c381}#pack60 small,#pack60 span{display:block;color:#c1d6d4;font:13px system-ui;letter-spacing:0;margin:5px 0}
 #pack60 h3{font:21px Georgia;color:#efcd8b;margin:19px 0 7px}#pack60 .rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:7px}#pack60 p{font:15px/1.5 system-ui;color:#e2e4d6}
 </style>
-<link rel="stylesheet" href="vale62.css"><link rel="stylesheet" href="satchel63.css"><script src="satchel64.js"></script><style>.cols63 img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 4px #000a)}.cols63 aside img{width:min(26vh,80%);margin:auto;background:radial-gradient(#b89d622b,transparent 70%)}@media(max-width:590px){.cols63 aside img{width:25%;float:right}}</style><section id=pack60 hidden><article><nav><button data-tab="Inventory">Inventory</button><button data-tab="Equipment">Equipment</button><button data-tab="Close" style="margin-left:auto">Close ×</button></nav><div id=body60></div></article></section>
+<link rel="stylesheet" href="vale62.css"><link rel="stylesheet" href="satchel63.css"><script src="satchel64.js"></script><style>.cols63 img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 4px #000a)}.cols63 aside img{width:min(26vh,80%);margin:auto;background:radial-gradient(#b89d622b,transparent 70%)}@media(max-width:590px){.cols63 aside img{width:25%;float:right}}</style><link rel="stylesheet" href="touch65.css"><section id=pack60 hidden><article><nav><button data-tab="Inventory">Inventory</button><button data-tab="Equipment">Equipment</button><button data-tab="Close" style="margin-left:auto">Close ×</button></nav><div id=body60></div></article></section>
 <section hidden id=journal><div id=book><button id=close30 style="float:right">Return · M</button>
 <div id=mapOnly38><small>RAVENBROOK</small><h2>The Outer Vale</h2>
 <button id=zoom39>Local</button><svg id=atlas viewBox="-200 -200 400 400"></svg><p>▲ You　◇ Shrine　◆ Grace　◎ Destination · Tap a region or local shrine to track it</p></div>
@@ -6186,7 +6186,7 @@ R.domElement.onpointermove=e=>{if(drag&&lookId===e.pointerId){cam+=(e.clientX-dr
 R.domElement.onpointercancel=R.domElement.onlostpointercapture=e=>{if(e.pointerId===lookId){lookId=drag=null}}
 for(let b of document.querySelectorAll('[data-k]')){b.onpointerdown=e=>{if(e.pointerType==="touch")e.preventDefault();b.setPointerCapture(e.pointerId);press(b.dataset.k)};b.onpointercancel=b.onlostpointercapture=()=>keys[b.dataset.k]=0}
 let pad=$('pad')
-function steer(e){let r=pad.getBoundingClientRect(),u=e.clientX-r.left-64,v=e.clientY-r.top-64,m=Math.max(38,Math.hypot(u,v));jx=u/m;jz=-v/m;$('stick').style.transform='translate('+jx*38+'px,'+-jz*38+'px)'}
+function steer(e){let r=pad.getBoundingClientRect(),radius=r.width*.30,u=e.clientX-r.left-r.width/2,v=e.clientY-r.top-r.height/2,m=Math.max(radius,Math.hypot(u,v));jx=u/m;jz=-v/m;$('stick').style.transform='translate('+jx*radius+'px,'+-jz*radius+'px)'}
 pad.onpointerdown=e=>{if(padId!==null)return;padId=e.pointerId;pad.setPointerCapture(e.pointerId);steer(e)};pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))steer(e)};pad.onpointercancel=pad.onlostpointercapture=e=>{if(e.pointerId!==padId)return;padId=null;jx=jz=0;$('stick').style.transform=''}
 function step(dt){
 clock+=dt;seasons34(dt);checkAltar43();stagger34(dt);cam+=((keys.arrowright||0)-(keys.arrowleft||0))*dt*2.1
