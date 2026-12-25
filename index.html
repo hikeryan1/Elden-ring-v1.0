@@ -3774,12 +3774,12 @@ let sun=new T.DirectionalLight(0xffd49a,3.55);sun.position.set(-34,41,-24);sun.c
 Object.assign(sun.shadow.camera,{left:-39,right:39,bottom:-39,top:39,near:.5,far:126});sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.025;sun.shadow.bias=-.00022
 S.add(sun,new T.HemisphereLight(0xb8d4fc,0x917050,1.46))
 let fill=new T.DirectionalLight(0xa3cfff,.72);fill.position.set(15,24,28);S.add(fill)
-const sky=new T.Mesh(new T.SphereGeometry(340,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{daylight:{value:1},overcast:{value:0}},vertexShader:`varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 w;uniform float daylight;uniform float overcast;
+const sky=new T.Mesh(new T.SphereGeometry(340,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,uniforms:{daylight:{value:1},overcast:{value:0}},vertexShader:`varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 w;uniform float daylight;uniform float overcast;
 float hash(vec2 p){return fract(sin(dot(p,vec2(61.32,37.83)))*43758.5);}
 float n(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
-void main(){vec3 p=normalize(w);vec2 a=p.xz/(max(.0,p.y)+.09)*1.7;float f=0.;float s=.55;for(int k=0;k<6;k++){f+=s*n(a);a=a*2.11+5.;s*=.49;}
+void main(){vec3 p=normalize(w);vec2 a=p.xz/(max(.0,p.y)+.35)*2.1;float f=0.;float s=.55;for(int k=0;k<6;k++){f+=s*n(a);a=a*2.11+5.;s*=.49;}
 vec3 col=mix(vec3(.99,.82,.56),vec3(.21,.33,.46),smoothstep(0.,.6,p.y));col=mix(col,vec3(.25,.27,.31)+f*.24,smoothstep(.29,.72,f));col+=vec3(1.,.7,.33)*pow(max(dot(p,normalize(vec3(-.39,.33,-1))),0.),13.)*.8;vec3 nightCol=mix(vec3(.055,.085,.15),vec3(.012,.025,.065),smoothstep(0.,.65,p.y));nightCol=mix(nightCol,vec3(.075,.095,.14),smoothstep(.32,.75,f)*.55);col=mix(nightCol,col,daylight);col=mix(col,mix(vec3(.045,.06,.09),vec3(.35,.4,.46),daylight),overcast*.65);gl_FragColor=vec4(col,1.);}`}))
-S.add(sky,sun.target)
+sky.renderOrder=-10000;sky.frustumCulled=false;S.add(sky,sun.target)
 function canvas(n=512){let c=document.createElement('canvas');c.width=c.height=n;return c.getContext('2d')}
 function surface(kind,tint,rows,cols,rough=.89){
 let q=canvas(1024);q.fillStyle='#302a26';q.fillRect(0,0,1024,1024)
@@ -5943,7 +5943,7 @@ function skyTick34(){
  let flash34=weather===3&&clock%11<.18
  if(flash34&&!storm34)fx40('thunder',.57,.88+Math.random()*.25,null,.45+Math.random()*1.6)
  storm34=flash34
- sky.material.uniforms.daylight.value=day;sky.material.uniforms.overcast.value=wet?1:weather===4?.65:0;
+ sky.material.uniforms.daylight.value=night?0:day;sky.material.uniforms.overcast.value=wet?1:weather===4?.65:0;
  sun.intensity=.34+day*3.05+(flash34?2:0);hemi34.intensity=.84+.58*day
  sun.color.setHex(0x729bea).lerp(sky34.setHex(0xffba72),day)
  S.background.setHex(0x101c37).lerp(sky34.setHex(0xe78a66),Math.min(1,day*2)).lerp(sky34.setHex(0xc1dcef),Math.max(0,day*2-1))
