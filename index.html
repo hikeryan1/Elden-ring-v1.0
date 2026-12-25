@@ -4914,7 +4914,7 @@ function impact53(power,heavy,rage){
  st=Math.max(0,st-cost)
  if(!guard){shield=false;broken53=guardCD32=.64;say('Guard broken',.8)}
  }
- const force=(power*1.48+6)*(rage?1.14:1)*(1+(maxHP()-100)/400)
+ const force=((power*1.48+6)*(below?1.21:1))*(rage?1.14:1)*(1+(maxHP()-100)/400)
  const damage=Math.ceil(force*(1-armor()*.0065)*(guard?(heavy?.36:.23):1))
  hp=Math.max(0,hp-damage);flash=.23;iframes=.21
  fx40(guard?'clang':'hit',.74,heavy?.64:.93)
@@ -4968,7 +4968,7 @@ function lead54(p,speed){
  return Math.atan2(x+vx54*t,z+vz54*t)
 }
 function volley53(m,q){
- let p=m?m.o.position:A,k=q.k,rage=m?m.hp<m.life*.5:enemyHP<=325
+ let p=m?m.o.position:A,k=q.k,rage=m?m.hp<m.life*.5:enemyHP<=life57*.66
  let speed=(k===5?25:21)+(rage?3:0),angle=lead54(p,speed)
  let spread=clamp(3.3/Math.max(1,distance(p.x,p.z)),.12,.32)
  let fan=k===7?(rage?[-2,-1,0,1,2]:[-1,0,1]):[0]
@@ -4994,12 +4994,55 @@ function track54(dt){
  p.x+=dt*s.dx;p.z+=dt*s.dz;s.t-=dt
  if(s.t>0&&!blocked(p.x,p.z,.1)&&enemyHP){
  if(distance(p.x,p.z)>.66)continue
- if(!dead&&iframes<=0&&ward37<=0&&!perfect32())impact53(s.power53,false,enemyHP<=325)
+ if(!dead&&iframes<=0&&ward37<=0&&!perfect32())impact53(s.power53,false,enemyHP<=life57*.66)
  }
  s.o.removeFromParent();wardenShots54.splice(i,1)
  }}
+const required57=5
+function won57(m){return g.kills.includes(m.id)||g.front39[m.zone39.i]===2}
+function seals57(){return wardens39.filter(won57).length}
+function next57(){
+ let m=wardens39.filter(m=>!won57(m)).sort((a,b)=>distance(a.x,a.z)-distance(b.x,b.z))[0]
+ return [m.x,m.z,'Seals '+seals57()+'/'+required57+' · Defeat '+m.title]}
+function gate57(){return seals57()<required57?'Hunt regional bosses · '+seals57()+'/'+required57:'Final battle · Hollow Warden'}
+let life57=4200,toll57=1,nextMark57=0,echo57=0
+const marks57=Array.from({length:3},()=>{
+ let o=group(0,.05,0,vault)
+ let ring=shape(o,new T.RingGeometry(.94,1,48),fireW,0,0,0,1,1,1,-pi/2)
+ let inner=shape(o,new T.RingGeometry(.9,1,48),hot,0,.01,0,1,1,1,-pi/2)
+ let flame=shape(o,cone,fireW,0,0,0,.86,1,.86)
+ o.visible=false;return {o,inner,flame}})
+function reset57(){
+ toll57=1;nextMark57=echo57=0
+ for(let m of marks57)m.o.visible=false}
+function tolls57(dt){
+ let n=enemyHP<=life57*.3?3:enemyHP<=life57*.66?2:1
+ if(n>toll57){
+ toll57=n;nextMark57=1.3;echo57=0
+ fx40('bell',.68,n===3?.65:.82)
+ if(n===3){rimW.color.setHex(0xff3421);say('Final toll · Twin eruptions and faster strikes',3)}}
+ if(n===1)return
+ nextMark57-=dt;let pending=echo57>0;echo57-=dt
+ if(nextMark57<=0||pending&&echo57<=0){
+ let m=marks57.find(m=>!m.o.visible)
+ if(m){
+ m.r=n===3?2.36:2.08;m.life=m.time=n===3?.88:1.12
+ m.o.position.set(P.x,.056,P.z);m.o.scale.set(m.r,1,m.r);m.o.visible=true
+ fx40('magic',.48,.67)}
+ if(nextMark57<=0){nextMark57=n===3?4.1:5.4;echo57=n===3?.54:0}
+ else echo57=0}
+ for(let m of marks57)if(m.o.visible){
+ let prev=m.time;m.time-=dt
+ m.inner.scale.setScalar(clamp(1-m.time/m.life,.01,1))
+ m.flame.visible=m.time<=0
+ if(prev>0&&m.time<=0){
+ fx40('thunder',.49,1.32);shakeW=.16
+ if(distance(m.o.position.x,m.o.position.z)<m.r&&!dead&&iframes<=0&&ward37<=0&&!perfect32())impact53(32,true,true)}
+ if(m.time<=0){m.flame.scale.y=Math.max(.02,4+16*m.time);m.flame.position.y=m.flame.scale.y/2}
+ if(m.time<-.25)m.o.visible=false}
+}
 function battleW(dt,d){
-let ox=A.x,oz=A.z,rage=enemyHP<=325
+let ox=A.x,oz=A.z,rage=enemyHP<=life57*.66
 function faceW(rate){let delta=Math.atan2(P.x-A.x,A.z-P.z)-enemyDir
 enemyDir+=clamp(Math.atan2(sin(delta),cos(delta)),-rate*dt,rate*dt)}
 function drive(n,side=0){move(A,(sin(enemyDir)*n+cos(enemyDir)*side)*dt,(-cos(enemyDir)*n+sin(enemyDir)*side)*dt,.52)}
@@ -5010,6 +5053,8 @@ if(rage&&!wrath){wrath=true;rimW.color.setHex(0xff8c48);say('The second toll  ·
 if(!action){
  faceW(6)
  if(cool>0)drive(d<2.1?-2:1,turn%2?3.8:-3.8)
+ else if(d>7&&d<15&&turn%2===1){
+ action='Bell breaker';lastW=action;phase=0;turn++;usedW.clear();rangeW=d-1.5;fx40('charge',.6,.64,A)}
  else if(d>7){action="Impale";cast54=true;phase=0;turn++;usedW.clear();rangeW=0;fx40("magic",.44,.8,A)}
  else{
  let picks=d>4.2?['Impale','Bell breaker']:shield&&lastW!=='Shield crush'?['Shield crush','Iron verdict']:d>3.2?['Step cut','Impale','Bell breaker','Iron verdict']:['Quickdraw','Step cut','Crosscut','Iron verdict','Shield crush']
@@ -5021,7 +5066,7 @@ if(!action){
  }}
 let active=-1
 if(action){
- let prev=phase;phase+=dt*(rage?1.23:1.08)*(turn%3===0?.88:1)
+ let prev=phase;phase+=dt*(toll57===3?1.4:rage?1.26:1.11)*(turn%3===0?.88:1)
  let jump=action==='Bell breaker',dash=action==='Impale',bash=action==='Shield crush'
  let end=movesW[action].at(-1)[0],hits=strikesW[action]
  wind=Math.max(0,hits[0][0]-phase)
@@ -5041,12 +5086,12 @@ if(jump){
  leap=1.49*4*t*(1-t)
  drive(rangeW*(ease(t)-ease((prev-.39)/.76))/dt)
  if(prev<1.15&&phase>=1.15){landW=.66;shakeW=.28;fx40('thunder',.53,1.35,A);fx40('hit',.61,.55,A)}
- }else if(cast54){if(prev<.77&&phase>=.77)volley53(null,{k:turn%2?7:5})}
+ }else if(cast54){if(prev<.77&&phase>=.77)volley53(null,{k:rage||turn%2?7:5})}
  else if(dash){drive((rangeW+.55)*(ease((phase-.68)/.42)-ease((prev-.68)/.42))/dt)}
  else if(d>1.86&&hits.some(([a])=>phase>a-.19&&phase<a+.09))drive(bash?4.2:action==="Step cut"?5.4:3.3)
  active=hits.findIndex(([a,b])=>phase>=a&&phase<=b)
  if(hits.some(([a])=>prev<a&&phase>=a))fx40('blade0',.52,.68,A)
- if(phase>=end){cast54=false;action='';cool=rage?.12:.24;wind=0;leap=0}
+ if(phase>=end){cast54=false;action='';cool=toll57===3?.08:rage?.15:.24;wind=0;leap=0}
 }
 let travel=Math.hypot(A.x-ox,A.z-oz)
 stepW+=travel*3.25;runW+=(Math.min(1,travel/dt/3)-runW)*Math.min(1,dt*16)
@@ -5069,14 +5114,14 @@ if(landW>0){
  if(Math.abs(distance(A.x,A.z)-r)<.32&&!usedW.has(99)){usedW.add(99);hurt(25)}
  sparksW.forEach((o,i)=>{o.visible=landW>0;o.position.set(A.x+sin(i*2.4)*r,Math.max(.04,4*t*(1-t)*(.22+i%5*.18)),A.z+cos(i*2.4)*r)})
 }}
-function cellar(on){clearShots54();cast54=false;vx54=vz54=0;hush41();foot33()
+function cellar(on){reset57();clearShots54();cast54=false;vx54=vz54=0;hush41();foot33()
 drink29=-1;glow29=0;vial29.visible=false;neck29.rotation.x=0;motes29.forEach(o=>o.visible=false)
 leap=landW=shakeW=stepW=runW=0;lastW='';wrath=false;rimW.color.setHex(0xcde5ff);usedW.clear()
 for(let o of [...traceW,...sparksW])o.visible=false
 doors.forEach(o=>o.rotation.y=0);below=on;(on?vault:S).add(hero.root);push=0;fight=false;turn=0;phase=0;action='';warning.visible=false
 wind=cool=stun=atk=dodge=recovery=iframes=cam=face=facing=0;pitch=.1;equip(true);keys={};jx=jz=0
 P.set(0,0,on?16:-17);A.set(0,0,-4);enemyDir=pi
-if(on){hp=maxHP();st=maxST();heals=flasks();enemyHP=650;foe.root.visible=true;say('The Bell Cellar  ·  Hold E at the doors',3)}
+if(on){hp=maxHP();st=maxST();heals=flasks();life57=4200-300*Math.max(0,seals57()-required57);enemyHP=life57;foe.root.visible=true;say('The Bell Cellar  ·  Hold E at the doors',3)}
 }
 function battle(dt,d){
 for(let {l,f} of fires){l.intensity=34+5*sin(clock*13+l.id);f.scale.y=.96+.22*sin(clock*16+l.id)}
@@ -5090,14 +5135,14 @@ warning.visible=false
 if(!enemyHP)return
 if(!fight&&P.z<8.8){fight=true;fx40('brute',.58,.83,A);fx40('bell',.55,.69);say('The Hollow Warden',1.4)}
 if(!fight)return
-battleW(dt,d)
+battleW(dt,d);if(!dead)tolls57(dt)
 }
 box(vault,wood,0,1.8,18.92,3.2,3.6,.18)
 for(let s of [-1,1])box(vault,light,s*1.53,1.8,18.78,.05,3.6,.06)
 function reset(){
 cellar(false)
 recovery=0;equip(true);facing=pace=gait=guard=trailing=stride=0;
-P.set(0,0,18);A.set(0,0,-14);hp=maxHP();st=maxST();heals=flasks();quest=0;enemyHP=650;atk=dodge=iframes=wind=cool=stun=walk=cam=face=velocity=0;pitch=.045;dead=shield=hit=false;foe.root.visible=true;enemyDir=pi;keys={};jx=jz=0
+P.set(0,0,18);A.set(0,0,-14);hp=maxHP();st=maxST();heals=flasks();quest=0;enemyHP=life57;atk=dodge=iframes=wind=cool=stun=walk=cam=face=velocity=0;pitch=.045;dead=shield=hit=false;foe.root.visible=true;enemyDir=pi;keys={};jx=jz=0
 for(let e of embers)e.taken=false
 $('line').textContent='';msgUntil=0;bellTime=-10;$('title').style.opacity=1;clock=0}
 function say(s,d=4){$('line').textContent=s;msgUntil=clock+d}
@@ -5550,6 +5595,9 @@ function prize(m,n,kind=blade()){
  let c=[12,18,32,9][m.k];g.coins+=c;m.o.visible=false;m.resp=65
  if(m.q){g.kills.push(m.id);if(!g.track&&m.q<8)g.track=m.q}
  if(m===hunter){if(g.route34===-1)g.route34=null;g.veyr=true;g.weapon=7;gear();chime();say('Sir Veyr has fallen · Nightfall equipped',5);store30();return}
+ if(m.zone39&&!g.boss){
+ let n=seals57()
+ say(m.title+' fallen · '+(n<required57?'Seals '+n+'/'+required57:n===required57?'Final seal broken · Return with both embers':'Warden weakened · −300 max HP'),5);store30();return}
  say(m.title?m.title+' defeated · +'+c+' coins':(m===keeper33?'Thorn Rider':species[m.k])+' defeated  ·  +'+c+' coins',1.65);store30()
 }
 function near30(){
@@ -5886,7 +5934,7 @@ if(!quest)return [people[0].x,people[0].z,'Speak to Mara at the well']
 let e=embers.filter(b=>!b.taken).sort((a,b)=>distance(a.x,a.z)-distance(b.x,b.z))[0]
 if(e)return [e.x,e.z,'Find the two embers · '+embers.filter(b=>b.taken).length+'/2']
 if(quest===3)return [0,0,'Bell restored · Free exploration']
-if(enemyHP)return [0,-18,'Descend beneath the bell tower']
+if(enemyHP)return seals57()<required57?next57():[0,-18,gate57()]
 return [0,-18.3,'Ring the village bell']}
 function interact(use=false){
 if(below){
@@ -5894,10 +5942,13 @@ if(!enemyHP&&distance(0,17)<2.4){if(use){cellar(false);say('Ring the village bel
 if(push<1&&distance(0,10)<2.25)return 'Hold to push  ·  '+Math.floor(push*100)+'%'
 return ''}
 let sideHint=talk55(use)||quest39(use)||event34(use)||quest33(use)||treasure32(use)||explore(use);if(sideHint)return sideHint
-if(enemyHP&&embers.every(e=>e.taken)&&distance(0,-18.5)<2.4){if(use)cellar(true);return 'Descend to the Bell Cellar'}
+if(enemyHP&&embers.every(e=>e.taken)&&distance(0,-18.5)<2.4){if(seals57()<required57){
+ if(use){g.dest39=g.hunt=g.route34=null;g.track=0;store30();say('The gate needs five regional seals. '+next57()[2],5)}
+ return gate57()}
+ if(use)cellar(true);return gate57()}
 
 for(let e of embers)if(!e.taken&&distance(e.x,e.z)<1.85){
-if(use){e.taken=true;quest=1;store30();fx40('magic',.36,1.36);say(embers.every(b=>b.taken)?'Both embers burn. Enter the cellar beneath the bell tower.':'One ember remains in the house across the street.')}
+if(use){e.taken=true;quest=1;store30();fx40('magic',.36,1.36);say(embers.every(b=>b.taken)?(seals57()>=required57?'Both embers burn. Return to the bell tower.':'Both embers burn. '+next57()[2]):'One ember remains in the house across the street.')}
 return 'Take ember'}
 let p=people.filter(p=>p.o.visible&&distance(p.x,p.z)<2.15).sort((a,b)=>distance(a.x,a.z)-distance(b.x,b.z))[0]
 if(p){
@@ -5963,7 +6014,7 @@ if(k==='o'&&heals&&hp<maxHP()&&atk<=0&&dodge<=0&&recovery<=0&&!keys.e)drink29=0}
 function pause(s){
 $('restart').textContent=dead&&below?'Retry at doors':'Return to checkpoint';paused=s;keys={};jx=jz=0;$('screen').hidden=!s;$('resume').hidden=dead
 $('heading').textContent=dead?'You fell':'Ravenbrook'
-$('story').textContent=dead&&!below?'Return to your checkpoint with your coins and upgrades.':dead?'The Warden still holds the cellar. Try blocking with J or dodging with I.':'Find Mara at the well. Bring the two embers to the bell tower and face the Hollow Warden.'}
+$('story').textContent=dead&&!below?'Return to your checkpoint with your coins and upgrades.':dead?'Dodge through the blade. Leave the burning rings before they fill. You can resume exploring by pausing after a retry and returning to your checkpoint.':'Find Mara at the well. Collect two embers and defeat five regional bosses to unlock the Hollow Warden. Each extra boss cuts 300 from his health.'}
 $('pause').onclick=()=>pause(true);$('resume').onclick=()=>pause(false);$('restart').onclick=()=>{if(dead&&below){dead=false;cellar(true)}else revive30();pause(false)}
 $('quality').onclick=()=>{high=!high;R.shadowMap.enabled=high;onresize();$('quality').textContent='Graphics · '+(high?'High':'Performance')}
 onkeydown=e=>{if(e.key===' '&&!$('bond').open&&!paused)e.preventDefault();if(!e.repeat)press(e.key.toLowerCase())};onkeyup=e=>keys[e.key.toLowerCase()]=0
@@ -6074,11 +6125,11 @@ $('hp').style.width=100*hp/maxHP()+'%';$('sta').style.width=100*st/maxST()+'%';$
 $('task').textContent=t;let angle=Math.atan2(a-P.x,P.z-b)-cam
 $('range').textContent=g.dest39==null&&g.route34==null&&g.hunt==null&&!g.track&&quest===3?'Complete':(['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/pi)%8+8)%8]+'  '+Math.round(dist)+' m')
 $('title').style.opacity=below||clock>3||distance(0,18)>2?0:1
-$('enemy').hidden=!fight||!enemyHP;$('ehp').style.width=100*enemyHP/650+'%'
+$('enemy').hidden=!fight||!enemyHP;$('ehp').style.width=100*enemyHP/life57+'%'
 $('open30').textContent='M · Map'
 $('chapter').textContent=below?'Bell Cellar':places55[g.dest39-8]?stories55[g.dest39-8][1]:lands39[g.dest39]?lands39[g.dest39].name:g.route34===-1?'Midnight Altar':g.route34!=null?'Trade & rescue':g.hunt!=null?'Treasure trail':sites[g.track][3]
 for(let [id,i,cd,label] of [['sun30',2,burst,'F Sunburst'],['dash30',4,dashCD,'R Windstep']]){$(id).hidden=!done(i);$(id).textContent=label+(cd?' '+Math.ceil(cd):'')}
-$('ename').textContent='The Hollow Warden'
+$('ename').textContent='Hollow Warden · '+['','I','II','III'][toll57]
 if(!below&&keeper33.hp&&keeper33.o.visible&&distance(keeper33.o.position.x,keeper33.o.position.z)<14){
  $('enemy').hidden=false;$('ename').textContent='The Thorn Rider';$('ehp').style.width=100*keeper33.hp/keeper33.life+'%'}
 if(!below)for(let m of [hunter,...roam,...wardens39])if(m.hp&&distance(m.o.position.x,m.o.position.z)<(m.alert>0?40:16)){
@@ -7840,7 +7891,7 @@ function pins55(){
 
 revive30();draw();requestAnimationFrame(loop)
 
-function fell30(){clearShots54();cast54=false;fx40('armor',.54,.7,A);fx40('brute',.46,.56,A);for(let o of [...traceW,...sparksW])o.visible=false;action='';wind=0;foe.root.visible=false;g.coins+=90;store30();say('The Hollow Warden has fallen.');chime()}
+function fell30(){reset57();clearShots54();cast54=false;fx40('armor',.54,.7,A);fx40('brute',.46,.56,A);for(let o of [...traceW,...sparksW])o.visible=false;action='';wind=0;foe.root.visible=false;g.coins+=500;store30();say('Hollow Warden defeated · +500 coins · Return to ring the bell',6);chime()}
 </script></body></html><!--The MIT License
 
 Copyright © 2010-2023 three.js authors
