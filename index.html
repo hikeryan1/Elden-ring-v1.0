@@ -3763,7 +3763,7 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
-</script><script>const $=id=>document.getElementById(id),V=(...p)=>new T.Vector3(...p),S=new T.Scene(),C=new T.PerspectiveCamera(63,1,.055,430),R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
+</script><script>const $=id=>document.getElementById(id),V=(...p)=>new T.Vector3(...p),S=new T.Scene(),C=new T.PerspectiveCamera(63,1,.055,1400),R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
 document.body.prepend(R.domElement);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.17
 let high=true
 onresize=()=>{R.setPixelRatio(high?Math.min(devicePixelRatio,1.65):.85);R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};onresize()
@@ -3774,7 +3774,7 @@ let sun=new T.DirectionalLight(0xffd49a,3.55);sun.position.set(-34,41,-24);sun.c
 Object.assign(sun.shadow.camera,{left:-39,right:39,bottom:-39,top:39,near:.5,far:126});sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.025;sun.shadow.bias=-.00022
 S.add(sun,new T.HemisphereLight(0xb8d4fc,0x917050,1.46))
 let fill=new T.DirectionalLight(0xa3cfff,.72);fill.position.set(15,24,28);S.add(fill)
-const sky=new T.Mesh(new T.SphereGeometry(340,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,uniforms:{daylight:{value:1},overcast:{value:0}},vertexShader:`varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 w;uniform float daylight;uniform float overcast;
+const sky=new T.Mesh(new T.SphereGeometry(1250,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,uniforms:{daylight:{value:1},overcast:{value:0}},vertexShader:`varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 w;uniform float daylight;uniform float overcast;
 float hash(vec2 p){return fract(sin(dot(p,vec2(61.32,37.83)))*43758.5);}
 float n(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
 void main(){vec3 p=normalize(w);vec2 a=p.xz/(max(.0,p.y)+.35)*2.1;float f=0.;float s=.55;for(int k=0;k<6;k++){f+=s*n(a);a=a*2.11+5.;s*=.49;}
@@ -4175,7 +4175,7 @@ for(let a=-10;a<=10;a++)for(let b=-10;b<=10;b++){
  tiles39.push({x,z})}
 function terrain39(){
  for(let t of tiles39){
- let near=(P.x-t.x)**2+(P.z-t.z)**2<(high?250:210)**2
+ let near=(P.x-t.x)**2+(P.z-t.z)**2<(high?650:480)**2
  if(near&&!t.o)t.o=makeTile39(t)
  if(t.o)t.o.visible=near}}
 function layout39(){
@@ -5789,7 +5789,7 @@ function draw(){groundActors39();terrain39();sky.position.copy(P);sun.target.pos
  if(riding&&!dizzy)$('season').textContent+=velocity>10?' · H Charge':' · K Slash'
 
  chests32.forEach(({lid,gem,shine},i)=>{gem.visible=shine.visible=!g.found.includes(i);gem.rotation.y=clock*2;gem.position.y=1.19+.08*sin(clock*3);if(!gem.visible)lid.rotation.x=Math.max(-1.78,lid.rotation.x-.09)})
-if(!below)for(let {x,z,o} of terrainChunks)o.visible=(P.x-x)**2+(P.z-z)**2<155**2
+if(!below)for(let {x,z,o} of terrainChunks)o.visible=(P.x-x)**2+(P.z-z)**2<(high?550:400)**2
 let duel=below&&fight&&enemyHP>0, d=4.55,dx=sin(cam),dz=-cos(cam)
 for(let i=.16;i<4.55;i+=.12)if(blocked(P.x-dx*i,P.z-dz*i,.12,2)){d=Math.max(.23,i-.18);break}
 let inside=!below&&Math.abs(P.x)>7.35&&Math.abs(P.x)<15.1&&Math.abs(P.z-10)<3.95
@@ -5947,8 +5947,8 @@ function skyTick34(){
  sun.color.setHex(0x729bea).lerp(sky34.setHex(0xffba72),day)
  S.background.setHex(0x101c37).lerp(sky34.setHex(0xe78a66),Math.min(1,day*2)).lerp(sky34.setHex(0xc1dcef),Math.max(0,day*2-1))
  if(wet)S.background.lerp(sky34.setHex(0x485969),.6)
- S.fog.color.copy(S.background);S.fog.density=weather===4?.057:wet?.034:P.y>0?.015:.023
- let veil=Math.exp(-Math.pow((Math.hypot(P.x,P.z)-244)/32,2));S.fog.density=Math.max(S.fog.density,.047*veil);S.fog.color.lerp(sky34.setHex(night?0x263449:0xaebbc1),veil*.78)
+ S.fog.color.copy(S.background);S.fog.density=weather===4?.025:wet?.012:high?.0028:.0038
+ let veil=Math.exp(-Math.pow((Math.hypot(P.x,P.z)-244)/32,2));S.fog.density=Math.max(S.fog.density,.032*veil);S.fog.color.lerp(sky34.setHex(night?0x263449:0xaebbc1),veil*.78)
  lunar.visible=night;lunar.position.set(P.x+25,P.y+23,P.z-48)
  lamp34.position.set(P.x,P.y+2,P.z);lamp34.intensity=night?6:0
  rain34.visible=wet;rain34.position.copy(P)
