@@ -68,7 +68,7 @@ input{font-size:max(16px,1em)}
 <dialog id=bond style="background:#172627;color:#ffe6ae;border:1px solid #bf9e62;padding:28px;text-align:center"><form method=dialog><small>THE FORGOTTEN STEED</small><h2>Name your steed</h2><p>Iona · Oh, she likes you. What'll you call her?</p><input id=horseName maxlength=32 style="user-select:text;touch-action:auto;font:18px Georgia;padding:10px"><p><button value=save>Confirm</button> <button value=later>Later</button></p></form></dialog><style>#shop{background:#132122;color:#f4dcac;border:1px solid #ac8954;text-align:center;width:min(90vw,370px)}#stock button,#field button{display:block;width:100%;margin:4px 0}#stock button:disabled{opacity:.48}#season{font-size:12px;color:#ffdb94}#lands39 button,#travel39 button{width:100%;margin:4px 0}#atlas [data-zone],summary{cursor:pointer}</style><dialog id=shop><small>RAVENBROOK · TRADERS</small><h2>Market stall</h2><p id=welcome41></p><div id=stock></div><form method=dialog><button>Leave market</button></form></dialog><div id=gallery hidden style="position:fixed;inset:0;z-index:99;text-align:center;touch-action:none;color:#ebd7ab;letter-spacing:3px;padding:3vh;text-shadow:0 2px 5px black"><small id=label36>RAVENBROOK　 /　 THE GILDED LION</small><div id=pager36 hidden><div id=note36 style="letter-spacing:normal;font-size:14px;margin-top:6px"></div><button id=prev36 aria-label="Previous item" style="position:absolute;left:2%;top:46%">‹</button><button id=next36 aria-label="Next item" style="position:absolute;right:2%;top:46%">›</button></div><div style="position:absolute;bottom:4%;left:0;width:100%"><button id=zoom35>Detail</button> <button id=turn35>Turn</button> <button id=exit35>Return · C</button></div></div><main><div id=horizon38><div id=tape38></div><span id=focus38>▼</span><span id=goal38>◆</span><span id=restPin38>✦</span></div>
 <header><div id=bars><small>✦ &nbsp; Knight of the Vale · V4.3</small><div class=bar><i id=hp></i></div><div class=bar style="width:80%"><i id=sta></i></div><small id=potions></small><button id=open30>M · Map</button><div id=season></div><div id=skills30 style="flex-wrap:wrap"><button id=special37 data-k=b>B · Special</button><button id=quick37 data-k=n>N · Item</button><button hidden id=rideBtn data-k=v>V Ride</button><button hidden id=jumpBtn data-k=" ">Jump</button><button hidden id=sun30 data-k=f></button><button hidden id=dash30 data-k=r></button></div></div><div id=quest><div id=nav31><small id=heading31></small><div id=dial31><div id=needle31>N</div><div id=arrow31>▲</div></div></div><small id=chapter>Ⅰ &nbsp; The Silent Bell</small><div id=task>Speak to Mara at the well</div><small id=range></small></div></header>
 <button id=pause>Ⅱ</button><div id=title><small>Fallen Kingdom</small><div></div>Ravenbrook<div></div></div>
-<div id=line></div><div id=prompt></div><div id=enemy hidden><span id=ename>The Sunken Monarch</span><div class=bar><i id=ehp></i></div></div>
+<div id=line></div><div id=prompt></div><div id=enemy hidden><span id=ename>The Hollow Warden</span><div class=bar><i id=ehp></i></div></div>
 <footer>WASD &nbsp; Move　 Shift &nbsp; Run　 Drag / ← → &nbsp; Look　 E &nbsp; Interact　 K &nbsp; Slash　 H Heavy　 I &nbsp; Dodge　 J &nbsp; Block　 O &nbsp; Heal　 Q &nbsp; Follow　 Esc &nbsp; Menu</footer>
 <div id=pad><div id=stick></div></div><div id=touch><button data-k=o>Heal</button><button data-k=e>Use</button><button data-k=j>Guard</button><button data-k=i>Roll</button><button data-k=h>Heavy</button><button data-k=k>Strike</button></div></main>
 <div id=screen hidden><article><small>Fallen Kingdom &nbsp; / &nbsp; 01</small><h1 id=heading>Ravenbrook</h1><p id=story></p><p>Move with WASD or the left stick. Drag to look around. Press E near people, chests and shrines. Rest at Grace to change gear and level up. Watch your green stamina bar during combat.</p><button id=resume>Continue</button> <button id=vol40>Sound · Full</button> <button id=quality>Graphics · High</button> <button id=restart>Restart</button></article></div>
@@ -4754,7 +4754,7 @@ for(let {s,parts:[thigh,shin,foot,sleeve,cuff]} of armorW){
  ;(s>0?foe.arm:foe.shield).position.copy(hand)}
 }
 function battleW(dt,d){
-let ox=A.x,oz=A.z,rage=enemyHP<=325
+let ox=A.x,oz=A.z,rage=enemyHP<=150
 function faceW(rate){let delta=Math.atan2(P.x-A.x,A.z-P.z)-enemyDir
 enemyDir+=clamp(Math.atan2(sin(delta),cos(delta)),-rate*dt,rate*dt)}
 function drive(n,side=0){move(A,(sin(enemyDir)*n+cos(enemyDir)*side)*dt,(-cos(enemyDir)*n+sin(enemyDir)*side)*dt,.52)}
@@ -4831,7 +4831,7 @@ for(let o of [...traceW,...sparksW])o.visible=false
 doors.forEach(o=>o.rotation.y=0);below=on;(on?vault:S).add(hero.root);push=0;fight=false;turn=0;phase=0;action='';warning.visible=false
 wind=cool=stun=atk=dodge=recovery=iframes=cam=face=facing=0;pitch=.1;equip(true);keys={};jx=jz=0
 P.set(0,0,on?16:-17);A.set(0,0,-4);enemyDir=pi
-if(on){hp=maxHP();st=maxST();heals=flasks();enemyHP=650;foe.root.visible=true;say('The Bell Cellar  ·  Hold E at the doors',3)}
+if(on){hp=maxHP();st=maxST();heals=flasks();enemyHP=300;foe.root.visible=true;say('The Bell Cellar  ·  Hold E at the doors',3)}
 }
 function battle(dt,d){
 for(let {l,f} of fires){l.intensity=34+5*sin(clock*13+l.id);f.scale.y=.96+.22*sin(clock*16+l.id)}
@@ -4843,7 +4843,7 @@ else push=Math.max(0,push-dt*.35)
 doors.forEach((o,i)=>o.rotation.y=(1-2*i)*push*1.57)
 warning.visible=false
 if(!enemyHP)return
-if(!fight&&P.z<8.8){fight=true;fx40('brute',.58,.83,A);fx40('bell',.55,.69);say('The Sunken Monarch',1.4)}
+if(!fight&&P.z<8.8){fight=true;fx40('brute',.58,.83,A);fx40('bell',.55,.69);say('The Hollow Warden',1.4)}
 if(!fight)return
 battleW(dt,d)
 }
@@ -4852,7 +4852,7 @@ for(let s of [-1,1])box(vault,light,s*1.53,1.8,18.78,.05,3.6,.06)
 function reset(){
 cellar(false)
 recovery=0;equip(true);facing=pace=gait=guard=trailing=stride=0;
-P.set(0,0,18);A.set(0,0,-14);hp=maxHP();st=maxST();heals=flasks();quest=0;enemyHP=650;atk=dodge=iframes=wind=cool=stun=walk=cam=face=velocity=0;pitch=.045;dead=shield=hit=false;foe.root.visible=true;enemyDir=pi;keys={};jx=jz=0
+P.set(0,0,18);A.set(0,0,-14);hp=maxHP();st=maxST();heals=flasks();quest=0;enemyHP=300;atk=dodge=iframes=wind=cool=stun=walk=cam=face=velocity=0;pitch=.045;dead=shield=hit=false;foe.root.visible=true;enemyDir=pi;keys={};jx=jz=0
 for(let e of embers)e.taken=false
 $('line').textContent='';msgUntil=0;bellTime=-10;$('title').style.opacity=1;clock=0}
 function say(s,d=4){$('line').textContent=s;msgUntil=clock+d}
@@ -5812,11 +5812,11 @@ $('hp').style.width=100*hp/maxHP()+'%';$('sta').style.width=100*st/maxST()+'%';$
 $('task').textContent=t;let angle=Math.atan2(a-P.x,P.z-b)-cam
 $('range').textContent=g.dest39==null&&g.route34==null&&g.hunt==null&&!g.track&&quest===3?'Complete':(['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/pi)%8+8)%8]+'  '+Math.round(dist)+' m')
 $('title').style.opacity=below||clock>3||distance(0,18)>2?0:1
-$('enemy').hidden=!fight||!enemyHP;$('ehp').style.width=enemyHP/6.5+'%'
+$('enemy').hidden=!fight||!enemyHP;$('ehp').style.width=enemyHP/3+'%'
 $('open30').textContent='M · Map'
 $('chapter').textContent=below?'Bell Cellar':lands39[g.dest39]?lands39[g.dest39].name:g.route34===-1?'Midnight Altar':g.route34!=null?'Trade & rescue':g.hunt!=null?'Treasure trail':sites[g.track][3]
 for(let [id,i,cd,label] of [['sun30',2,burst,'F Sunburst'],['dash30',4,dashCD,'R Windstep']]){$(id).hidden=!done(i);$(id).textContent=label+(cd?' '+Math.ceil(cd):'')}
-$('ename').textContent='The Sunken Monarch'
+$('ename').textContent='The Hollow Warden'
 if(!below&&keeper33.hp&&keeper33.o.visible&&distance(keeper33.o.position.x,keeper33.o.position.z)<14){
  $('enemy').hidden=false;$('ename').textContent='The Thorn Rider';$('ehp').style.width=100*keeper33.hp/keeper33.life+'%'}
 if(!below)for(let m of [hunter,...roam,...wardens39])if(m.hp&&distance(m.o.position.x,m.o.position.z)<16){
@@ -7078,7 +7078,7 @@ function travel39(j){
 
 revive30();draw();requestAnimationFrame(loop)
 
-function fell30(){fx40('armor',.54,.7,A);fx40('brute',.46,.56,A);for(let o of [...traceW,...sparksW])o.visible=false;action='';wind=0;foe.root.visible=false;g.coins+=90;store30();say('The Sunken Monarch has fallen.');chime()}
+function fell30(){fx40('armor',.54,.7,A);fx40('brute',.46,.56,A);for(let o of [...traceW,...sparksW])o.visible=false;action='';wind=0;foe.root.visible=false;g.coins+=90;store30();say('The Hollow Warden has fallen.');chime()}
 </script></body></html><!--The MIT License
 
 Copyright © 2010-2023 three.js authors
