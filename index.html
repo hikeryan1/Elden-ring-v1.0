@@ -5945,13 +5945,13 @@ function skyTick34(){
  let flash34=weather===3&&clock%11<.18
  if(flash34&&!storm34)fx40('thunder',.57,.88+Math.random()*.25,null,.45+Math.random()*1.6)
  storm34=flash34
- sky.material.uniforms.daylight.value=night?0:day;sky.material.uniforms.overcast.value=wet?1:weather===4?.65:0;
+ sky.material.uniforms.daylight.value=night?0:day;sky.material.uniforms.overcast.value=wet?.65:weather===4?.18:0;
  sun.intensity=.34+day*3.05+(flash34?2:0);hemi34.intensity=.84+.58*day
  sun.color.setHex(0x729bea).lerp(sky34.setHex(0xffba72),day)
  S.background.setHex(0x101c37).lerp(sky34.setHex(0xe78a66),Math.min(1,day*2)).lerp(sky34.setHex(0xc1dcef),Math.max(0,day*2-1))
  if(wet)S.background.lerp(sky34.setHex(0x485969),.6)
- S.fog.color.copy(S.background);S.fog.density=weather===4?.008:wet?.004:high?.00045:.00065
- let veil=Math.exp(-Math.pow((Math.hypot(P.x,P.z)-244)/32,2));S.fog.density=Math.max(S.fog.density,.009*veil);S.fog.color.lerp(sky34.setHex(night?0x263449:0xaebbc1),veil*.78)
+ S.fog.color.copy(S.background);S.fog.density=weather===4?.0012:wet?.001:high?.00025:.00035
+ let veil=Math.exp(-Math.pow((Math.hypot(P.x,P.z)-244)/32,2));S.fog.density=Math.max(S.fog.density,.0018*veil);S.fog.color.lerp(sky34.setHex(night?0x263449:0xaebbc1),veil*.78)
  lunar.visible=night;lunar.position.set(P.x+25,P.y+23,P.z-48)
  lamp34.position.set(P.x,P.y+2,P.z);lamp34.intensity=night?6:0
  rain34.visible=wet;rain34.position.copy(P)
