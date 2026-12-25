@@ -4145,10 +4145,27 @@ function raw39(x,z){
  let s=shore39(x,z)
  let edge=blend39((m-216)/155);return (Math.max(.2,y)*blend39(s/84)+Math.min(0,s)*.48)*edge
 }
+const places55=[]
+for(let l of lands39)for(let camp of [false,true]){
+ const line=trails39[4*l.i+(camp?2:3)]
+ let best=-Infinity,site
+ for(let j=5;j<line.length-5;j+=2){
+ let [a,b]=line[j],r=Math.atan2(line[j+4][1]-line[j-4][1],line[j-4][0]-line[j+4][0])
+ for(let yaw of [r,r+pi]){
+ let c=cos(yaw),s=sin(yaw),x=a-s*15,z=b-c*15
+ if(Math.max(Math.abs(x),Math.abs(z))<260||shore39(x,z)<50)continue
+ let gap=Math.min(...lands39.flatMap(t=>[[t.x,t.z],t.stop,t.out,t.grace]).concat(places55.map(t=>[t.x,t.z])).map(([u,v])=>Math.hypot(x-u,z-v)))
+ let score=Math.min(110,gap)-Math.abs(j/line.length-(camp?.5:.42))*110
+ if(gap>60&&score>best){
+ best=score;site={l,camp,x,z,yaw,h:raw39(x,z),at:(u,v)=>[x+c*u+s*v,z-s*u+c*v]}
+ }}}
+ places55.push(site)
+}
+function clear55(x,z,r){return places55.some(t=>(t.x-x)**2+(t.z-z)**2<r*r)}
 const field39=new Map()
 function node39(x,z){
  let key=x*10000+z,v=field39.get(key)
- if(v===undefined){v=raw39(x,z);field39.set(key,v)}return v}
+ if(v===undefined){v=raw39(x,z);for(let t of places55){let d=(x-t.x)**2+(z-t.z)**2;if(d<1600)v+=(t.h-v)*blend39((40-Math.sqrt(d))/17)}field39.set(key,v)}return v}
 function height39(x,z){
  if(Math.abs(x)<215&&Math.abs(z)<215)return 0
  let a=Math.floor(x/4)*4,b=Math.floor(z/4)*4,u=(x-a)/4,v=(z-b)/4
@@ -4227,7 +4244,7 @@ function layout39(){
  if(Math.max(Math.abs(x),Math.abs(z))<212||shore39(x,z)<12||road39(x,z,6))continue
  let l=region39(x,z),i=l.i
  if(Math.hypot(x-l.x,z-l.z)<27||Math.hypot(x-l.out[0],z-l.out[1])<22||Math.hypot(x-l.stop[0],z-l.stop[1])<17)continue
- let h=4+rand39()*14,y=height39(x,z)
+ let h=4+rand39()*14,y=height39(x,z);if(clear55(x,z,24)){if(j%5===0||i===0||i===6)rand39();continue}
  if(j%5===0||i===0||i===6){
  let r=.6+rand39()*2
  shape(null,rock,i===6?0x874a32:0x565355,x,y-.42,z,r,h*(i===0?.51:.21),r,0,x);obstacle(x,z,r*1.46,r*1.46)
@@ -4240,6 +4257,86 @@ function layout39(){
  }}
 }
 layout39()
+const arch55=new T.TorusGeometry(1,.13,6,18,pi)
+for(let t of places55){
+ let {at,h,yaw,l,camp}=t,roof=l.i%2?rust:slate
+ function put(m,u,y,v,w,b,d,g=cube,r=0){
+ let [x,z]=at(u,v);return shape(null,g,m,x,h+y,z,w,b,d,0,yaw,r)}
+ function wall(m,u,v,w,b,d){put(m,u,b/2,v,w,b,d);obstacle(...at(u,v),w,d,yaw)}
+ function cross(u,y,v,k){put(gold,u,y,v,.15*k,2*k,.15*k);put(gold,u,y+.31*k,v,1.2*k,.16*k,.16*k)}
+ function cottage(u,v){
+ wall(plaster,u,v,5,3.1,4)
+ for(let s of [-1,1]){
+ put(roof,u+s*1.36,3.74,v,3.26,.24,5,cube,-s*.49)
+ put(wood,u+s*2.4,1.55,v+2,.22,3.15,.23)
+ put(light,u+s*1.52,1.68,v+2.03,.81,1,.1)
+ put(wood,u+s*1.52,1.68,v+2.1,.09,1,.12)}
+ put(wood,u,1.13,v+2.04,1.34,2.26,.15)
+ put(wood,u,2.99,v,5.2,.26,4.26)
+ put(plaster,u,3.46,v,3.05,1,4)
+ put(stone,u+1.52,4.1,v-1,.74,2.55,.84)}
+ put(road,0,-.057,6,3,.09,20)
+ put(road,0,-.055,8,22,.09,3)
+ cottage(-11,-2)
+ // Canvas stall, produce bins and roadside lanterns
+ for(let a of [-1,1])for(let b of [-1,1])put(wood,10+a*2,1.3,6+b,.13,2.6,.13)
+ for(let j=-2;j<=2;j++)put(j%2?plaster:l.tint,10+j,2.68,6,1,.18,3.4)
+ wall(wood,10,6.7,4,.87,1)
+ for(let j=0;j<11;j++)put(j%2?red:gold,8.4+j*.32,1,6.7,.18,.17,.18,rock)
+ for(let s of [-1,1]){
+ wall(wood,s*3,13,.24,3.4,.24)
+ if(l.i===0&&camp||l.i===5&&camp){
+ let [x,z]=at(s*3,13)
+ ;(t.lamps??={})[s<0?'L':'R']=box(S,iron,x,h+3.46,z,.46,.56,.46,0,yaw)
+ }else put(light,s*3,3.46,13,.46,.56,.46)
+ put(iron,s*3,3.83,13,.47,.36,.47,cone)}
+ if(!camp){
+ cottage(11,-5)
+ wall(stone,0,-10,8.6,6,.6)
+ put(stone,0,-.04,-3,8.5,.1,14)
+ put(red,0,.025,-3,2.2,.04,14)
+ for(let s of [-1,1]){
+ wall(stone,s*4,-3,.46,5.8,14)
+ wall(stone,s*3,4,2.5,4,.6)
+ for(let v of [-9,-5,-1,3]){
+ put(stone,s*4.28,2.85,v,.82,5.8,.86)
+ put(light,s*3.745,3.4,v+1,.08,2.4,.6)}
+ put(roof,s*2.2,6.93,-3,5.13,.31,15,cube,-s*.5)
+ for(let v of [-3,0])wall(wood,s*2.54,v,1.85,.72,.48)
+ put(red,s*2.95,2.7,4.37,.92,2.72,.08);cross(s*2.95,2.84,4.48,.58)
+ for(let a of [-1,1])put(stone,s*1.84,7.14,3+a*1.48,.49,5.8,.5)
+ }
+ put(stone,0,3.42,4,1.8,1.8,2,arch55)
+ put(stone,0,5.82,3,4.1,1.24,3.4)
+ put(stone,0,9.8,3,4.46,.54,3.85)
+ put(roof,0,12,3,3.15,4.23,3.15,cone)
+ cross(0,14.85,3,1.24)
+ put(gold,0,8.15,3,.86,2.64,.86,cone)
+ put(gold,0,7,3,.9,.25,.9,cyl)
+ put(light,0,4,-9.65,1.52,1.52,.11,cyl).rotateX(pi/2)
+ cross(0,4,-9.4,1.36)
+ wall(stone,0,-8,3,1.14,1)
+ put(gold,0,1.17,-8,3.26,.15,1.18)
+ put(hot,0,1.84,-8,.24,1.4,.24,cone)
+ for(let j=0;j<5;j++){let u=-10+j%3*2,v=-11+Math.floor(j/3)*2;put(stone,u,.54,v,.86,1.1,.32);cross(u,.74,v+.2,.33)}
+ // Well
+ wall(stone,-9,7,2.3,.94,2.3)
+ put(black,-9,.96,7,.91,.06,.91,cyl)
+ for(let s of [-1,1])put(wood,-9+s,1.54,7,.13,2.42,.13)
+ put(roof,-9,2.79,7,1.92,1.3,1.92,cone)
+ }else{
+ wall(stone,0,-5,5,7,5)
+ for(let s of [-1,1])for(let a of [-1,1])put(wood,s*2,8,-5+a*2,.38,3,.38)
+ put(wood,0,7,-5,6,.48,6)
+ put(roof,0,10.8,-5,4.23,3.1,4.23,cone)
+ put(red,0,5,-2.42,1.63,3.4,.16)
+ put(light,0,8,-5,.65,2,.65,cone)
+ for(let j=0;j<3;j++)wall(stone,6+j*4,-9,.8,4,.86)
+ for(let j=0;j<2;j++)put(stone,8+j*4,4,-9,2,2,3,arch55)
+ for(let j=0;j<4;j++)put(wood,-10+j, .61,7,.47,1.22,.47,cyl)
+ wall(iron,-5,6,1.1,1.24,1.1);put(light,-5,1.85,6,.5,1.38,.5,cone)
+ }
+}
 
 const altar43=group(-71,0,-127),moon43=new T.MeshBasicMaterial({color:0x9bbfff})
 function altarDistance43(x=P.x,z=P.z){return Math.hypot(x+71,z+127)}
@@ -5612,7 +5709,7 @@ function book(){if(resting38){journeys39();field34();items32()}
  $('camp31').textContent='Checkpoint · '+(g.camp?.[2]||'Ravenbrook')+'   /   ◆ Roadside fire'
  let [tx,tz]=target()
  $('atlas').innerHTML='<defs><pattern id="pine" width="19" height="21" patternUnits="userSpaceOnUse"><path d="M8 1L2 13H14Z" fill="#283c34"/></pattern></defs><rect x="-200" y="-200" width="400" height="400" fill="url(#pine)"/><text x="168" y="-173" fill="#efd595">N ↑</text>'+roads30.map(([a,b,c,d])=>'<path stroke="#ac9466" stroke-width="2" d="M'+a+' '+b+'L'+c+' '+d+'"/>').join('')+sites.map(([x,z,n],i)=>'<g transform="translate('+x+' '+z+')" data-site="'+i+'" style="cursor:pointer"><circle r="10" fill="#1a1b18" stroke="#aa8850"/><path d="M0 -6L4 0L0 6L-4 0Z" fill="'+(g.track===i?'#ffbe49':'#e2d7b7')+'"/><text y="24" text-anchor="middle" fill="#ffecc1" stroke="#121919" stroke-width="3" paint-order="stroke" font-size="13">'+n+'</text></g>').join('')+camps31.map(([x,z])=>'<path transform="translate('+x+' '+z+')" d="M0 -5L4 0L0 5L-4 0Z" fill="#ff9957"/>').join('')+(below?'':'<circle cx="'+tx+'" cy="'+tz+'" r="6" fill="none" stroke="#ffbb4d" stroke-width="2"/><path transform="translate('+P.x+' '+P.z+') rotate('+cam*180/pi+')" fill="#8af4ef" stroke="#151a18" d="M0 -10L7 7L0 4L-7 7Z"/>')
-atlas39();pin43()
+atlas39();pin43();pins55()
 }
 let resting38=false,seat38=0,restName38='',returnRest38=false
 const graces38=[...camps31,[0,.64,'Ravenbrook'],...sites.slice(1,7)]
@@ -5720,7 +5817,7 @@ pulse=0;ring30.visible=false
  grace31=3
  say('E · Rest at Grace to level up and equip gear　 M · Map',4)}
 
-function target(){if(!below&&lands39[g.dest39])return focus39(lands39[g.dest39])
+function target(){if(!below&&places55[g.dest39-8])return task55(places55[g.dest39-8]);if(!below&&lands39[g.dest39])return focus39(lands39[g.dest39])
  if(!below&&g.route34===-1)return [-71,-127,g.veyr?'Sir Veyr defeated':hunter.hp?'Defeat Sir Veyr':night?(inside43?'Step out and re-enter the ring':'Enter the Midnight Altar'):'Midnight Altar · Return at night']
  if(!below&&g.route34!=null)return stops[g.route34]
  if(!below&&!quest&&(night||people[0].inside)&&g.hunt==null&&!g.track)return [1.28,18,'Rest at Grace until morning to meet Mara']
@@ -5739,7 +5836,7 @@ if(below){
 if(!enemyHP&&distance(0,17)<2.4){if(use){cellar(false);say('Ring the village bell.')}return 'Climb to the tower'}
 if(push<1&&distance(0,10)<2.25)return 'Hold to push  ·  '+Math.floor(push*100)+'%'
 return ''}
-let sideHint=quest39(use)||event34(use)||quest33(use)||treasure32(use)||explore(use);if(sideHint)return sideHint
+let sideHint=talk55(use)||quest39(use)||event34(use)||quest33(use)||treasure32(use)||explore(use);if(sideHint)return sideHint
 if(enemyHP&&embers.every(e=>e.taken)&&distance(0,-18.5)<2.4){if(use)cellar(true);return 'Descend to the Bell Cellar'}
 
 for(let e of embers)if(!e.taken&&distance(e.x,e.z)<1.85){
@@ -5922,7 +6019,7 @@ $('range').textContent=g.dest39==null&&g.route34==null&&g.hunt==null&&!g.track&&
 $('title').style.opacity=below||clock>3||distance(0,18)>2?0:1
 $('enemy').hidden=!fight||!enemyHP;$('ehp').style.width=100*enemyHP/650+'%'
 $('open30').textContent='M · Map'
-$('chapter').textContent=below?'Bell Cellar':lands39[g.dest39]?lands39[g.dest39].name:g.route34===-1?'Midnight Altar':g.route34!=null?'Trade & rescue':g.hunt!=null?'Treasure trail':sites[g.track][3]
+$('chapter').textContent=below?'Bell Cellar':places55[g.dest39-8]?stories55[g.dest39-8][1]:lands39[g.dest39]?lands39[g.dest39].name:g.route34===-1?'Midnight Altar':g.route34!=null?'Trade & rescue':g.hunt!=null?'Treasure trail':sites[g.track][3]
 for(let [id,i,cd,label] of [['sun30',2,burst,'F Sunburst'],['dash30',4,dashCD,'R Windstep']]){$(id).hidden=!done(i);$(id).textContent=label+(cd?' '+Math.ceil(cd):'')}
 $('ename').textContent='The Hollow Warden'
 if(!below&&keeper33.hp&&keeper33.o.visible&&distance(keeper33.o.position.x,keeper33.o.position.z)<14){
@@ -6039,7 +6136,7 @@ function seasons34(dt){
  let axis=m.route,p=m.o.position,d=m[axis]+16*sin(clock*.22+m.id)-p[axis]
  if(Math.abs(d)>.25){p[axis]+=Math.sign(d)*dt*1.9;m.o.rotation.y=axis==='x'?-Math.sign(d)*pi/2:d>0?pi:0}
  }
- town35.tick(dt)
+ town35.tick(dt);tick55(dt)
  for(let animal of animals){let {o,x,z,i,rabbit}=animal
  let p=o.position,d=distance(p.x,p.z);o.visible=d<39;if(!o.visible)continue
  flee43(animal,d);let a=d<7?Math.atan2(p.x-P.x,p.z-P.z):Math.atan2(x+3*sin(clock*.4+i)-p.x,z+3*cos(clock*.4+i)-p.z)
@@ -6408,7 +6505,7 @@ function village35(){
  else if(seen&&p.name==='Mara')msg="See those two lit doorways? That's where the embers are. Take them to the tower."
  store30();say(p.name+' · '+p.role+' — '+msg,Math.max(5,msg.split(' ').length*.44));voice41(p.name,msg,p)}
  const guides=lands39.map((l,i)=>{let x=l.grace[0]+3,z=l.grace[1]+2,o=group(x,height39(x,z),z);figure(o,i+10,'Farmer',l.tint);return {x,z,o,l,name:['Edric','Astrid','Rowan','Neris','Tomas','Mabel','Cedric','Lyra'][i]}});
- return {tick,speak,shops,residents,guides}
+ return {tick,speak,shops,residents,guides,animate,figure}
 }
 const town35=village35()
 
@@ -7074,7 +7171,7 @@ for(let l of lands39){
  let line=trails39[4*i+2+j%2],q=line[Math.floor((.1+rand39()*.8)*line.length)]
  u=q[0]+cos(a)*(j<15?6:44);v=q[1]+sin(a)*(j<15?6:44)}
  if(++tries>150){u=stop[0];v=stop[1];break}
- }while(shore39(u,v)<12||blockedWild(u,v,.66)||Math.max(Math.abs(u),Math.abs(v))<214||Math.hypot(u-out[0],v-out[1])<27||Math.hypot(u-l.grace[0],v-l.grace[1])<24)
+ }while(clear55(u,v,29)||shore39(u,v)<12||blockedWild(u,v,.66)||Math.max(Math.abs(u),Math.abs(v))<214||Math.hypot(u-out[0],v-out[1])<27||Math.hypot(u-l.grace[0],v-l.grace[1])<24)
  let type=(i+j)%4
  monster(u,v,type,j<3?100+i:0)
  let m=mobs.at(-1);m.life+=15+3*i;m.hp=g.kills.includes(m.id)?0:m.life
@@ -7300,6 +7397,7 @@ function atlas39(){
 }
 function journeys39(){
  $('lands39').innerHTML=lands39.map(l=>'<button data-zone="'+l.i+'">'+(g.front39[l.i]===2?'✓ ':'')+l.name+' · '+l.quest+'<br><small>'+focus39(l)[2]+' / '+l.reward+'</small></button>').join('')
+ $('lands39').innerHTML+=places55.map((t,j)=>'<button data-zone="'+(8+j)+'">'+t.name+(t.camp?' Outpost':' Church')+' · '+stories55[j][1]+'<br><small>'+task55(t)[2]+'</small></button>').join('')
  $('travel39').innerHTML=graces38.map(([x,z,n],j)=>g.visits39.includes(n)?'<button data-warp="'+j+'">'+n+'</button>':'').join('')
 }
 $('zoom39').onclick=()=>{local39=!local39;book()}
@@ -7595,6 +7693,93 @@ function archiveView52(index){
 }
 $('boss52').onclick=()=>archiveView52(0)
 init52()
+
+g.parish55??={}
+const folk55='Ada Bram Linn Kit Elin Cato Sorrel Walt Orla Rafe Una Silas Petra Hugh Lark Wren Ansel Moss Ivy Cole Dinah Hector Sage Ellis Neve Otto Jan Nell Abel June Corin Maeve Alba Amos Fern Giles Tilda Oak Robin Vera Enid Rufus Aster James Mira Ivo Gale Will Esme Leif Pia Reid Flora Ben Rose Hal Faye Ned Bess Asa Pearl Toby Dawn Clay'.split(' ')
+const stories55=[
+ ['Cinderwake','Ash in the Well','Clear the ash filter','Fetch clean jars','Take water to the watch'],
+ ['Coalwatch','The Last Lantern','Gather hot coals','Light the left lamp','Light the right lamp'],
+ ['Snowbell','Winter Tithe','Collect spare blankets','Bring them to the guard','Check on the elders'],
+ ['Frostgate','Signs in the Snow','Inspect the broken arch','Question the courier','Warn the church'],
+ ['Thornfield','A Bitter Harvest','Collect prepaid herbs','Rinse the roots','Bring the remedy home'],
+ ['Briar Post','Green Ribbon','Find the lost ribbon','Show it to the trader','Return it to the pilgrim'],
+ ['Reedhaven','Names of the Lost','Read the river graves','Ask who survived','Carry their names to the watch'],
+ ['Tidewatch','Flood Marks','Measure the old pier','Inspect the village well','Report the water level'],
+ ['Honeywell','Bread for the Road','Collect fresh loaves','Feed the courier','Feed the night watch'],
+ ['Millgate','A Broken Axle','Salvage an iron pin','Borrow a mallet','Repair the barrel hoops'],
+ ['Fenlight','Marsh Fever','Draw spring water','Collect feverfew','Deliver the tonic'],
+ ['Mire Post','The Fog Signal','Light the right lamp','Light the left lamp','Send the all clear'],
+ ['Claycross','A Mason’s Promise','Copy the grave carving','Find a matching stone','Give the mason the design'],
+ ['Kilnwatch','Red Seal','Collect the sealed letter','Find the church courier','Deliver the verdict'],
+ ['Evenstar','The Star Chart','Find the right sightline','Check the left sightline','Take readings to the scout'],
+ ['Dusk Post','Home Before Dawn','Find the missing runner','Collect a travel ration','Tell the family']]
+const paths55=['wmG','fLR','mgp','apG','mwg','bmP','bpG','aWg','mpG','amb','wmG','RLg','bAg','mPG','RLG','pmG']
+for(let [j,t] of places55.entries()){
+ t.j=j;t.name=stories55[j][0];t.people=[]
+ for(let [n,[u,v]] of [[-3,8],[10,8.6],[0,11],[-8,2]].entries()){
+ let [x,z]=t.at(u,v)
+ t.people.push({x,z,name:folk55[j*4+n],n,t,phase:j+n,mode:'wander',dir:t.yaw,walking:0,chat:0})}
+ if(!t.camp)graces38.push([...t.at(0,-5),t.name+' Church'])
+}
+function refresh55(t){
+ if(t.lamps)for(let [side,o] of Object.entries(t.lamps))o.material=(g.parish55[t.j]||0)>paths55[t.j].indexOf(side)+1?light:iron
+}
+places55.forEach(refresh55)
+const actors55=['Elder','Merchant','Farmer','Guard'].map((role,i)=>{
+ let o=group(),cloth=new T.MeshStandardMaterial();o.visible=false
+ return {role,o,cloth,rig:town35.figure(o,21+i,role,cloth)}})
+function tick55(dt){
+ let t=places55.find(q=>distance(q.x,q.z)<55)
+ for(let [i,a] of actors55.entries()){
+ a.o.visible=!!t&&!below;if(!a.o.visible)continue
+ let p=t.people[i]
+ if(a.site!==t){
+ a.site=t;a.cloth.color.setHSL((.09*t.j+i*.22)%1,.42,.26+.045*i)
+ a.o.scale.y=.93+.025*((t.j+i*3)%7)
+ }
+ if(i===2){
+ let old=p.u??0,u=old
+ if(distance(p.x,p.z)>2.5&&p.chat<clock){
+ u+=dt*(p.sign??1)*1.18;if(Math.abs(u)>6)p.sign=u>0?-1:1}
+ p.u=u;p.walking=+(u!==old);p.phase+=p.walking*dt*7
+ p.dir=t.yaw+(p.sign??1)*pi/2;[p.x,p.z]=t.at(u,11)}
+ a.o.position.set(p.x,t.h,p.z);town35.animate(Object.assign(p,a),dt)}
+}
+function task55(t){
+ let k=g.parish55[t.j]||0,code=('g'+paths55[t.j])[k]||'g'
+ let q='GPWA'.includes(code)?places55[t.j^1]:t
+ let n='gmp'.indexOf(code.toLowerCase()),p=q.people[n]
+ let point=p?[p.x,p.z]:q.at(...({w:[-9,5.4],a:[8,-9],b:q.camp?[-10,8.5]:[-8,-9.5],f:[-5,7.4],L:[-3,12],R:[3,12]})[({A:'a',W:'w'})[code]||code])
+ return [...point,(k===4?'Complete':k?stories55[t.j][1+k]:'Talk')+(p?' · '+p.name:'')+' · '+q.name,p]}
+function talk55(use){
+ let t=places55.find(q=>distance(q.x,q.z)<28);if(!t)return ''
+ let active=places55[g.dest39-8]
+ for(let q of new Set([active,...places55.filter(v=>g.parish55[v.j]),t])){
+ if(!q)continue
+ let j=q.j,k=g.parish55[j]||0;if(k>=4)continue
+ let [x,z,label,p]=task55(q)
+ if(distance(x,z)>2.05)continue
+ if(use){
+ if(p)p.chat=clock+5
+ g.parish55[j]=k+1;g.dest39=8+j
+ refresh55(q);let msg=task55(q)[2]
+ if(k===3){g.coins+=65;g.dest39=null;msg='Complete · +65 coins';chime()}
+ say((p?p.name+' · ':'')+stories55[j][1]+' — '+msg,5);store30()}
+ return k?label:'Talk to '+p.name+' · '+stories55[j][1]}
+ if(!t.camp&&distance(...t.at(0,-5))<2.4){
+ let name=t.name+' Church';if(use)camp31(...t.at(0,-5),name);return 'Rest at Grace · '+name}
+ for(let p of t.people)if(distance(p.x,p.z)<2.1){
+ if(use){p.chat=clock+5;say(p.name+' — '+[
+ 'We owe you a warm bed and a place at our table.',
+ 'I trade with '+places55[t.j^1].name+'. Ask '+t.people[0].name+' about work.',
+ 'I carry news between here and '+t.l.name+'.',
+ t.camp?'The altar at '+places55[t.j^1].name+' is a safe place to rest.':'Rest by the altar to open a travel route back here.'
+ ][p.n],5)}
+ return 'Talk to '+p.name}
+ return ''}
+function pins55(){
+ if(local39)return
+ for(let t of places55)$('atlas').insertAdjacentHTML?.('beforeend','<g data-zone="'+(8+t.j)+'" transform="translate('+t.x+' '+t.z+')" fill="#ffe5a9" stroke="#241912" stroke-width="4" paint-order="stroke" style="cursor:pointer"><circle r="17" fill="#302523"/><path d="'+(t.camp?'M-10 9V-9H-5V-4H5V-9H10V9Z':'M-3 12V-3H-10V-8H-3V-13H3V-8H10V-3H3V12Z')+'"/></g>')}
 
 revive30();draw();requestAnimationFrame(loop)
 
