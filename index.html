@@ -3957,9 +3957,10 @@ for(let i=0;i<28;i++){
 let x=i*.55-7.5,h=5.6+.021*x*x
 box(null,black,x,h,z,.6,.033,.04,0,0,.042*x)
 if(i%2===0)shape(null,new T.ConeGeometry(.26,.72,3),i%4?red:0xe1bd73,x,h-.32,z,1,1,.2,pi)}}
+// Advance the original grass placement RNG to preserve world layout.
 for(let i=0;i<6300;i++){
 let x=(rnd()<.5?-1:1)*(6.5+rnd()*19),z=rnd()*51-25;if(Math.abs(z)<4||(Math.abs(x)>7.5&&Math.abs(x)<15.3&&Math.abs(z-10)<4.6))continue
-shape(null,cone,i%2?0x6b7539:0x515329,x,.13,z,.042,.15+rnd()*.57,.042,0,rnd()*3,rnd()-.5)}
+rnd();rnd();rnd()}
 for(let i=0;i<1150;i++)box(null,i%2?0x935420:0xc18a32,(rnd()-.5)*14,.033,50*rnd()-25,.07,.018,.14,0,rnd()*pi)
 let leaves=[]
 for(let i=0;i<68;i++){let o=box(S,i%2?0xcf9a3c:0x974222,12-rnd()*24,rnd()*10,22-rnd()*44,.07,.012,.12);leaves.push(o)}
@@ -4094,7 +4095,7 @@ post(null,wood,x,h*.28,z,.31,h*.56,.31);obstacle(x,z,.64,.64)
 for(let k=0;k<4;k++){let r=(.23-k*.036)*h;shape(null,cone,[0x213d32,0x304a32,0x405838,0x52693b][k],x,h*(.4+k*.15),z,r,h*.45,r,0,x)}
 }
 for(let i=0;i<4100;i++){let x=rnd()*380-190,z=rnd()*380-190;if(Math.abs(x)<41&&Math.abs(z)<39)continue
-for(let j=0;j<3;j++)shape(null,cone,i%3?0x616936:0x888145,x+j*.14,.14,z,.065,.35+rnd()*.39,.06,0,x,j*.35-.35)}
+rnd();rnd();rnd()}
 let shrines=sites.map(([x,z],i)=>{
 if(!i)return null
 post(null,stone,x,.59,z,.64,1.18,.64);post(null,gold,x,1.2,z,.71,.11,.71)
@@ -4269,7 +4270,7 @@ if(j%5===0||i===0||i===6){
 let r=.6+rand39()*2
 shape(null,rock,i===6?0x874a32:0x565355,x,y-.42,z,r,h*(i===0?.51:.21),r,0,x);obstacle(x,z,r*1.46,r*1.46)
 }else if(i===4||i===3||i===5&&j%2){
-for(let k=0;k<3;k++)shape(null,cone,i===4?0xb69442:0x556835,x+k*.33,y+.39,z,.18,1.14,.18,0,x,.34)
+continue
 }else{
 post(null,wood,x,y+h*.24-.36,z,.31,h*.52,.31);obstacle(x,z,.68,.68)
 if(i===2||i===7)shape(null,rock,i===2?0x49723a:0x464270,x,y+h*.53,z,h*.31,h*.29,h*.31,0,h)
@@ -6258,7 +6259,7 @@ hero.shield.visible=!starter||shield||guard>.05||cast37?.i===22||bag60.guard!=='
 if(hero.blade.parent)hero.blade.visible=!starter||!!bag60.extra||blade()!==0||atk>0||shield||!!cast37
 if(g.exile68)interface68()
 }
-groundActors39();glint52();terrain39();craft.meadow();sky.position.copy(P);sun.target.position.copy(P);sun.position.set(P.x-34,P.y+41,P.z-24);flames38(clock);hud37();skyTick34()
+groundActors39();glint52();terrain39();sky.position.copy(P);sun.target.position.copy(P);sun.position.set(P.x-34,P.y+41,P.z-24);flames38(clock);hud37();skyTick34()
 let [mx,mz]=trail33()
 mark33.visible=!below&&!g.track&&!g.trail33&&distance(109,1)<22
 mark33.position.set(mx,2.5+.14*sin(clock*3),mz)
