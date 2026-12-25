@@ -68,7 +68,7 @@ input{font-size:max(16px,1em)}
 #pack60 button:hover,#pack60 .worn{background:#564526;border-color:#e8c381}#pack60 small,#pack60 span{display:block;color:#c1d6d4;font:13px system-ui;letter-spacing:0;margin:5px 0}
 #pack60 h3{font:21px Georgia;color:#efcd8b;margin:19px 0 7px}#pack60 .rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:7px}#pack60 p{font:15px/1.5 system-ui;color:#e2e4d6}
 </style>
-<link rel="stylesheet" href="vale62.css"><link rel="stylesheet" href="satchel63.css"><script src="satchel64.js"></script><style>.cols63 img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 4px #000a)}.cols63 aside img{width:min(26vh,80%);margin:auto;background:radial-gradient(#b89d622b,transparent 70%)}@media(max-width:590px){.cols63 aside img{width:25%;float:right}}</style><link rel="stylesheet" href="touch65.css"><section id=pack60 hidden><article><nav><button data-tab="Inventory">Inventory</button><button data-tab="Equipment">Equipment</button><button data-tab="Close" style="margin-left:auto">Close ×</button></nav><div id=body60></div></article></section>
+<link rel="stylesheet" href="vale62.css"><link rel="stylesheet" href="satchel63.css"><script src="satchel66.js"></script><style>.cols63 img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 4px #000a)}.cols63 aside img{width:min(26vh,80%);margin:auto;background:radial-gradient(#b89d622b,transparent 70%)}@media(max-width:590px){.cols63 aside img{width:25%;float:right}}</style><link rel="stylesheet" href="touch65.css"><section id=pack60 hidden><article><nav><button data-tab="Inventory">Inventory</button><button data-tab="Equipment">Equipment</button><button data-tab="Close" style="margin-left:auto">Close ×</button></nav><div id=body60></div></article></section>
 <section hidden id=journal><div id=book><button id=close30 style="float:right">Return · M</button>
 <div id=mapOnly38><small>RAVENBROOK</small><h2>The Outer Vale</h2>
 <button id=zoom39>Local</button><svg id=atlas viewBox="-200 -200 400 400"></svg><p>▲ You　◇ Shrine　◆ Grace　◎ Destination · Tap a region or local shrine to track it</p></div>
@@ -8189,6 +8189,7 @@ box(o,gold,0,.51,.402,.18,.27,.055)
 fallen62(o,finds60.length)
 }else if(type==='Golden Seed'){
 tree62(o)
+}else if(Number.isInteger(loot)){grow66(o,loot)
 }else{
 for(let j=-1;j<=1;j++){
 let u=j*.21,h=.49+.16*cos(j*4)
@@ -8237,6 +8238,7 @@ find60(-5,13,'Golden Seed')
 for(let l of lands39){
 let road=trails39[l.i*4+3],[x,z]=road[Math.floor(road.length*.47)]
 find60(x-3,z+3,'Golden Seed')}
+plant66()
 function life60(dt){
 for(let t of finds60){
 let done=bag60.seen[t.id]
@@ -8265,6 +8267,7 @@ let msg
 if(t.type==='Chest'){bag60.ore++;g.coins+=12;msg=give60(t.loot)+' · 1 stone · 12 coins';fx40('chest',.55)}
 else if(t.type==='Golden Seed'){g.seeds62=(g.seeds62||0)+1;msg='Golden Seed · Rest at Grace to add a flask charge';chime()}
 else if(t.type==='Remains'){bag60.ore+=2;msg='Found 2 smithing stones';fx40('coins',.3)}
+else if(Number.isInteger(t.loot))msg=pick66(t.loot)
 else{bag60.herbs++;msg=t.type+' · '+(bag60.herbs%3?bag60.herbs%3+'/3 herbs':'Flasks now heal '+heal60()+' HP');fx40('magic',.34)}
 say(msg,4);store30()}
 return t.type==='Chest'?'Open chest':t.type==='Remains'?'Search fallen traveler':'Gather '+t.type}
@@ -8336,6 +8339,7 @@ for(let i=11;i<31;i++)if(i!==22&&!weapon39(i)&&unlocked37(i))add('q'+i,smith36.l
 if(b.ore)add('ore','Smithing stone','Supplies','Material','Bring these stones to a blacksmith to improve equipped gear.','Held · '+b.ore,'',false,b.ore)
 if(g.seeds62)add('seed','Golden Seed','Supplies','Seed','Spend one seed at Grace to gain a permanent flask charge.','Capacity · '+flasks(),'',false,g.seeds62)
 if(b.herbs)add('herb','Healing herbs','Supplies','Herb','Mistleaf and Sunbell strengthen your flask automatically every three picks.',(3-b.herbs%3)+' until next upgrade','',false,b.herbs)
+rows66(add)
 let extra='<button data-inspect60>View relics in 3D</button><details><summary>Treasure trails</summary>'
 loot32.forEach((r,i)=>{if(!g.found.includes(i))extra+='<button data-hunt="'+i+'">'+r[2]+' · '+r[3]+'</button>'})
 if(!window.satchel63)out+=rows.map(x=>'<details><summary>'+x.name+'</summary>'+x.desc+' '+x.stats+x.buttons+'</details>').join('')+extra;else return window.satchel63($('body60'),rows,tab60,'HP '+hp+' / '+maxHP()+'　 Attack '+damage()+'　 Armor '+armor()+'%　 Coins '+g.coins,extra+'</details>',event63)}
@@ -8343,6 +8347,7 @@ $('body60').innerHTML=out}
 $('pack60').onclick=e=>{
 let el=e.target.closest('button');if(!el||el.disabled)return
 let d=el.dataset,b=bag60,note=''
+if(d.plant!==undefined)return use66(+d.plant)
 if(d.pick63||d.filter63)return render60("",d)
 if(d.inspect60!==undefined){$('pack60').hidden=true;gallery36(blade());return}
 if(d.tab)return menu60(d.tab)
