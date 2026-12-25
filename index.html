@@ -3798,7 +3798,7 @@ let tex=new T.CanvasTexture(q.canvas);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.a
 return new T.MeshStandardMaterial({map:tex,color:tint,bumpMap:tex,bumpScale:kind=='lime'?.012:.045,roughness:rough})}
 let stone=surface('stone',0xa39e91,16,8),wood=surface('wood',0x67442d,1,9),slate=surface('roof',0x45505c,24,22),plaster=surface('lime',0xead7ad,1,1),road=surface('road',0x988b78,28,19,.56),ground=surface('lime',0x686036,1,1)
 let rust=slate.clone();rust.color.setHex(0x95533b)
-const cube=new T.BoxGeometry(),cyl=new T.CylinderGeometry(1,1,1,12),ball=new T.SphereGeometry(1,16,12),rock=new T.DodecahedronGeometry(1),cone=new T.ConeGeometry(1,1,9),mats={},batches=new Map(),walls=[],embers=[],flames=[],trees=[]
+const cube=new T.BoxGeometry(),cyl=new T.CylinderGeometry(1,1,1,12),ball=new T.SphereGeometry(1,16,12),rock=new T.DodecahedronGeometry(1),cone=new T.ConeGeometry(1,1,9),mats={},batches=new Map(),walls=[],flames=[],trees=[]
 let gold=new T.MeshStandardMaterial({color:0xcb9a49,metalness:.69,roughness:.34}),iron=new T.MeshStandardMaterial({color:0x556476,metalness:.78,roughness:.34}),black=0x241f1c,brown=0x573824,red=0x812d25,light=new T.MeshBasicMaterial({color:0xffbc57}),hot=new T.MeshBasicMaterial({color:0xffea9f})
 function group(x=0,y=0,z=0,parent=S){let o=new T.Group();o.position.set(x,y,z);parent.add(o);return o}
 function shape(p,g,m,x,y,z,w,h,d,rx=0,ry=0,rz=0){
@@ -3992,7 +3992,7 @@ let hero=knight(),foe=knight(true);foe.root.scale.setScalar(1.68);foe.root.posit
 let people=[]
 function villager(x,z,color,name,text){
  people.push({x,z,o:group(x,0,z),name,text,tint:color})}
-villager(-1.85,1.96,0x3e625c,'Mara',"You hear that? Nothing. There's an ember in each of the two open houses. Take both to the bell tower, will you?")
+villager(-1.85,1.96,0x3e625c,'Mara',"Five regional bosses guard the way to the Warden.")
 villager(3,-4,0x795335,'Alden',"Watch his sword. When the Warden lifts it, roll past him. Then you've got him.")
 villager(-2.8,6,0x563348,'Elsa',"Feeling rough? Press the O key to drink. You can refill your flask at the well.")
 villager(5,15,0x475467,'Finn',"See those gold lanterns? The houses you want are right across from each other. Both doors are open.")
@@ -4001,8 +4001,7 @@ for(let s of [-1,1]){
 let x=s*12.7,z=10
 box(null,wood,x,.4,z,.77,.8,1.03);obstacle(x,z,.77,1.03)
 for(let k of [-1,1])box(null,gold,x,.426,z+k*.36,.8,.86,.057)
-let gem=shape(S,new T.OctahedronGeometry(.22),hot,x,1.34,z,1,1.55,1)
-embers.push({x,z,gem,halo:glow(x,1.38,z,2.5),taken:false})}
+}
 let bell=group(0,5.8,-19.18)
 shape(bell,new T.CylinderGeometry(.31,.69,1.12,24),gold,0,-.61,0,1,1,1);orb(bell,gold,0,-1.29,0,.14,.19,.14)
 for(let side of [-1,1]){
@@ -5143,7 +5142,6 @@ function reset(){
 cellar(false)
 recovery=0;equip(true);facing=pace=gait=guard=trailing=stride=0;
 P.set(0,0,18);A.set(0,0,-14);hp=maxHP();st=maxST();heals=flasks();quest=0;enemyHP=life57;atk=dodge=iframes=wind=cool=stun=walk=cam=face=velocity=0;pitch=.045;dead=shield=hit=false;foe.root.visible=true;enemyDir=pi;keys={};jx=jz=0
-for(let e of embers)e.taken=false
 $('line').textContent='';msgUntil=0;bellTime=-10;$('title').style.opacity=1;clock=0}
 function say(s,d=4){$('line').textContent=s;msgUntil=clock+d}
 let audio,master40,bus40,filter40,level40=2,stride40=0,lastMix40=-1
@@ -5395,7 +5393,7 @@ $('armory32').onclick=e=>{if(!resting38)return
  gear();store30();book();fx40('clang',.2,1.4)}
 
 function store30(){
- g.bell=quest;g.embers=embers.map(e=>e.taken);g.boss=!enemyHP
+ g.bell=quest;g.boss=!enemyHP
  try{localStorage.setItem(slot,JSON.stringify(g))}catch{$('persist').textContent='Session only'}
 }
 function gear(){smith36.wear()}
@@ -5597,7 +5595,7 @@ function prize(m,n,kind=blade()){
  if(m===hunter){if(g.route34===-1)g.route34=null;g.veyr=true;g.weapon=7;gear();chime();say('Sir Veyr has fallen · Nightfall equipped',5);store30();return}
  if(m.zone39&&!g.boss){
  let n=seals57()
- say(m.title+' fallen · '+(n<required57?'Seals '+n+'/'+required57:n===required57?'Final seal broken · Return with both embers':'Warden weakened · −300 max HP'),5);store30();return}
+ say(m.title+' fallen · '+(n<required57?'Seals '+n+'/'+required57:n===required57?'Final seal broken · Return to the bell tower':'Warden weakened · −300 max HP'),5);store30();return}
  say(m.title?m.title+' defeated · +'+c+' coins':(m===keeper33?'Thorn Rider':species[m.k])+' defeated  ·  +'+c+' coins',1.65);store30()
 }
 function near30(){
@@ -5914,7 +5912,7 @@ $('journal').onclick=e=>{if(e.target.closest?.('[data-altar]')){g.route34=-1;g.d
 function revive30(){hush41();for(let a of hazards39.splice(0))a.o.removeFromParent();reset37();last43=-10;hunter.hp=0;inside43=armed43=false;foot33();immune=dizzy=strain=quiet=0;queuedRoll=false
  broken53=rip32=parry32=guardCD32=0
 pulse=0;ring30.visible=false
- reset();quest=g.bell||0;embers.forEach((e,i)=>e.taken=!!g.embers?.[i]);if(g.boss){enemyHP=0;foe.root.visible=false}
+ reset();quest=g.bell||0;delete g.embers;if(g.boss){enemyHP=0;foe.root.visible=false}
  gear();hp=maxHP();st=maxST();heals=flasks();focus30=null
  if(g.camp)P.set(g.camp[0],0,g.camp[1])
  for(let s of shots31)s.o.removeFromParent();shots31=[]
@@ -5925,14 +5923,12 @@ pulse=0;ring30.visible=false
 function target(){if(!below&&places55[g.dest39-8])return task55(places55[g.dest39-8]);if(!below&&lands39[g.dest39])return focus39(lands39[g.dest39])
  if(!below&&g.route34===-1)return [-71,-127,g.veyr?'Sir Veyr defeated':hunter.hp?'Defeat Sir Veyr':night?(inside43?'Step out and re-enter the ring':'Enter the Midnight Altar'):'Midnight Altar · Return at night']
  if(!below&&g.route34!=null)return stops[g.route34]
- if(!below&&!quest&&(night||people[0].inside)&&g.hunt==null&&!g.track)return [1.28,18,'Rest at Grace until morning to meet Mara']
+ 
 if(!below&&g.hunt!=null&&!g.found.includes(g.hunt)){let [x,z,n]=loot32[g.hunt];return [x,z,'Find '+n]}
 if(!below&&g.track)return destination(g.track)
 if(below)return !enemyHP?[0,17,'Return to the bell tower']:!fight?[0,10,push<1?'Push open the iron doors':'Enter the vault']:[A.x,A.z,'Defeat the Hollow Warden']
 
-if(!quest)return [people[0].x,people[0].z,'Speak to Mara at the well']
-let e=embers.filter(b=>!b.taken).sort((a,b)=>distance(a.x,a.z)-distance(b.x,b.z))[0]
-if(e)return [e.x,e.z,'Find the two embers · '+embers.filter(b=>b.taken).length+'/2']
+
 if(quest===3)return [0,0,'Bell restored · Free exploration']
 if(enemyHP)return seals57()<required57?next57():[0,-18,gate57()]
 return [0,-18.3,'Ring the village bell']}
@@ -5942,20 +5938,17 @@ if(!enemyHP&&distance(0,17)<2.4){if(use){cellar(false);say('Ring the village bel
 if(push<1&&distance(0,10)<2.25)return 'Hold to push  ·  '+Math.floor(push*100)+'%'
 return ''}
 let sideHint=talk55(use)||quest39(use)||event34(use)||quest33(use)||treasure32(use)||explore(use);if(sideHint)return sideHint
-if(enemyHP&&embers.every(e=>e.taken)&&distance(0,-18.5)<2.4){if(seals57()<required57){
+if(enemyHP&&distance(0,-18.5)<2.4){if(seals57()<required57){
  if(use){g.dest39=g.hunt=g.route34=null;g.track=0;store30();say('The gate needs five regional seals. '+next57()[2],5)}
  return gate57()}
  if(use)cellar(true);return gate57()}
 
-for(let e of embers)if(!e.taken&&distance(e.x,e.z)<1.85){
-if(use){e.taken=true;quest=1;store30();fx40('magic',.36,1.36);say(embers.every(b=>b.taken)?(seals57()>=required57?'Both embers burn. Return to the bell tower.':'Both embers burn. '+next57()[2]):'One ember remains in the house across the street.')}
-return 'Take ember'}
 let p=people.filter(p=>p.o.visible&&distance(p.x,p.z)<2.15).sort((a,b)=>distance(a.x,a.z)-distance(b.x,b.z))[0]
 if(p){
 if(use){if(p===people[0]&&!quest)quest=1;town35.speak(p)}
 return 'Talk to '+p.name}
 if(distance(0,-18.5)<2.4){
-if(use){if(!embers.every(b=>b.taken)||enemyHP)say('The bell needs two embers and the Warden’s defeat.')
+if(use){if(enemyHP)say('Defeat the Hollow Warden first.')
 else{quest=3;store30();chime();bellTime=clock;fx40('bell',.55);say('Ravenbrook’s bell rings again. The village is yours to explore.',7)}}
 return 'Ring the bell'}
 if(distance(0,0)<3){
@@ -6014,7 +6007,7 @@ if(k==='o'&&heals&&hp<maxHP()&&atk<=0&&dodge<=0&&recovery<=0&&!keys.e)drink29=0}
 function pause(s){
 $('restart').textContent=dead&&below?'Retry at doors':'Return to checkpoint';paused=s;keys={};jx=jz=0;$('screen').hidden=!s;$('resume').hidden=dead
 $('heading').textContent=dead?'You fell':'Ravenbrook'
-$('story').textContent=dead&&!below?'Return to your checkpoint with your coins and upgrades.':dead?'Dodge through the blade. Leave the burning rings before they fill. You can resume exploring by pausing after a retry and returning to your checkpoint.':'Find Mara at the well. Collect two embers and defeat five regional bosses to unlock the Hollow Warden. Each extra boss cuts 300 from his health.'}
+$('story').textContent=dead&&!below?'Return to your checkpoint with your coins and upgrades.':dead?'Dodge through the blade. Leave the burning rings before they fill. You can resume exploring by pausing after a retry and returning to your checkpoint.':'Defeat any five regional bosses to unlock the Hollow Warden. Each extra boss cuts 300 from his health.'}
 $('pause').onclick=()=>pause(true);$('resume').onclick=()=>pause(false);$('restart').onclick=()=>{if(dead&&below){dead=false;cellar(true)}else revive30();pause(false)}
 $('quality').onclick=()=>{high=!high;R.shadowMap.enabled=high;onresize();$('quality').textContent='Graphics · '+(high?'High':'Performance')}
 onkeydown=e=>{if(e.key===' '&&!$('bond').open&&!paused)e.preventDefault();if(!e.repeat)press(e.key.toLowerCase())};onkeyup=e=>keys[e.key.toLowerCase()]=0
@@ -6117,7 +6110,6 @@ if(!below)C.position.y=Math.max(C.position.y,height39(C.position.x,C.position.z)
 if(flash>0)C.position.x+=sin(clock*80)*flash*.21
 let [a,b,t]=target(),dist=distance(a,b)
 marker.visible=halo.visible=g.dest39!=null||g.route34!=null||!!g.track||quest!==3||g.hunt!=null;marker.position.set(a,(below?0:height39(a,b))+2.78+.12*sin(clock*2.9),b);marker.rotation.y=clock*1.6;halo.position.copy(marker.position)
-for(let e of embers){e.gem.visible=e.halo.visible=!e.taken;e.gem.rotation.y=clock*1.5;e.gem.position.y=1.34+.08*sin(clock*3)}
 for(let f of flames){f.l.intensity=12+sin(clock*17)*2;f.f.scale.y=.29+.08*sin(clock*12)}
 for(let o of leaves){o.position.y=(o.position.y+.0);o.rotation.set(clock+o.position.x,clock*1.4,clock);o.position.y=10-((clock*.81+o.id*1.618)%10);o.position.x=11*sin(clock*.17+o.id)}
 bell.rotation.z=.65*sin((clock-bellTime)*4)*Math.exp(-.46*(clock-bellTime))
@@ -6610,7 +6602,7 @@ function village35(){
  else if(p.role==='Guard'&&g.rescued.length)msg={"Alden": ["You got one of them home. Thank you.", "Two back safe. That's down to you.", "All three made it home. I owe you one."], "Garrick": ["One made it back. I hear we have you to thank.", "Two of ours came home today. Good work.", "Three out of three. I can't thank you enough."]}[p.name][g.rescued.length-1]
  else if(seen&&p.name==='Elsa')msg="Oh, you're back. Here, top up your flasks before you go."
  else if(seen&&p.name==='Finn')msg="I've got a basket set aside for market. Oren's down by the south road."
- else if(seen&&p.name==='Mara')msg="See those two lit doorways? That's where the embers are. Take them to the tower."
+ else if(p.name==='Mara')msg=!enemyHP?"The Warden is gone. Ring the bell!":seals57()>=required57?"The cellar is open. The Warden waits beneath the bell tower.":"Five regional bosses hold the cellar shut. You've beaten "+seals57()+". Follow the compass to the next one."
  store30();say(p.name+' · '+p.role+' — '+msg,Math.max(5,msg.split(' ').length*.44));voice41(p.name,msg,p)}
  const guides=lands39.map((l,i)=>{let x=l.grace[0]+3,z=l.grace[1]+2,o=group(x,height39(x,z),z);figure(o,i+10,'Farmer',l.tint);return {x,z,o,l,name:['Edric','Astrid','Rowan','Neris','Tomas','Mabel','Cedric','Lyra'][i]}});
  return {tick,speak,shops,residents,guides,animate,figure}
@@ -6788,8 +6780,8 @@ function foundry36(){
  if(i===2)for(let j=-1;j<=1;j++)jewel(p,j?frost:ice31,j*.18,0,0,.102,j?.256:.43,.103).rotation.z=-j*.39
  if(i===3){orb(p,ice31,0,0,0,.185,.185,.185);for(let s of [-1,1])band(p,blue,0,0,0,.323,.018,.61,s*.8)}
  }
- embers.forEach((e,i)=>{
- e.gem.removeFromParent();let p=e.gem=group(e.x,1.34,e.z)
+ let seals58=[loose(),loose()]
+ seals58.forEach((p,i)=>{
  if(i===0){box(p,bronze,0,-.139,0,.24,.072,.24);for(let s of [-1,1])bar(p,gold,[s*.096,-.12,0],[s*.15,.147,0],.014)
  jewel(p,hot,0,.029,0,.105,.215,.107)}
  else{band(p,bronze,0,0,0,.177,.028);for(let j=-1;j<=1;j++)jewel(p,j?ember31:hot,j*.068,0,0,.059,j?.127:.228,.056).rotation.z=-j*.31}
@@ -6820,9 +6812,9 @@ function foundry36(){
  band(coin,gold,0,0,.03*s,.174,.012)
  box(coin,gold,0,0,s*.031,.157,.157,.023,0,0,.785)
  jewel(coin,bronze,0,0,s*.047,.059,.082,.022)}
- let modelList=[...blades,...charms,flask,whistle,...relics,...embers.map(e=>e.gem),armor,saddle,coin,hero.shield]
- let labels=[...weapons,...charms32,'Crimson flask','Silver whistle','Smith’s hammer','Moonstone · Halo','Moonstone · Shards','Moonstone · Eclipse','Lantern ember','Crown ember','Brigandine','Sunsteel tack','Vale coin','Lion shield']
- let descriptions=['Straight fuller and a wheel pommel','Barbed edges and a thorn guard','Winged quillons and a crown pommel','A crystalline blade with splintered guards','Hooked dagger with a ring pommel','Notched cleaver with a reinforced spine','Swept edge and a knuckle bow','Twin prongs around suspended stars',...effects32,'Restores up to 45 health','Calls your steed','Return it to Alderwick','Western circle','Eastern circle','Northern circle','One of two bell embers','One of two bell embers','8% more damage resistance','Improves gallop speed','Trade and train','Block or time a perfect guard']
+ let modelList=[...blades,...charms,flask,whistle,...relics,...seals58,armor,saddle,coin,hero.shield]
+ let labels=[...weapons,...charms32,'Crimson flask','Silver whistle','Smith’s hammer','Moonstone · Halo','Moonstone · Shards','Moonstone · Eclipse','Lantern seal','Crown seal','Brigandine','Sunsteel tack','Vale coin','Lion shield']
+ let descriptions=['Straight fuller and a wheel pommel','Barbed edges and a thorn guard','Winged quillons and a crown pommel','A crystalline blade with splintered guards','Hooked dagger with a ring pommel','Notched cleaver with a reinforced spine','Swept edge and a knuckle bow','Twin prongs around suspended stars',...effects32,'Restores up to 45 health','Calls your steed','Return it to Alderwick','Western circle','Eastern circle','Northern circle','Defeat one regional boss','Defeat three regional bosses','8% more damage resistance','Improves gallop speed','Trade and train','Block or time a perfect guard']
  for(let l of lands39){
  let p=loose(),i=l.i,m=new T.MeshBasicMaterial({color:l.color})
  if(i<4){
@@ -6878,7 +6870,7 @@ const moves37=[
  ['Lion bash',.59,5,1.19,2.46,1.19,22,'Shield bash knocks enemies back.']
 ]
 const tints37=[0xffe2ac,0x89ce64,0xffc144,0x91eeff,0xef675b,0xd59256,0xf9e39d,0xca91ff,0xc4ed7e,0xff6344,0xbccada,0xff4252,0x6bf7da,0xff9b4e,0xb3f3ff,0x64b4ff,0x9881ff,0xffb338,0xff5e24,0xb2c5da,0xffdc58,0xffed86,0xffad58]
-const unlocked37=i=>i>=23?g.front39?.[i-23]===2:i<8?known32(i):i<11?g.found.includes([1,2,4][i-8]):i===11||i===22?true:i===12?done(7):i<17?g.items.includes(i-13):i<19?embers[i-17].taken:i===19?owns(1):i===20?owns(3):i===21&&g.coins>0
+const unlocked37=i=>i>=23?g.front39?.[i-23]===2:i<8?known32(i):i<11?g.found.includes([1,2,4][i-8]):i===11||i===22?true:i===12?done(7):i<17?g.items.includes(i-13):i<19?seals57()>=(i===17?1:3):i===19?owns(1):i===20?owns(3):i===21&&g.coins>0
 const selected37=()=>g.quick37>=8&&(g.quick37<23||g.quick37>=27&&g.quick37<31)&&unlocked37(g.quick37)?g.quick37:22
 let cast37=null,cd37=Array(31).fill(0),ward37=0,fx37=[],held37=null
 function details37(i){
@@ -7504,7 +7496,7 @@ function atlas39(){
  }
 }
 function journeys39(){
- $('lands39').innerHTML=lands39.map(l=>'<button data-zone="'+l.i+'">'+(g.front39[l.i]===2?'✓ ':'')+l.name+' · '+l.quest+'<br><small>'+focus39(l)[2]+' / '+l.reward+'</small></button>').join('')
+ $('lands39').innerHTML=lands39.map(l=>'<button data-zone="'+l.i+'">'+(g.front39[l.i]===2?'✓ ':'')+l.name+' · '+l.boss+(won57(l.chief)?' ✓':'')+'<br><small>'+l.quest+' · '+focus39(l)[2]+' / '+l.reward+'</small></button>').join('')
  $('lands39').innerHTML+=places55.map((t,j)=>'<button data-zone="'+(8+j)+'">'+t.name+(t.camp?' Outpost':' Church')+' · '+stories55[j][1]+'<br><small>'+task55(t)[2]+'</small></button>').join('')
  $('travel39').innerHTML=graces38.map(([x,z,n],j)=>g.visits39.includes(n)?'<button data-warp="'+j+'">'+n+'</button>':'').join('')
 }
