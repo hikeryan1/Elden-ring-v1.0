@@ -4269,7 +4269,7 @@ function checkAltar43(){
  const active=night&&!g.veyr&&!below&&!dead
  moonStone43.material=boundary43.material=active?moon43:gold
  if(!active||!inside){
- if(hunter.hp){hunter.hp=hunter.wind=hunter.alert=0;hunter.o.visible=false;hunter.bar.hidden=true}
+ if(hunter.hp){cancel53(hunter);hunter.hp=hunter.wind=hunter.alert=0;hunter.o.visible=false;hunter.bar.hidden=true}
  armed43=false
  }else if(!inside43)armed43=true
  inside43=inside
@@ -4753,18 +4753,78 @@ for(let {s,parts:[thigh,shin,foot,sleeve,cuff]} of armorW){
  span(sleeve,shoulder,elbow);span(cuff,elbow,hand)
  ;(s>0?foe.arm:foe.shield).position.copy(hand)}
 }
+// Boss damage preserves gear progression while reducing the effectiveness of holding guard.
+function impact53(power,heavy,rage){
+ const cost=heavy?60:29,guard=shield&&st>=cost
+ if(shield){
+ st=Math.max(0,st-cost)
+ if(!guard){shield=false;broken53=guardCD32=.64;say('Guard broken',.8)}
+ }
+ const force=(power*1.48+6)*(rage?1.14:1)*(1+(maxHP()-100)/400)
+ const damage=Math.ceil(force*(1-armor()*.0065)*(guard?(heavy?.36:.23):1))
+ hp=Math.max(0,hp-damage);flash=.23;iframes=.21
+ fx40(guard?'clang':'hit',.74,heavy?.64:.93)
+ if(!hp){dead=true;hush41();fx40('bell',.57,.55);pause(true)}
+}
+const styles53=[
+ [1,4,6],[5,7,8],[2,3,4],[3,8,9],[0,2,9],[5,6,8],[0,1,2],[4,6,8],[2,3,6],[3,7,9]
+]
+const tell53=['Wide cut','Crushing blow','Triple cut','Charge','Leaping slam','Bolt','Shockwave','Volley','Marked ground','Whirlwind']
+function aim53(m,d,rage){
+ let i=m.model50.i,style=styles53[i],recent=m.recent50??=[]
+ let pool=d>11?[5,7,8]:d>6?[3,4,7,8]:d>3.4?[0,2,3,4,6,9]:[0,1,2,3,4,6,9]
+ let valid=pool.filter(k=>!recent.slice(-2).includes(k))
+ if(shield&&d<3.3&&valid.includes(1))return 1
+ if(drink29>=0&&d>4&&valid.includes(3))return 3
+ if(drink29>=0&&valid.includes(7))return 7
+ let favored=valid.filter(k=>style.includes(k))
+ if(favored.length&&Math.random()<(rage?.85:.69))valid=favored
+ return valid[Math.floor(Math.random()*valid.length)]
+}
+const circle53=new T.RingGeometry(.93,1,52)
+function warning53(m,q,p,wind){
+ let k=q.k
+ if(![4,6,8,9].includes(k))return
+ if(!m.ring53){
+ let mat=new T.MeshBasicMaterial({color:m.model50.eye.color.clone(),transparent:true,opacity:.68,depthWrite:false,side:T.DoubleSide})
+ m.ring53=shape(S,circle53,mat,0,0,0,1,1,1,-pi/2)
+ m.ring53.castShadow=false
+ }
+ let r=m.ring53,x=k===8?q.x:p.x,z=k===8?q.z:p.z
+ r.visible=q.t<wind+(k===8?.46:k===9?.71:.04)
+ r.scale.setScalar(k===8?3.2:k===6?5.5:k===9?4.4:4.8)
+ r.position.set(x,height39(x,z)+.13,z)
+ r.material.opacity=.48+.38*Math.sin(Math.min(1,q.t/ wind)*1.57)
+}
+function cancel53(m){
+ if(m.ring53)m.ring53.visible=false
+ m.move50=null;m.next50=.53
+ let b=m.model50
+ if(!b)return
+ b.root.position.y=b.root.rotation.y=0;b.torso.rotation.set(0,0,0)
+ b.arms.forEach((o,j)=>o.rotation.set(j?-.34:0,0,j?.12:0))
+ b.scythe?.pose(null)
+}
+function volley53(m,q){
+ let p=m.o.position,k=q.k,rage=m.hp<m.life*.5
+ let angles=k===7?(rage?[-.32,-.16,0,.16,.32]:[-.19,0,.19]):[0]
+ for(let offset of angles){
+ bolt31(m)
+ let shot=shots31.at(-1),speed=k===5?19:14
+ shot.dx=sin(q.a+offset)*speed;shot.dz=cos(q.a+offset)*speed
+ shot.power53=k===5?28:21;shot.t=2
+ shot.o.scale.multiplyScalar(1.6)
+ }
+}
+
 function battleW(dt,d){
-let ox=A.x,oz=A.z,rage=enemyHP<=210
+let ox=A.x,oz=A.z,rage=enemyHP<=325
 function faceW(rate){let delta=Math.atan2(P.x-A.x,A.z-P.z)-enemyDir
 enemyDir+=clamp(Math.atan2(sin(delta),cos(delta)),-rate*dt,rate*dt)}
 function drive(n,side=0){move(A,(sin(enemyDir)*n+cos(enemyDir)*side)*dt,(-cos(enemyDir)*n+sin(enemyDir)*side)*dt,.52)}
 function hurt(power,crush=false){
  if(ward37>0||iframes>0||dead||perfect32())return
- power*=1.22;
- let guard=shield&&st>=14
- if(guard){st=Math.max(0,st-(crush?52:17));if(crush)shield=false}
- hp=Math.max(0,hp-Math.ceil((guard?power*.18:power)*(1-armor()/100)));flash=.2;iframes=.2;fx40(guard?'clang':'hit',.63,.88)
- if(!hp){dead=true;hush41();fx40('bell',.57,.55);pause(true)}}
+ impact53(power,crush||power>=33,rage)}
 if(rage&&!wrath){wrath=true;rimW.color.setHex(0xff8c48);say('The second toll  ·  His blade ignites',2);fx40('brute',.61,.69);fx40('magic',.41,.61)}
 if(!action){
  faceW(6)
@@ -4821,7 +4881,7 @@ if(active>=0){
 }
 if(landW>0){
  landW-=dt;let t=1-landW/.66,r=.34+t*5.3
- warning.visible=false;warning.position.set(A.x,.053,A.z);warning.scale.setScalar(r/4)
+ warning.visible=true;warning.position.set(A.x,.053,A.z);warning.scale.setScalar(r/4)
  if(Math.abs(distance(A.x,A.z)-r)<.32&&!usedW.has(99)){usedW.add(99);hurt(25)}
  sparksW.forEach((o,i)=>{o.visible=landW>0;o.position.set(A.x+sin(i*2.4)*r,Math.max(.04,4*t*(1-t)*(.22+i%5*.18)),A.z+cos(i*2.4)*r)})
 }}
@@ -4832,7 +4892,7 @@ for(let o of [...traceW,...sparksW])o.visible=false
 doors.forEach(o=>o.rotation.y=0);below=on;(on?vault:S).add(hero.root);push=0;fight=false;turn=0;phase=0;action='';warning.visible=false
 wind=cool=stun=atk=dodge=recovery=iframes=cam=face=facing=0;pitch=.1;equip(true);keys={};jx=jz=0
 P.set(0,0,on?16:-17);A.set(0,0,-4);enemyDir=pi
-if(on){hp=maxHP();st=maxST();heals=flasks();enemyHP=420;foe.root.visible=true;say('The Bell Cellar  ·  Hold E at the doors',3)}
+if(on){hp=maxHP();st=maxST();heals=flasks();enemyHP=650;foe.root.visible=true;say('The Bell Cellar  ·  Hold E at the doors',3)}
 }
 function battle(dt,d){
 for(let {l,f} of fires){l.intensity=34+5*sin(clock*13+l.id);f.scale.y=.96+.22*sin(clock*16+l.id)}
@@ -4853,7 +4913,7 @@ for(let s of [-1,1])box(vault,light,s*1.53,1.8,18.78,.05,3.6,.06)
 function reset(){
 cellar(false)
 recovery=0;equip(true);facing=pace=gait=guard=trailing=stride=0;
-P.set(0,0,18);A.set(0,0,-14);hp=maxHP();st=maxST();heals=flasks();quest=0;enemyHP=420;atk=dodge=iframes=wind=cool=stun=walk=cam=face=velocity=0;pitch=.045;dead=shield=hit=false;foe.root.visible=true;enemyDir=pi;keys={};jx=jz=0
+P.set(0,0,18);A.set(0,0,-14);hp=maxHP();st=maxST();heals=flasks();quest=0;enemyHP=650;atk=dodge=iframes=wind=cool=stun=walk=cam=face=velocity=0;pitch=.045;dead=shield=hit=false;foe.root.visible=true;enemyDir=pi;keys={};jx=jz=0
 for(let e of embers)e.taken=false
 $('line').textContent='';msgUntil=0;bellTime=-10;$('title').style.opacity=1;clock=0}
 function say(s,d=4){$('line').textContent=s;msgUntil=clock+d}
@@ -5059,7 +5119,7 @@ const cuts43=[
  [.65,1.62,-.05, -.14,.97,-.15, .84,-.67,-1.38,1.28]
 ]
 let cut43=0,next43=0,heavyNext43=0,last43=-10
-let heavy32=false,parry32=0,rip32=0,bonus32=1,guardCD32=0
+let broken53=0,heavy32=false,parry32=0,rip32=0,bonus32=1,guardCD32=0
 function perfect32(){
  if(!shield||parry32<=0)return false
  parry32=0;iframes=.32;rip32=2.6;st=Math.min(maxST(),st+18)
@@ -5208,8 +5268,8 @@ sites.push([109,1,'East Stables','The Forgotten Steed','Meet Iona west of Alderw
 villager(109,1,0x206579,'Iona',"South, along the pines.")
 monster(120,89,2,7)
 const keeper33=mobs[mobs.length-1]
-keeper33.life=350
-if(keeper33.hp)keeper33.hp=350
+keeper33.life=545
+if(keeper33.hp)keeper33.hp=keeper33.life
 keeper33.o.scale.setScalar(1.18);bossModel50(keeper33,8,0x9fb75b)
 for(let s of [-1,1])shape(keeper33.body,cone,hot,s*.31,2.2,0,.12,.65,.12,0,0,-s*.44)
 let safe33=null,riding=false,air=0,vy33=0,beat33=0
@@ -5301,7 +5361,7 @@ function prize(m,n,kind=blade()){
  burst37(kind,m.o.position.x,m.k===3?.52:1,m.o.position.z,.43+.06*(kind%5),face,true)
  m.flinch=.16;m.hp=Math.max(0,m.hp-n);enemy41(m,m.hp?"hurt":"fall");fx40(m.k===2?'clang':'hit',.5,m.hp?1:.74,m.o.position)
  if(m.hp)return
- m.bind37=m.slow37=m.recoil37=0;m.o.rotation.z=0
+ if(m.model50)cancel53(m);m.bind37=m.slow37=m.recoil37=0;m.o.rotation.z=0
  if(g.charm===1)hp=Math.min(maxHP(),hp+10)
  let c=[12,18,32,9][m.k];g.coins+=c;m.o.visible=false;m.resp=65
  if(m.q){g.kills.push(m.id);if(!g.track&&m.q<8)g.track=m.q}
@@ -5319,6 +5379,7 @@ function clear31(x,z,u,v,r=.13){
  return true}
 function hurt31(n,heavy=false,source){
  if(ward37>0||iframes>0||dead||grace31>0||perfect32())return
+ if(source&&(source.elite||source===keeper33))return impact53(n,heavy,source.hp<source.life*.5)
  let block=shield&&st>=10;if(block)st=Math.max(0,st-(heavy?32:10))
  if(!block&&source&&!source.elite&&source!==keeper33&&immune<=0){
   const power=heavy?150:source.title==='Vale bear'?82:[55,57,76,42][source.k]
@@ -5331,7 +5392,7 @@ function hurt31(n,heavy=false,source){
    impactBack=(dz*cos(facing)-dx*sin(facing))/len
   }
  }
- if(source&&(source.elite||source===keeper33))n*=source.hp<source.life*.5?1.35:1.2;
+ 
  n*=night?1.2:1
  hp=Math.max(0,hp-Math.ceil(n*(block?.22:1)*(1-armor()/100)))
  flash=.2;iframes=.46;fx40(block?'clang':'hit',.65,heavy?.68:1)
@@ -5366,6 +5427,7 @@ function brain31(m,dt){if(m===keeper33&&!(g.trail33>=2))return
  if(m.alert<=0)enemy41(m,"alert");m.alert=4;m.tx=P.x;m.tz=P.z}
  if(!leash||grace31>0)m.alert=m.wind=0
  if(m===hunter){speed=6.8;m.alert=4;m.tx=P.x;m.tz=P.z}
+ if(m.elite)speed=m.hp<m.life*.5?5.6:4.3
  let chase=m.alert>0,reach=[3.75,9,2.95,2.85][k]
  if(!m.wind&&m.back<=0){
  if(!chase&&m.route){walk=true;m.stride+=dt*5}else if(!chase){
@@ -5393,6 +5455,7 @@ function brain31(m,dt){if(m===keeper33&&!(g.trail33>=2))return
  o.rotation.y+=clamp(Math.atan2(sin(da),cos(da)),-dt*6,dt*6)}
  if(m.wind>0){
  m.wind=Math.max(0,m.wind-dt)
+ if(m.elite&&m.wind<.32&&d>1.9)steer31(m,o.rotation.y+pi,dt*5.8,true)
  if((k===0||k===3)&&m.wind<.22)steer31(m,o.rotation.y+pi,dt*(k===0?11:8),true)
  if(!m.wind){
  m.back=k===2?.56:.3;m.cd=[1.45,2.05,1.85,1.08][k];m.side*=-1
@@ -5434,7 +5497,8 @@ function update31(dt){
  grace31-=dt
  for(let m of mobs)brain31(m,dt)
  shots31=shots31.filter(s=>{let p=s.o.position;p.y-=height39(p.x,p.z);p.x+=s.dx*dt;p.z+=s.dz*dt;p.y+=height39(p.x,p.z)-dt*.39;s.t-=dt
- if(distance(p.x,p.z)<.55){hurt31(19,false,s.source);s.t=0}
+ if(s.power53&&!s.source.hp){s.o.removeFromParent();return false}
+ if(distance(p.x,p.z)<(s.power53?.69:.55)){hurt31(s.power53||19,false,s.source);s.t=0}
  if(s.t<=0||blockedWild(p.x,p.z,.1)){s.o.removeFromParent();return false}return true})}
 const camps31=[[1.28,18,"South Gate"],[-60,-3,'West Road'],[60,-3,'East Road'],[3,43,'Pine Gate'],[120,-61,'North Road']]
 for(let [x,z] of camps31.slice(1)){
@@ -5612,13 +5676,13 @@ $('journal').onclick=e=>{if(e.target.closest?.('[data-altar]')){g.route34=-1;g.d
  if(g.coins<c||g.ranks[i]>=8)return
  g.coins-=c;g.ranks[i]++;if(!i)hp+=15;if(i===1)st+=12;store30();fx40('magic',.43,1.16);book()}
 function revive30(){hush41();for(let a of hazards39.splice(0))a.o.removeFromParent();reset37();last43=-10;hunter.hp=0;inside43=armed43=false;foot33();immune=dizzy=strain=quiet=0;queuedRoll=false
- rip32=parry32=guardCD32=0
+ broken53=rip32=parry32=guardCD32=0
 pulse=0;ring30.visible=false
  reset();quest=g.bell||0;embers.forEach((e,i)=>e.taken=!!g.embers?.[i]);if(g.boss){enemyHP=0;foe.root.visible=false}
  gear();hp=maxHP();st=maxST();heals=flasks();focus30=null
  if(g.camp)P.set(g.camp[0],0,g.camp[1])
  for(let s of shots31)s.o.removeFromParent();shots31=[]
- for(let m of mobs){m.o.position.set(m.x,0,m.z);m.alert=m.wind=m.back=0;m.o.visible=false;m.rage43=false;m.vocal41=0;if(m.hp)m.hp=m.life}
+ for(let m of mobs){m.o.position.set(m.x,0,m.z);m.alert=m.wind=m.back=0;m.o.visible=false;if(m.model50)cancel53(m);m.rage43=false;m.vocal41=0;if(m.hp)m.hp=m.life}
  grace31=3
  say('E · Rest at Grace to level up and equip gear　 M · Map',4)}
 
@@ -5738,7 +5802,7 @@ function steer(e){let r=pad.getBoundingClientRect(),u=e.clientX-r.left-64,v=e.cl
 pad.onpointerdown=e=>{if(padId!==null)return;padId=e.pointerId;pad.setPointerCapture(e.pointerId);steer(e)};pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))steer(e)};pad.onpointercancel=pad.onlostpointercapture=e=>{if(e.pointerId!==padId)return;padId=null;jx=jz=0;$('stick').style.transform=''}
 function step(dt){
 clock+=dt;seasons34(dt);checkAltar43();stagger34(dt);cam+=((keys.arrowright||0)-(keys.arrowleft||0))*dt*2.1
-parry32-=dt;rip32-=dt;guardCD32-=dt
+broken53-=dt;parry32-=dt;rip32-=dt;guardCD32-=dt
 atk-=dt/(cast37?cast37.a[1]:speed32[blade()]*(heavy32?1.66:1));advance37(dt);dodge-=dt;iframes-=dt;cool-=dt;stun=Math.max(0,stun-dt);flash-=dt
 glow29=Math.max(0,glow29-dt)
 if(drink29>=0){
@@ -5746,7 +5810,7 @@ if(drink29>=0){
  if(old<.72&&drink29>=.72){hp=Math.min(maxHP(),hp+45);heals--;fx40('flask',.46);glow29=.76}
  if(drink29>=1.39)drink29=-1
 }
-shield=!dizzy&&drink29<0&&!!keys.j&&st>1&&atk<=0&&dodge<=0
+shield=broken53<=0&&!dizzy&&drink29<0&&!!keys.j&&st>1&&atk<=0&&dodge<=0
 let [u,v]=direction(),m=Math.hypot(u,v),run=drink29<0&&(keys.shift||Math.hypot(jx,jz)>.96)&&m&&st>1&&!shield
 velocity=riding?(run?(owns(3)?18:15):9):drink29>=0?1.55:dodge>0?6.4:atk>0?1.4:shield?2.05:run?6.6:3.95
 if(dizzy||cast37){u=v=m=0;run=false}
@@ -5818,7 +5882,7 @@ $('hp').style.width=100*hp/maxHP()+'%';$('sta').style.width=100*st/maxST()+'%';$
 $('task').textContent=t;let angle=Math.atan2(a-P.x,P.z-b)-cam
 $('range').textContent=g.dest39==null&&g.route34==null&&g.hunt==null&&!g.track&&quest===3?'Complete':(['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/pi)%8+8)%8]+'  '+Math.round(dist)+' m')
 $('title').style.opacity=below||clock>3||distance(0,18)>2?0:1
-$('enemy').hidden=!fight||!enemyHP;$('ehp').style.width=enemyHP/4.2+'%'
+$('enemy').hidden=!fight||!enemyHP;$('ehp').style.width=100*enemyHP/650+'%'
 $('open30').textContent='M · Map'
 $('chapter').textContent=below?'Bell Cellar':lands39[g.dest39]?lands39[g.dest39].name:g.route34===-1?'Midnight Altar':g.route34!=null?'Trade & rescue':g.hunt!=null?'Treasure trail':sites[g.track][3]
 for(let [id,i,cd,label] of [['sun30',2,burst,'F Sunburst'],['dash30',4,dashCD,'R Windstep']]){$(id).hidden=!done(i);$(id).textContent=label+(cd?' '+Math.ceil(cd):'')}
@@ -5829,6 +5893,10 @@ if(!below)for(let m of [hunter,...roam,...wardens39])if(m.hp&&distance(m.o.posit
  $('enemy').hidden=false;$('ename').textContent=m.title;$('ehp').style.width=100*m.hp/m.life+'%';break}
 hud31(angle)
 let hint=interact();$('prompt').textContent=hint?'E  ·  '+hint:wind>0?action+'  ·  '+(action==='Impale'?'Roll sideways':action==='Bell breaker'?'Roll through the wave':action==='Shield crush'?'Break away':'Watch the blade'):''
+if(!below&&!hint&&!dizzy){
+ let boss=[hunter,keeper33,...wardens39,...roam].find(m=>m.hp&&m.alert>0&&(m.move50||m.wind>0)&&distance(m.o.position.x,m.o.position.z)<23)
+ if(boss)$('prompt').textContent=(boss.move50?tell53[boss.move50.k]:boss.mode==='slam'?'Crushing blow':'Strike')+(boss.hp<boss.life*.5?' · Enraged':'')
+}
 if(dizzy)$('prompt').textContent=''
 if(clock>=msgUntil)$('line').textContent=''
 trailTick37();effects38.draw();R.render(below?vault:S,C)}
@@ -5845,7 +5913,7 @@ const vendors35=[]
 function person34(x,z,col){return group(x,0,z)}
 function add34(x,z,k,name,hp34,boss=false){
  monster(x,z,k,90)
- let m=mobs.at(-1);m.title=name;m.elite=boss;m.life=boss?Math.round(hp34*1.35):hp34;m.hp=g.kills.includes(m.id)?0:m.life
+ let m=mobs.at(-1);m.title=name;m.elite=boss;m.life=boss?Math.round(hp34*1.88):hp34;m.hp=g.kills.includes(m.id)?0:m.life
  return m
 }
 function soldier34(m,dark=false){
@@ -7093,27 +7161,48 @@ function bossModel50(m,i,color){
 }
 function bossBrain50(m,dt){
  let p=m.o.position,b=m.model50,d=distance(p.x,p.z);m.o.visible=!!m.hp&&d<65;if(!m.hp)return;
- if(grace31>0||d>42){if(b.scythe){b.root.rotation.y=0;b.scythe.pose(null)}m.move50=null;m.alert=0;b.root.position.y=0;b.torso.rotation.set(0,0,0);return}
+ if(grace31>0||d>32){if(m.move50||m.alert>0)cancel53(m);m.alert=0;return}
+ if(!m.alert)enemy41(m,'alert')
  m.alert=4;let rage=m.hp<m.life*.5,a=Math.atan2(P.x-p.x,P.z-p.z),turn=a+pi-m.o.rotation.y;
  let q=m.move50;
  if(!q||q.t<.25)m.o.rotation.y+=clamp(Math.atan2(sin(turn),cos(turn)),-dt*5,dt*5);
- if(!q){b.scythe?.pose(null);m.next50-=dt;let moving=false;if(d>13){moving=steer31(m,a,dt*4)}else if(m.next50>0&&d<8){moving=steer31(m,a+(m.hits%2?1:-1)*1.65,dt*2.1)}b.legs.forEach((o,j)=>o.rotation.x=moving?sin(clock*9+j*pi)*.45:0);
- if(m.next50<=0&&d<22){let pool=d>8?[3,4,5,7,8]:d>4?[0,2,3,4,5,6,7,8,9]:[0,1,2,3,4,5,6,7,8,9];let recent=m.recent50??=[];let options=pool.filter(k=>!recent.includes(k));if(!options.length)options=pool.filter(k=>k!==recent.at(-1));let k=options[Math.floor(Math.random()*options.length)];recent.push(k);if(recent.length>3)recent.shift();m.hits++;m.move50={k,t:0,done:0,x:P.x,z:P.z,a};fx40(k>=5?'magic':'blade1',.32,.65,p)}return}
+ if(!q){
+ b.scythe?.pose(null);m.next50-=dt
+ let visible=clear31(p.x,p.z,P.x,P.z),moving=false
+ const caster=b.i===1||b.i===5,speed=m===hunter?7.5:rage?6.4:5.4
+ if(d>(caster?7:3.2)||!visible)moving=steer31(m,a,dt*speed)
+ else if(m.next50>0&&d<6)moving=steer31(m,a+(m.hits%2?1:-1)*1.65,dt*2.4)
+ b.legs.forEach((o,j)=>o.rotation.x=moving?sin(clock*9+j*pi)*.45:0)
+ if(m.next50<=0&&visible&&d<(caster?21:16)){
+ let k=aim53(m,d,rage),recent=m.recent50??=[]
+ recent.push(k);if(recent.length>3)recent.shift()
+ m.hits++;m.move50={k,t:0,done:0,x:P.x,z:P.z,a}
+ enemy41(m,'attack');fx40(k>=5?'magic':'blade1',.43,.65,p)
+ }
+ return}
  let k=q.k;q.t+=dt*(rage?1.13:1);let wind=[.58,1.05,.43,.66,.83,.85,.7,.95,1.15,.62][k],end=wind+[.55,.45,.9,.65,.7,.65,.8,.8,.95,1.1][k],f=clamp(q.t/wind,0,1),swing=q.t<wind?-f:sin(clamp((q.t-wind)/(end-wind),0,1)*pi)*1.8;
+ if(q.t<wind*.52)q.a=a
+ warning53(m,q,p,wind)
+ if(k===2||k===9){
+ let interval=k===2?.28:.35
+ if(q.t>=wind)swing=1.28*sin((q.t-wind)*pi/interval)
+ }
  b.arms[1].rotation.x=-.34-swing*(k===1||k===4?1.5:1);b.arms[1].rotation.y=(k===0||k===2||k===9)?swing*1.2:0;b.arms[1].rotation.z=k===6||k===8?-.6*f:.12;b.arms[0].rotation.x=-swing*.65;b.torso.rotation.y=(k===0||k===2||k===9)?swing*.85:0;b.torso.rotation.x=k===1?-.22*f:0;
  b.scythe?.pose(q,wind,end);
- if((k===3||k===4)&&q.t>wind*.35&&q.t<wind+.15&&d>2.7)steer31(m,q.a,dt*(k===3?13:9),true);
- if((k===0||k===2||k===9)&&q.t<wind&&d>3.2&&d<8)steer31(m,q.a,dt*5,true);
+ if((k===3||k===4)&&q.t>wind*.26&&q.t<wind+.03&&d>2.05)steer31(m,q.a,dt*(k===3?21:14),true);
+ if((k===0||k===2||k===9)&&q.t<wind&&d>2.45&&d<8)steer31(m,q.a,dt*7,true);
  if(k===4)b.root.position.y=sin(clamp(q.t/end,0,1)*pi)*1.15;
- if(k===9&&q.t>wind) b.root.rotation.y=b.scythe?2*pi*Math.min(q.t-wind,.7)/.35:(q.t-wind)*8;
+ if(k===9&&q.t>wind) b.root.rotation.y=2*pi*Math.min(q.t-wind,.7)/.35;
  let times=k===2?[wind,wind+.28,wind+.56]:k===9?[wind,wind+.35,wind+.7]:k===8?[wind,wind+.45]:[wind];
  for(let j=0;j<times.length;j++)if(q.t>=times[j]&&!(q.done&(1<<j))){q.done|=1<<j;fx40(k>=5?'magic':'hit',.45,.72,p);
- if(k===5||k===7){bolt31(m);if(k===7){let shot=shots31.at(-1);if(shot){shot.dx*=1.6;shot.dz*=1.6}}}
+ if(k===5||k===7)volley53(m,q)
  else{let range=[4.1,3.3,3.6,3.2,4.8,0,5.5,0,3.2,4.4][k],dist=k===8?distance(q.x,q.z):distance(p.x,p.z);
  if(k===8){let flash=orb(S,b.eye,q.x,height39(q.x,q.z)+.65,q.z,.55,1.3,.55);hazards39.push({m,o:flash,r:0,u:q.x,v:q.z,t:.18,visual50:true})}
- if(dist<range&&clear31(p.x,p.z,P.x,P.z))hurt31([24,42,19,32,38,0,34,0,30,23][k],k===1||k===4||k===6,m)}
+ let forward=(P.x-p.x)*sin(q.a)+(P.z-p.z)*cos(q.a)
+ let arc=[-.23,.34,-.15,.12,-1,0,-1,0,-1,-1][k]
+ if(dist<range&&(arc===-1||forward>=arc*dist)&&clear31(p.x,p.z,P.x,P.z))hurt31([27,43,17,33,39,0,35,0,27,19][k],k===1||k===4||k===6,m)}
  }
- if(q.t>=end){m.move50=null;m.next50=rage?.42:.75;b.root.position.y=0;b.root.rotation.y=0;b.torso.rotation.set(0,0,0);b.arms.forEach((o,j)=>o.rotation.set(j===1?-.34:0,0,j===1?.12:0))}
+ if(q.t>=end){if(m.ring53)m.ring53.visible=false;m.move50=null;m.next50=rage?.19:.41;b.root.position.y=0;b.root.rotation.y=0;b.torso.rotation.set(0,0,0);b.arms.forEach((o,j)=>o.rotation.set(j===1?-.34:0,0,j===1?.12:0))}
 }
 function world39(dt){
  for(let l of lands39){
