@@ -7040,15 +7040,16 @@ function bossModel50(m,i,color){
 }
 function bossBrain50(m,dt){
  let p=m.o.position,b=m.model50,d=distance(p.x,p.z);m.o.visible=!!m.hp&&d<65;if(!m.hp)return;
- if(grace31>0||d>25){m.move50=null;m.alert=0;b.root.position.y=0;b.torso.rotation.set(0,0,0);return}
+ if(grace31>0||d>42){m.move50=null;m.alert=0;b.root.position.y=0;b.torso.rotation.set(0,0,0);return}
  m.alert=4;let rage=m.hp<m.life*.5,a=Math.atan2(P.x-p.x,P.z-p.z),turn=a+pi-m.o.rotation.y;
- m.o.rotation.y+=clamp(Math.atan2(sin(turn),cos(turn)),-dt*5,dt*5);
  let q=m.move50;
- if(!q){m.next50-=dt;if(d>3.5)steer31(m,a,dt*(rage?4.6:3.4));b.legs.forEach((o,j)=>o.rotation.x=d>3.5?sin(clock*9+j*pi)*.45:0);
- if(m.next50<=0&&d<14){let pool=d>6?[3,5,7,8]:shield?[1,4,6,9]:[0,1,2,3,4,5,6,7,8,9];if(!rage)pool=pool.filter(k=>k<8);let k=pool[(m.hits+b.i*3)%pool.length];m.hits++;m.move50={k,t:0,done:0,x:P.x,z:P.z,a};fx40(k>=5?'magic':'blade1',.32,.65,p)}return}
+ if(!q||q.t<.25)m.o.rotation.y+=clamp(Math.atan2(sin(turn),cos(turn)),-dt*5,dt*5);
+ if(!q){m.next50-=dt;let moving=false;if(d>13){moving=steer31(m,a,dt*4)}else if(m.next50>0&&d<8){moving=steer31(m,a+(m.hits%2?1:-1)*1.65,dt*2.1)}b.legs.forEach((o,j)=>o.rotation.x=moving?sin(clock*9+j*pi)*.45:0);
+ if(m.next50<=0&&d<22){let pool=d>8?[3,4,5,7,8]:d>4?[0,2,3,4,5,6,7,8,9]:[0,1,2,3,4,5,6,7,8,9];let recent=m.recent50??=[];let options=pool.filter(k=>!recent.includes(k));if(!options.length)options=pool.filter(k=>k!==recent.at(-1));let k=options[Math.floor(Math.random()*options.length)];recent.push(k);if(recent.length>3)recent.shift();m.hits++;m.move50={k,t:0,done:0,x:P.x,z:P.z,a};fx40(k>=5?'magic':'blade1',.32,.65,p)}return}
  let k=q.k;q.t+=dt*(rage?1.13:1);let wind=[.58,1.05,.43,.66,.83,.85,.7,.95,1.15,.62][k],end=wind+[.55,.45,.9,.65,.7,.65,.8,.8,.95,1.1][k],f=clamp(q.t/wind,0,1),swing=q.t<wind?-f:sin(clamp((q.t-wind)/(end-wind),0,1)*pi)*1.8;
- b.arms[1].rotation.x=-.34-swing*(k===1?1.5:1);b.arms[0].rotation.x=-swing*.65;b.torso.rotation.y=(k===0||k===2||k===9)?swing*.85:0;b.torso.rotation.x=k===1?-.22*f:0;
- if(k===3&&q.t>wind-.25&&q.t<wind+.2)steer31(m,q.a,dt*10,true);
+ b.arms[1].rotation.x=-.34-swing*(k===1||k===4?1.5:1);b.arms[1].rotation.y=(k===0||k===2||k===9)?swing*1.2:0;b.arms[1].rotation.z=k===6||k===8?-.6*f:.12;b.arms[0].rotation.x=-swing*.65;b.torso.rotation.y=(k===0||k===2||k===9)?swing*.85:0;b.torso.rotation.x=k===1?-.22*f:0;
+ if((k===3||k===4)&&q.t>wind*.35&&q.t<wind+.15&&d>2.7)steer31(m,q.a,dt*(k===3?13:9),true);
+ if((k===0||k===2||k===9)&&q.t<wind&&d>3.2&&d<8)steer31(m,q.a,dt*5,true);
  if(k===4)b.root.position.y=sin(clamp(q.t/end,0,1)*pi)*1.15;
  if(k===9&&q.t>wind) b.root.rotation.y=(q.t-wind)*8;
  let times=k===2?[wind,wind+.28,wind+.56]:k===9?[wind,wind+.35,wind+.7]:k===8?[wind,wind+.45]:[wind];
@@ -7058,7 +7059,7 @@ function bossBrain50(m,dt){
  if(k===8){let flash=orb(S,b.eye,q.x,height39(q.x,q.z)+.65,q.z,.55,1.3,.55);hazards39.push({m,o:flash,r:0,u:q.x,v:q.z,t:.18,visual50:true})}
  if(dist<range&&clear31(p.x,p.z,P.x,P.z))hurt31([24,42,19,32,38,0,34,0,30,23][k],k===1||k===4||k===6,m)}
  }
- if(q.t>=end){m.move50=null;m.next50=rage?.23:.48;b.root.position.y=0;b.root.rotation.y=0;b.torso.rotation.set(0,0,0);b.arms.forEach((o,j)=>o.rotation.x=j===1?-.34:0)}
+ if(q.t>=end){m.move50=null;m.next50=rage?.42:.75;b.root.position.y=0;b.root.rotation.y=0;b.torso.rotation.set(0,0,0);b.arms.forEach((o,j)=>o.rotation.set(j===1?-.34:0,0,j===1?.12:0))}
 }
 function world39(dt){
  for(let l of lands39){
