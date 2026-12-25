@@ -3882,8 +3882,7 @@ for(let i=0;i<12;i++){let a=i*pi/6;box(null,gold,1.5*sin(a),10.2+1.5*cos(a),-19.
 post(null,black,0,10.2,-19.77,1.8,.19,1.8,pi/2)
 beam(null,gold,V(0,10.2,-19.52),V(.7,11.15,-19.52),.115);beam(null,gold,V(0,10.2,-19.52),V(-1,10.3,-19.52),.1)
 
-for(let i=0;i<60;i++){let a=i*2.4,h=43+rnd()*85
-shape(null,rock,0x424c52,sin(a)*244,-11,cos(a)*244,32,h,39,0,a)}
+for(let i=0;i<60;i++){rnd()} // Preserve seeded world layout without the artificial mountain ring.
 let foliage=canvas(256)
 function twig(x,y,a,l,k){
 let u=x+l*cos(a),v=y+l*sin(a)
@@ -5949,6 +5948,7 @@ function skyTick34(){
  S.background.setHex(0x101c37).lerp(sky34.setHex(0xe78a66),Math.min(1,day*2)).lerp(sky34.setHex(0xc1dcef),Math.max(0,day*2-1))
  if(wet)S.background.lerp(sky34.setHex(0x485969),.6)
  S.fog.color.copy(S.background);S.fog.density=weather===4?.057:wet?.034:P.y>0?.015:.023
+ let veil=Math.exp(-Math.pow((Math.hypot(P.x,P.z)-244)/32,2));S.fog.density=Math.max(S.fog.density,.047*veil);S.fog.color.lerp(sky34.setHex(night?0x263449:0xaebbc1),veil*.78)
  lunar.visible=night;lunar.position.set(P.x+25,P.y+23,P.z-48)
  lamp34.position.set(P.x,P.y+2,P.z);lamp34.intensity=night?6:0
  rain34.visible=wet;rain34.position.copy(P)
