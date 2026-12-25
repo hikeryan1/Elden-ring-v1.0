@@ -1,0 +1,23 @@
+#pack60 article{width:min(97vw,1240px);margin:1.5vh auto;padding:clamp(14px,2vw,26px)}
+#pack60 nav{top:0;padding:4px 0}
+#pack60 nav button{font-size:clamp(15px,2vw,23px);border:0;background:none}
+#pack60 .active63{color:#ffdf91;background:linear-gradient(0deg,#b89d6254,transparent);box-shadow:inset 0 -2px #d6b875}
+.status63{color:#ded2af;padding:12px 0;font-size:15px}
+.cols63{display:grid;grid-template-columns:56% 1fr;gap:2%;margin-bottom:14px}
+.cols63>div{min-width:0}
+.filters63{display:flex;overflow:auto;touch-action:pan-x!important}
+#pack60 .filters63 button{padding:6px 9px;font-size:15px;touch-action:manipulation}
+.grid63{margin-top:8px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-height:60dvh;overflow-y:auto;scrollbar-color:#ac9662 #191911;padding:3px}
+#pack60 .grid63 button,.grid63 i{position:relative;min-width:0;aspect-ratio:1;min-height:0;background:radial-gradient(ellipse,#665d4694,#161612);border:1px solid #a18e654f;padding:6%;display:grid;place-items:center}
+.grid63 i{opacity:.38}
+#pack60 .grid63 button[aria-pressed=true]{outline:2px solid #ecd99d;outline-offset:-2px;box-shadow:inset 0 0 20px #d4a85288;background-color:#665638}
+.cols63 svg{display:block;width:100%;filter:drop-shadow(2px 4px 3px #000a);pointer-events:none}
+.grid63 b,.grid63 em{position:absolute;right:4px;bottom:2px;font:15px Georgia;color:#fff3cf;text-shadow:0 1px 3px black}
+.grid63 b{left:4px;top:3px;color:#efc561;font-size:11px}
+.cols63 aside{background:linear-gradient(100deg,#09090566,transparent);padding:3% 5%;border-left:1px solid #b89d6266}
+#pack60 aside h3{margin:7px 0;font-size:clamp(19px,2.5vw,32px)}
+.cols63 aside svg{margin:auto;width:min(21vh,75%);background:radial-gradient(#b89d622b,transparent 70%)}
+.stats63{border-block:1px solid #b89d6266;color:#e3c995;line-height:1.6;padding:10px 0;margin-bottom:12px}
+#pack60 summary{padding:15px;color:#d8bc84}
+@media(max-width:850px){.grid63{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:590px){.cols63{display:block}.grid63{max-height:30dvh}.cols63 aside{margin-top:8px}.cols63 aside svg{float:right;width:25%}.status63{font-size:12px}}
