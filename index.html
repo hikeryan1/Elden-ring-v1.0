@@ -4257,6 +4257,9 @@ function layout39(){
  }}
 }
 layout39()
+const triangle56=new T.Shape()
+triangle56.moveTo(-.5,0);triangle56.lineTo(0,1);triangle56.lineTo(.5,0);triangle56.closePath()
+const gable56=new T.ExtrudeGeometry(triangle56,{depth:1,bevelEnabled:false}).translate(0,0,-.5)
 const arch55=new T.TorusGeometry(1,.13,6,18,pi)
 for(let t of places55){
  let {at,h,yaw,l,camp}=t,roof=l.i%2?rust:slate
@@ -4264,20 +4267,74 @@ for(let t of places55){
  let [x,z]=at(u,v);return shape(null,g,m,x,h+y,z,w,b,d,0,yaw,r)}
  function wall(m,u,v,w,b,d){put(m,u,b/2,v,w,b,d);obstacle(...at(u,v),w,d,yaw)}
  function cross(u,y,v,k){put(gold,u,y,v,.15*k,2*k,.15*k);put(gold,u,y+.31*k,v,1.2*k,.16*k,.16*k)}
- function cottage(u,v){
- wall(plaster,u,v,5,3.1,4)
+ function cottage(u,v,style){
+ const kind=(l.i+style+(camp?2:0))%4, tall=kind===1, e=tall?5.22:3.14
+ const tile=(style+l.i)%2?slate:rust,trim=[0x425c56,0x673529,0x354656,0x78532e][kind]
+ const rise=[1.67,1.43,2.04,1.82][kind],pitch=Math.atan(rise/2.5)
+ const add=(m,x,y,z,w,b,d,r=0,g=cube)=>put(m,u+x,y,v+z,w,b,d,g,r)
+ const detail=(...args)=>{let o=add(...args);o.detail56=true;return o}
+ wall(kind===2?stone:plaster,u,v,5,e,4)
+ add(stone,0,.19,0,5.15,.62,4.14)
+ add(plaster,0,e,0,5,rise,4,0,gable56)
+ add(wood,0,e,0,5.25,.19,4.27)
+ add(wood,0,e+rise,0,.24,.24,5.18)
+ add(wood,0,e+rise*.45,2.04,.15,rise,.14)
+ let side=kind%2?1:-1
+ add(stone,side*1.58,e+.64,-.84,.68,2.32,.73)
+ add(black,side*1.58,e+1.82,-.84,.78,.17,.84)
+ detail(rust,side*1.58,e+2.08,-.84,.22,.42,.22,0,cyl)
+ function window56(x,y,z,s,front){
+ let pane=(m,a,b,f,w,h,d)=>front?detail(m,x+a,y+b,z+f,w,h,d):detail(m,x+f*s,y+b,z+a,d,h,w)
+ pane(wood,0,0,.04,1.04,1.26,.15)
+ pane(light,0,0,.13,.81,1.02,.08)
+ pane(wood,0,0,.19,.07,1.06,.06)
+ pane(wood,0,.12,.19,.88,.07,.06)
+ pane(wood,0,-.63,.15,1.2,.11,.44)
+ if(front)for(let a of [-1,1])pane(trim,a*.65,0,.09,.25,1.15,.1)
+ }
  for(let s of [-1,1]){
- put(roof,u+s*1.36,3.74,v,3.26,.24,5,cube,-s*.49)
- put(wood,u+s*2.4,1.55,v+2,.22,3.15,.23)
- put(light,u+s*1.52,1.68,v+2.03,.81,1,.1)
- put(wood,u+s*1.52,1.68,v+2.1,.09,1,.12)}
- put(wood,u,1.13,v+2.04,1.34,2.26,.15)
- put(wood,u,2.99,v,5.2,.26,4.26)
- put(plaster,u,3.46,v,3.05,1,4)
- put(stone,u+1.52,4.1,v-1,.74,2.55,.84)}
- put(road,0,-.057,6,3,.09,20)
- put(road,0,-.055,8,22,.09,3)
- cottage(-11,-2)
+ let span=2.99/cos(pitch)
+ add(tile,s*1.46,e+rise*.42,0,span,.22,5.04,-s*pitch)
+ add(wood,s*1.46,e+rise*.42,2.54,span,.18,.13,-s*pitch)
+ add(wood,s*2.42,e/2,0,.21,e,4.23)
+ detail(wood,s*1.15,e+.25*rise,2.05,Math.hypot(2.3,.5*rise),.12,.12,-s*Math.atan(rise/4.6))
+ window56(s*1.57,1.74,2,s,true)
+ window56(s*2.5,1.74,.21,s,false)
+ detail(wood,s*.73,1.25,2.1,.16,2.5,.23)
+ for(let a of [-1,1]){
+ detail(wood,s*2.54,2.39,a*1.33,.13,1.81,.15,0).rotateX(a*.79)
+ if(a<0)detail(wood,s*1.37,1.7,-2.04,.16,2.81,.13,s*.66)
+ }
+ if(tall){window56(s*1.36,4.13,2,s,true);window56(s*2.5,4.13,-.6,s,false)}
+ }
+ if(tall)add(wood,0,3.02,0,5.27,.25,4.29)
+ add(wood,0,1.2,2.09,1.34,2.4,.16)
+ detail(wood,0,2.44,2.15,1.7,.2,.29)
+ for(let i=-2;i<=2;i++)detail(trim,i*.24,1.17,2.19,.226,2.23,.06)
+ for(let y of [.42,1.91])detail(iron,-.29,y,2.24,.63,.09,.06)
+ detail(gold,.38,1.03,2.29,.078,.078,.078,0,rock)
+ detail(stone,0,.06,2.34,1.81,.16,.68)
+ detail(wood,.81,2.73,2.32,.095,.095,.64)
+ detail(light,.81,2.46,2.57,.2,.32,.2)
+ for(let y of [2.26,2.66])detail(iron,.81,y,2.57,.27,.075,.27)
+ if(kind===0||kind===1){
+ for(let s of [-1,1]){
+ detail(wood,s*1.6,.98,2.3,1.31,.31,.41)
+ for(let i=-2;i<=2;i++){
+ detail(0x485938,s*1.6+i*.23,1.16,2.33,.17,.14,.16,0,rock)
+ detail(i%2?red:hot,s*1.6+i*.23,1.27,2.37,.076,.074,.08,0,rock)}
+ }
+ }else if(kind===2){
+ for(let j=0;j<5;j++)detail(wood,-1.94+j*.21,.24+(.22*(j%2)),2.36,.16,.57,.16,0,cyl).rotateX(pi/2)
+ }else{
+ for(let j=-3;j<=3;j++)detail(j%2?plaster:trim,j*.29,2.67,2.56,.294,.08,1.16).rotateX(.24)
+ }
+ }
+ cottage(-11,-2,0)
+ // Keep the busier settlements on the trade roads.
+ let extra=camp?[0,1,2,0,2,0,1,0]:[2,1,3,1,3,0,2,2]
+ let plots=camp?[[10,-2],[-17,4]]:l.i%2?[[17,3],[-17,5],[17,-5]]:[[-17,4],[17,3],[-17,-4]]
+ plots.slice(0,extra[l.i]).forEach(([x,z],j)=>cottage(x,z,j+2))
  // Canvas stall, produce bins and roadside lanterns
  for(let a of [-1,1])for(let b of [-1,1])put(wood,10+a*2,1.3,6+b,.13,2.6,.13)
  for(let j=-2;j<=2;j++)put(j%2?plaster:l.tint,10+j,2.68,6,1,.18,3.4)
@@ -4291,7 +4348,7 @@ for(let t of places55){
  }else put(light,s*3,3.46,13,.46,.56,.46)
  put(iron,s*3,3.83,13,.47,.36,.47,cone)}
  if(!camp){
- cottage(11,-5)
+ cottage(11,-5,1)
  wall(stone,0,-10,8.6,6,.6)
  put(stone,0,-.04,-3,8.5,.1,14)
  put(red,0,.025,-3,2.2,.04,14)
@@ -4395,14 +4452,14 @@ for(let batch of batches.values()){
  let parts=new Map()
  for(let m of batch){
  let x=Math.round(m.position.x/48)*48,z=Math.round(m.position.z/48)*48
- let key=batch.length>90&&m.scale.x<28?x+','+z:'global'
+ let key=m.detail56?x+','+z+',near':batch.length>90&&m.scale.x<28?x+','+z:'global'
  if(!parts.has(key))parts.set(key,[])
  parts.get(key).push(m)}
  for(let [key,list] of parts){
  let o=new T.InstancedMesh(list[0].geometry,list[0].material,list.length)
  o.receiveShadow=true;o.castShadow=true
  list.forEach((m,i)=>{m.updateMatrix();o.setMatrixAt(i,m.matrix)})
- if(key!=='global'){let [x,z]=key.split(',').map(Number);terrainChunks.push({x,z,o});o.castShadow=Math.abs(x)<60&&Math.abs(z)<60}
+ if(key!=='global'){let [x,z]=key.split(',').map(Number);terrainChunks.push({x,z,o,near:key.endsWith(',near')});o.castShadow=Math.abs(x)<60&&Math.abs(z)<60}
  S.add(o)}}
 batches.clear()
 let marker=shape(S,new T.OctahedronGeometry(.19),hot,0,2,0,.8,1.5,.8),halo=glow(0,2,0,1.4)
@@ -5993,7 +6050,7 @@ function draw(){groundActors39();glint52();terrain39();sky.position.copy(P);sun.
  if(riding&&!dizzy)$('season').textContent+=velocity>10?' · H Charge':' · K Slash'
 
  chests32.forEach(({lid,gem,shine},i)=>{gem.visible=shine.visible=!g.found.includes(i);gem.rotation.y=clock*2;gem.position.y=1.19+.08*sin(clock*3);if(!gem.visible)lid.rotation.x=Math.max(-1.78,lid.rotation.x-.09)})
-if(!below)for(let {x,z,o} of terrainChunks)o.visible=(P.x-x)**2+(P.z-z)**2<(high?1800:1500)**2
+if(!below)for(let {x,z,o,near} of terrainChunks)o.visible=(P.x-x)**2+(P.z-z)**2<(near?(high?123:92):high?1800:1500)**2
 let duel=below&&fight&&enemyHP>0, d=4.55,dx=sin(cam),dz=-cos(cam)
 for(let i=.16;i<4.55;i+=.12)if(blocked(P.x-dx*i,P.z-dz*i,.12,2)){d=Math.max(.23,i-.18);break}
 let inside=!below&&Math.abs(P.x)>7.35&&Math.abs(P.x)<15.1&&Math.abs(P.z-10)<3.95
