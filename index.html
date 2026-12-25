@@ -4881,11 +4881,13 @@ async function voice41(name,msg,person){
  const b=await audio.decodeAudioData(Uint8Array.from(atob(clip),c=>c.charCodeAt(0)).buffer)
  if(line!==speaker41||!level40||document.hidden)return
  const s=line.source=audio.createBufferSource(),v=line.gain=audio.createGain()
- s.buffer=b;v.gain.value=.96;s.connect(v)
+ s.buffer=b;v.gain.value=.96;
+ const rate=name==='Otto'?.84:1;s.playbackRate.value=rate;
+ if(name==='Otto'){const tone=audio.createBiquadFilter();tone.type='highshelf';tone.frequency.value=2200;tone.gain.value=-3;s.connect(tone);tone.connect(v)}else s.connect(v)
  line.started=audio.currentTime
  if(person&&audio.createStereoPanner){line.pan=audio.createStereoPanner();v.connect(line.pan);line.pan.connect(master40)}
  else v.connect(master40)
- if(person){person.chat=clock+b.duration+.25;msgUntil=person.chat}
+ if(person){person.chat=clock+b.duration/rate+.25;msgUntil=person.chat}
  s.onended=()=>{if(speaker41===line)speaker41=null}
  s.start()
  }catch{if(speaker41===line)speaker41=null}
