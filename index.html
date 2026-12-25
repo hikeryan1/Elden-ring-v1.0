@@ -4753,12 +4753,13 @@ for(let {s,parts:[thigh,shin,foot,sleeve,cuff]} of armorW){
  ;(s>0?foe.arm:foe.shield).position.copy(hand)}
 }
 function battleW(dt,d){
-let ox=A.x,oz=A.z,rage=enemyHP<=150
+let ox=A.x,oz=A.z,rage=enemyHP<=210
 function faceW(rate){let delta=Math.atan2(P.x-A.x,A.z-P.z)-enemyDir
 enemyDir+=clamp(Math.atan2(sin(delta),cos(delta)),-rate*dt,rate*dt)}
 function drive(n,side=0){move(A,(sin(enemyDir)*n+cos(enemyDir)*side)*dt,(-cos(enemyDir)*n+sin(enemyDir)*side)*dt,.52)}
 function hurt(power,crush=false){
  if(ward37>0||iframes>0||dead||perfect32())return
+ power*=1.22;
  let guard=shield&&st>=14
  if(guard){st=Math.max(0,st-(crush?52:17));if(crush)shield=false}
  hp=Math.max(0,hp-Math.ceil((guard?power*.18:power)*(1-armor()/100)));flash=.2;iframes=.2;fx40(guard?'clang':'hit',.63,.88)
@@ -4767,7 +4768,7 @@ if(rage&&!wrath){wrath=true;rimW.color.setHex(0xff8c48);say('The second toll  ·
 if(!action){
  faceW(6)
  if(cool>0)drive(d<2.1?-2:1,turn%2?3.8:-3.8)
- else if(d>8.6)drive(rage?6:4.9)
+ else if(d>8.6)drive(rage?7.4:6.1)
  else{
  let picks=d>4.2?['Impale','Bell breaker']:shield&&lastW!=='Shield crush'?['Shield crush','Iron verdict']:d>3.2?['Step cut','Impale','Bell breaker','Iron verdict']:['Quickdraw','Step cut','Crosscut','Iron verdict','Shield crush']
  if(rage&&d<3.5)picks.push('Execution','Red tempest')
@@ -4778,7 +4779,7 @@ if(!action){
  }}
 let active=-1
 if(action){
- let prev=phase;phase+=dt*(rage?1.09:1)
+ let prev=phase;phase+=dt*(rage?1.23:1.08)*(turn%3===0?.88:1)
  let jump=action==='Bell breaker',dash=action==='Impale',bash=action==='Shield crush'
  let end=movesW[action].at(-1)[0],hits=strikesW[action]
  wind=Math.max(0,hits[0][0]-phase)
@@ -4800,7 +4801,7 @@ if(jump){
  else if(d>1.86&&hits.some(([a])=>phase>a-.19&&phase<a+.09))drive(bash?4.2:action==="Step cut"?5.4:3.3)
  active=hits.findIndex(([a,b])=>phase>=a&&phase<=b)
  if(hits.some(([a])=>prev<a&&phase>=a))fx40('blade0',.52,.68,A)
- if(phase>=end){action='';cool=rage?.22:.38;wind=0;leap=0}
+ if(phase>=end){action='';cool=rage?.12:.24;wind=0;leap=0}
 }
 let travel=Math.hypot(A.x-ox,A.z-oz)
 stepW+=travel*3.25;runW+=(Math.min(1,travel/dt/3)-runW)*Math.min(1,dt*16)
@@ -4819,7 +4820,7 @@ if(active>=0){
 }
 if(landW>0){
  landW-=dt;let t=1-landW/.66,r=.34+t*5.3
- warning.visible=true;warning.position.set(A.x,.053,A.z);warning.scale.setScalar(r/4)
+ warning.visible=false;warning.position.set(A.x,.053,A.z);warning.scale.setScalar(r/4)
  if(Math.abs(distance(A.x,A.z)-r)<.32&&!usedW.has(99)){usedW.add(99);hurt(25)}
  sparksW.forEach((o,i)=>{o.visible=landW>0;o.position.set(A.x+sin(i*2.4)*r,Math.max(.04,4*t*(1-t)*(.22+i%5*.18)),A.z+cos(i*2.4)*r)})
 }}
@@ -4830,7 +4831,7 @@ for(let o of [...traceW,...sparksW])o.visible=false
 doors.forEach(o=>o.rotation.y=0);below=on;(on?vault:S).add(hero.root);push=0;fight=false;turn=0;phase=0;action='';warning.visible=false
 wind=cool=stun=atk=dodge=recovery=iframes=cam=face=facing=0;pitch=.1;equip(true);keys={};jx=jz=0
 P.set(0,0,on?16:-17);A.set(0,0,-4);enemyDir=pi
-if(on){hp=maxHP();st=maxST();heals=flasks();enemyHP=300;foe.root.visible=true;say('The Bell Cellar  ·  Hold E at the doors',3)}
+if(on){hp=maxHP();st=maxST();heals=flasks();enemyHP=420;foe.root.visible=true;say('The Bell Cellar  ·  Hold E at the doors',3)}
 }
 function battle(dt,d){
 for(let {l,f} of fires){l.intensity=34+5*sin(clock*13+l.id);f.scale.y=.96+.22*sin(clock*16+l.id)}
@@ -4851,7 +4852,7 @@ for(let s of [-1,1])box(vault,light,s*1.53,1.8,18.78,.05,3.6,.06)
 function reset(){
 cellar(false)
 recovery=0;equip(true);facing=pace=gait=guard=trailing=stride=0;
-P.set(0,0,18);A.set(0,0,-14);hp=maxHP();st=maxST();heals=flasks();quest=0;enemyHP=300;atk=dodge=iframes=wind=cool=stun=walk=cam=face=velocity=0;pitch=.045;dead=shield=hit=false;foe.root.visible=true;enemyDir=pi;keys={};jx=jz=0
+P.set(0,0,18);A.set(0,0,-14);hp=maxHP();st=maxST();heals=flasks();quest=0;enemyHP=420;atk=dodge=iframes=wind=cool=stun=walk=cam=face=velocity=0;pitch=.045;dead=shield=hit=false;foe.root.visible=true;enemyDir=pi;keys={};jx=jz=0
 for(let e of embers)e.taken=false
 $('line').textContent='';msgUntil=0;bellTime=-10;$('title').style.opacity=1;clock=0}
 function say(s,d=4){$('line').textContent=s;msgUntil=clock+d}
@@ -5206,8 +5207,8 @@ sites.push([109,1,'East Stables','The Forgotten Steed','Meet Iona west of Alderw
 villager(109,1,0x206579,'Iona',"South, along the pines.")
 monster(120,89,2,7)
 const keeper33=mobs[mobs.length-1]
-keeper33.life=260
-if(keeper33.hp)keeper33.hp=260
+keeper33.life=350
+if(keeper33.hp)keeper33.hp=350
 keeper33.o.scale.setScalar(1.18)
 for(let s of [-1,1])shape(keeper33.body,cone,hot,s*.31,2.2,0,.12,.65,.12,0,0,-s*.44)
 let safe33=null,riding=false,air=0,vy33=0,beat33=0
@@ -5329,6 +5330,7 @@ function hurt31(n,heavy=false,source){
    impactBack=(dz*cos(facing)-dx*sin(facing))/len
   }
  }
+ if(source&&(source.elite||source===keeper33))n*=source.hp<source.life*.5?1.35:1.2;
  n*=night?1.2:1
  hp=Math.max(0,hp-Math.ceil(n*(block?.22:1)*(1-armor()/100)))
  flash=.2;iframes=.46;fx40(block?'clang':'hit',.65,heavy?.68:1)
@@ -5373,7 +5375,7 @@ function brain31(m,dt){if(m===keeper33&&!(g.trail33>=2))return
  else if(m.cd<=0&&d<reach&&!(k!==2&&mobs.some(b=>b!==m&&b.wind>0&&b.o.position.distanceTo(p)<3.3))){
  m.mode=k===1&&d>3?'cast':k===2&&(shield||m.hits%2===0)?'slam':'strike'
  m.wind=m.delay=m.mode==='slam'?1.1:m.mode==='cast'?.85:[.52,.49,.63,.39][k]
- m.hits++;enemy41(m,'attack');if(k===1||k===2)fx40(k===1?'magic':'blade1',.32,m.elite?.68:1,p)
+ if(m.elite||m===keeper33){m.wind=m.delay*=m.hits%3===0?1.2:m.hp<m.life*.5?.72:.88}m.hits++;enemy41(m,'attack');if(k===1||k===2)fx40(k===1?'magic':'blade1',.32,m.elite?.68:1,p)
  }else{
  let dir=a,rate=speed
  if(k===1&&d<5.3&&m.cd>.18){dir+=pi;rate=3.6}
@@ -5392,6 +5394,7 @@ function brain31(m,dt){if(m===keeper33&&!(g.trail33>=2))return
  if((k===0||k===3)&&m.wind<.22)steer31(m,o.rotation.y+pi,dt*(k===0?11:8),true)
  if(!m.wind){
  m.back=k===2?.56:.3;m.cd=[1.45,2.05,1.85,1.08][k];m.side*=-1
+ if(m.elite||m===keeper33){m.back*=.65;m.cd*=m.hp<m.life*.5?.42:.62}
  let slam=m.mode==='slam'
  if(slam)fx40('hit',.41,.65,p)
  else if(k!==1)fx40('blade0',.25,k===2?.91:1.45,p)
@@ -5813,7 +5816,7 @@ $('hp').style.width=100*hp/maxHP()+'%';$('sta').style.width=100*st/maxST()+'%';$
 $('task').textContent=t;let angle=Math.atan2(a-P.x,P.z-b)-cam
 $('range').textContent=g.dest39==null&&g.route34==null&&g.hunt==null&&!g.track&&quest===3?'Complete':(['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/pi)%8+8)%8]+'  '+Math.round(dist)+' m')
 $('title').style.opacity=below||clock>3||distance(0,18)>2?0:1
-$('enemy').hidden=!fight||!enemyHP;$('ehp').style.width=enemyHP/3+'%'
+$('enemy').hidden=!fight||!enemyHP;$('ehp').style.width=enemyHP/4.2+'%'
 $('open30').textContent='M · Map'
 $('chapter').textContent=below?'Bell Cellar':lands39[g.dest39]?lands39[g.dest39].name:g.route34===-1?'Midnight Altar':g.route34!=null?'Trade & rescue':g.hunt!=null?'Treasure trail':sites[g.track][3]
 for(let [id,i,cd,label] of [['sun30',2,burst,'F Sunburst'],['dash30',4,dashCD,'R Windstep']]){$(id).hidden=!done(i);$(id).textContent=label+(cd?' '+Math.ceil(cd):'')}
@@ -5840,7 +5843,7 @@ const vendors35=[]
 function person34(x,z,col){return group(x,0,z)}
 function add34(x,z,k,name,hp34,boss=false){
  monster(x,z,k,90)
- let m=mobs.at(-1);m.title=name;m.elite=boss;m.life=hp34;m.hp=g.kills.includes(m.id)?0:hp34
+ let m=mobs.at(-1);m.title=name;m.elite=boss;m.life=boss?Math.round(hp34*1.35):hp34;m.hp=g.kills.includes(m.id)?0:m.life
  return m
 }
 function soldier34(m,dark=false){
@@ -7011,7 +7014,7 @@ function world39(dt){
  if(m.ready39>0)continue
  let i=l.i,phase=m.hp<m.life*.5
  if(phase&&!m.rage43){m.rage43=true;fx40(['charge','shade','brute','crawler','armor','wraith','charge','bear'][i],.74,.74+i*.035,p)}
- m.ready39=(phase?3.7:5.6)+i*.08
+ m.ready39=(phase?2.65:4.1)+i*.08
  fx40('magic',.56,.59+i*.08,p);let n=[1,4,3,5,2,6,4,7][i],a=Math.atan2(P.x-p.x,P.z-p.z)
  for(let j=0;j<n;j++){
  let u=P.x,v=P.z,r=[3.6,1.5,2,1.36,2.35,1.46,1.95,1.31][i]
@@ -7019,7 +7022,7 @@ function world39(dt){
  let b=i===1||i===6?a+pi/2:a+j*2.4,d=i===1||i===6?Math.ceil(j/2)*(j%2?1:-1)*2.65:2+j*.57
  u+=d*sin(b);v+=d*cos(b)}
  let o=shape(S,ringGeo39,ringMat39[i],u,height39(u,v)+.13,v,r,r,r,-pi/2)
- hazards39.push({m,o,r,u,v,t:1.22+j*(i%2?.13:.05)-(phase?.17:0)})}
+ o.visible=false;hazards39.push({m,o,r,u,v,t:1.22+j*(i%2?.13:.05)-(phase?.17:0)})}
  }
  for(let j=hazards39.length-1;j>=0;j--){
  let a=hazards39[j];a.t-=dt
