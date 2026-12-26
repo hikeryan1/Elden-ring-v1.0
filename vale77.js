@@ -834,7 +834,7 @@ function start72(){
  if(scene68!==q)return
  let src=audio.createBufferSource(),gain=audio.createGain()
  src.buffer=buf;gain.gain.value=[.42,1,1][i];src.connect(gain);gain.connect(master40)
- let at=zero+[0,.5,50][i],offset=Math.max(0,audio.currentTime-at)
+ let at=zero+[0,.5,64][i],offset=Math.max(0,audio.currentTime-at)
  if(offset<buf.duration){src.start(Math.max(at,audio.currentTime),offset);q.audio.push(src)}
  }).catch(()=>{})}}
 }
@@ -914,10 +914,83 @@ function cleanup72(q){
  for(let s of sparksW)s.visible=false
  if(replay72){let url=new URL(location.href);url.searchParams.delete('replay');location.replace(url.href)}
 }
+// Local time for the additional scripted exchange. Each combo uses the boss's
+// existing animation keys, including their original contact times.
+function exchange79(q,t,dt){
+ const ramp=(a,b)=>{let x=clamp((t-a)/(b-a),0,1);return x*x*(3-2*x)}
+ const pulse=(a,b,c,d)=>ramp(a,b)-ramp(c,d)
+ const cue=a=>t>=a&&t-dt<a
+ const combos=[
+ [0,'Crosscut',[.65,1.21]],
+ [1.96,'Execution',[.59,1.03,2.11]],
+ [5.7,'Impale',[.89]],
+ [7.56,'Step cut',[.56,1.16]],
+ [9.48,'Red tempest',[.51,.86,1.33,2.48]],
+ [12.86,'Quickdraw',[.43]]]
+ let [start,move,keys]=combos.filter(c=>c[0]<=t).pop()
+ action=move;phase=t-start
+ let i=keys.reduce((j,k,n)=>Math.abs(phase-k)<Math.abs(phase-keys[j])?n:j,0)
+ let delta=phase-keys[i],slam=move==='Execution'&&i===2,evade=move==='Impale',last=move==='Quickdraw'
+ let bind=last?.46:.045,press=pulse(start+keys[i]-.16,start+keys[i],start+keys[i]+bind,start+keys[i]+bind+.12)
+ let knock=pulse(4.07,4.61,5.28,6.46),rush=ramp(5.34,6.56)-ramp(6.91,7.91)
+ let duck=pulse(6.22,6.55,6.77,7.33),counter=pulse(6.74,7.11,7.23,7.84)
+ let drive=pulse(9.78,11.12,11.95,13.3),recover=ramp(13.74,14)
+ let lane=.64*sin(t*1.3)*ramp(0,1)*(1-ramp(11,13))
+ let shock=delta<0?0:Math.exp(-12*delta)
+ let old=P.clone()
+ P.set(lane+.96*duck,.32*pulse(4.07,4.29,4.3,4.57),-11.35+2.65*knock+1.08*rush+.86*drive-.52*press-.58*counter)
+ A.set(lane,0,-14.45+1.76*rush+.86*drive+.34*press-.38*counter)
+ runW=.88*rush;stepW=t*9
+ heavy32=slam||last||counter>.1;cut43=(i+Math.floor(start))%4
+ atk=counter>0?1-ramp(6.75,7.49):clamp(.5-delta*1.85,0,1)*ramp(start+keys[i]-.34,start+keys[i]-.22)
+ if(last)atk=(.5+.42*(1-ramp(12.86,13.29)))*(1-recover)
+ dodge=0;poseW(dt);animateHero(dt,clamp(P.x-old.x,-dt*4,dt*4),clamp(P.z-old.z,-dt*5,dt*5))
+ hero.body.position.y-=.34*duck+.23*knock
+ waist.rotation.x+=.51*knock-.62*duck+.18*shock
+ pivotW.rotation.z+=.3*counter
+ hero.blade.visible=true
+ let point=V(lane+(i%2?-.22:.16),slam?1.15:last?1.82:1.43+.21*(i%3),(P.z+A.z)/2+.14)
+ for(let blade of [hero.blade,foe.blade]){
+ blade.quaternion.identity()
+ let dir=point.clone().sub(blade.getWorldPosition(V())).normalize().applyQuaternion(blade.parent.getWorldQuaternion(new T.Quaternion()).invert())
+ if(!evade)blade.quaternion.slerp(new T.Quaternion().setFromUnitVectors(V(0,0,-1),dir),press)}
+ if(cue(start+keys[i]-.17))fx40('blade0',.59,slam?.62:1.13)
+ if(!evade&&cue(start+keys[i]))fx40('clang',.87,last?.57:.88+.16*i)
+ if(cue(4.07)||cue(11.96))fx40('thunder',.64,.82)
+ if(cue(5.44))fx40('brute',.64,.78)
+ if(cue(7.11))fx40('hit',.87,.74)
+ if(cue(9.54))fx40('charge',.66,.8)
+ if(evade){point.set(lane+.28,1.85,A.z+.5);shock=t<7.11?0:Math.exp(-11*(t-7.11))}
+ let age=evade?t-7.11:delta
+ if(age>=0&&age<dt+.001)q.impact79=point.clone()
+ sparksW.forEach((s,j)=>{
+ s.visible=age>=0&&age<.29
+ if(s.visible)s.position.copy(q.impact79||point).add(V(4*sin(j*42),1+j%6-14*age,4*cos(j*42)).multiplyScalar(age))})
+ q.bits.forEach((o,j)=>{
+ let d=t-(t<10?4.07:11.96)
+ if(d<0||d>1.1){o.position.set(0,0,0);return}
+ o.position.set(lane+sin(j*19)*d*3,Math.max(0,d*(2+j%8)-10*d*d),-11.3+cos(j*19)*d*3)
+ o.rotation.set(d*j,j,d*6)})
+ q.flare.position.copy(point);q.flare.intensity=3+48*shock
+ q.eye.position.set(lane,2.8,A.z+.43);q.eye.intensity=12*pulse(9.4,9.98,12,12.85)
+ let z=(P.z+A.z)/2,shake=shock*sin(t*97)*(slam?.16:.055),wide=1/Math.min(1,C.aspect/1.35)
+ if(t<3.87)C.position.set(lane+(2.52+.91*ramp(0,3.87))*wide,1.64+shake,z+1.45*sin(t))
+ else if(t<5.58)C.position.set(5.1*wide,.85+shake,-10.8)
+ else if(t<7.54)C.position.set(lane+2.95*wide,1.12+shake,z-1.2)
+ else if(t<12.86)C.position.set(lane+3.75*wide,2.42-.96*ramp(8,11)+shake,z+2.35*cos(t*.74))
+ else C.position.set((2.17+1.23*recover)*wide,1.68+.62*recover,z+.43+3.54*recover)
+ C.lookAt(lane+.4*duck,1.54+shake,z)
+ R.render(vault,C)
+}
+
 function film72(dt){
  let q=scene68
  if(!q.started||document.hidden)return
- let t=q.time+=dt
+ let elapsed=q.time+=dt
+ if(elapsed>=40.5&&elapsed<54.5){
+ clock=elapsed
+ return exchange79(q,elapsed-40.5,Math.max(.001,dt))}
+ let t=elapsed>=54.5?elapsed-14:elapsed
  if(t>=77.3)return end68()
  clock=t;dt=Math.max(.001,dt)
  let r=(a,b)=>{let u=clamp((t-a)/(b-a),0,1);return u*u*(3-2*u)},cue=a=>t>=a&&t-dt<a
@@ -968,6 +1041,7 @@ function film72(dt){
  q.t=local-dt;frame68(dt)
  return}
  if(t<48.9){
+ if(!q.duel){hero.blade.quaternion.identity();foe.blade.quaternion.identity();runW=0;for(let s of sparksW)s.visible=false}
  q.duel=true;q.t=0;$('duel72').hidden=false
  let beat=t<42.6?0:t<44.4?1:t<46.75?2:3
  let u=t-[40.5,42.6,44.4,46.75][beat],hit=[.65,.89,1.15,.65][beat]
