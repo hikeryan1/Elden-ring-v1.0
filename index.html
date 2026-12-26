@@ -75,7 +75,7 @@ input{font-size:max(16px,1em)}
 #skip68{position:absolute;top:3%;right:4%;pointer-events:auto;min-height:44px}
 #film68[hidden]{display:none}
 </style><div id=film68 hidden><div id=shade68></div><div id=caption68></div><style>#film68 [hidden]{display:none!important}#begin72,#duel72{position:absolute;left:50%;transform:translateX(-50%);bottom:25%;width:max-content;max-width:98%;pointer-events:auto}#begin72,#duel72 button{background:#151312eb;color:#ffe4ab;font:18px Georgia;padding:15px;border:1px solid #d1b579;touch-action:manipulation}#duel72{bottom:4%}#film68:has(#duel72:not([hidden])) #caption68{bottom:24%}</style><button id=begin72>Begin · The Century Curse</button><div id=duel72 hidden><button data-move=k>Strike</button> <button data-move=h>Heavy</button> <button data-move=i>Roll</button></div><button id=skip68>Skip · Esc</button></div>
-<script src="vale75.js"></script><script defer src="music74.js"></script><style>
+<script src="touch76.js"></script><script src="vale75.js"></script><script defer src="music74.js"></script><style>
 #bars #quests70{display:inline-block;pointer-events:auto;touch-action:manipulation;color:#ffdb8d;font:14px Georgia;padding:7px;min-height:38px}
 #log70{width:min(760px,95vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#151611;color:#efe6d0;border:1px solid #b59960;padding:0 20px 20px}
 #log70,#log70 *{touch-action:pan-y;pointer-events:auto}
@@ -94,7 +94,25 @@ input{font-size:max(16px,1em)}
 <div id=restHome38><button id=seed62></button><details><summary>Travel between Graces</summary><div id=travel39></div></details><button id=golevels38>Level up</button><button id=goarmory32>Equipment &amp; abilities</button><button id=goroutes38>Quests &amp; destinations</button><button id=boss52>Inspect bosses</button><button id=inspect>Inspect armor</button><div id=time38></div><small id=camp31></small><p id=persist>Progress saves in this browser</p></div>
 <div id=levels38 hidden><div id=stats30></div><button id=upgrade71></button></div><div id=armory32 hidden></div><div id=routes38 hidden><div id=lands39></div><div id=field></div><div id=list30></div></div></div></div></section>
 <dialog id=bond style="background:#172627;color:#ffe6ae;border:1px solid #bf9e62;padding:28px;text-align:center"><form method=dialog><small>THE FORGOTTEN STEED</small><h2>Name your steed</h2><p>Iona · Oh, she likes you. What'll you call her?</p><input id=horseName maxlength=32 style="user-select:text;touch-action:auto;font:18px Georgia;padding:10px"><p><button value=save>Confirm</button> <button value=later>Later</button></p></form></dialog><style>#shop{background:#132122;color:#f4dcac;border:1px solid #ac8954;text-align:center;width:min(90vw,370px)}#stock button,#field button{display:block;width:100%;margin:4px 0}#stock button:disabled{opacity:.48}#season{font-size:12px;color:#ffdb94}#lands39 button,#travel39 button{width:100%;margin:4px 0}#atlas [data-zone],summary{cursor:pointer}</style><dialog id=shop><small>RAVENBROOK · TRADERS</small><h2>Market stall</h2><p id=welcome41></p><div id=stock></div><form method=dialog><button>Leave market</button></form></dialog><div id=gallery hidden style="position:fixed;inset:0;z-index:99;text-align:center;touch-action:none;color:#ebd7ab;letter-spacing:3px;padding:3vh;text-shadow:0 2px 5px black"><small id=label36>RAVENBROOK　 /　 THE GILDED LION</small><div id=pager36 hidden><div id=note36 style="letter-spacing:normal;font-size:14px;margin-top:6px"></div><button id=prev36 aria-label="Previous item" style="position:absolute;left:2%;top:46%">‹</button><button id=next36 aria-label="Next item" style="position:absolute;right:2%;top:46%">›</button></div><div style="position:absolute;bottom:4%;left:0;width:100%"><button id=zoom35>Detail</button> <button id=turn35>Turn</button> <button id=exit35>Return · C</button></div></div><main><div hidden id=aim71 style="position:fixed;transform:translate(-50%,-50%);font:26px Georgia;color:white;pointer-events:none;text-shadow:0 0 4px black">⊕</div><div id=horizon38><div id=tape38></div><span id=focus38>▼</span><span id=goal38>◆</span><span id=restPin38>✦</span></div>
-<header><div id=bars><small>✦ &nbsp; Knight of the Vale · V4.3</small><div class=bar><i id=hp></i></div><div class=bar style="width:80%"><i id=sta></i></div><div class=bar style="width:72%"><i id=mp71 style="background:linear-gradient(#83cafa,#2853a0)"></i></div><div id=mana71 style="font-size:13px"></div><small id=potions></small><button id=open30>M · Map</button><button id=bagBtn60>U · Bag</button><button id=kitBtn60>C · Gear</button><button id=quests70>T · Quests</button><button id=open74>Y · Legacy</button><div id=season></div><div id=skills30 style="flex-wrap:wrap"><button id=special37 data-k=b>B · Special</button><button id=quick37 data-k=n>N · Item</button><button hidden id=rideBtn data-k=v>V Ride</button><button hidden id=jumpBtn data-k=" ">Jump</button><button hidden id=sun30 data-k=f></button><button hidden id=dash30 data-k=r></button></div></div><div id=quest><div id=nav31><small id=heading31></small><div id=dial31><div id=needle31>N</div><div id=arrow31>▲</div></div></div><small id=chapter>Ⅰ &nbsp; The Silent Bell</small><div id=task>Speak to Mara at the well</div><small id=range></small></div></header>
+<style>
+@media (any-pointer:coarse),(hover:none){
+#pad{display:grid;place-items:center;width:clamp(148px,min(24vw,43vh),200px);height:auto;aspect-ratio:1;left:max(3%,env(safe-area-inset-left));bottom:max(4%,env(safe-area-inset-bottom));background:radial-gradient(circle,#e7c58514 35%,#100f1466 70%);contain:layout}
+#stick{width:38%;height:38%;margin:0;pointer-events:none;will-change:transform;border:1px solid #ffebbf99;box-shadow:0 2px 8px #0005}
+#touch{--row:clamp(48px,7.6vh,68px);display:grid;grid-template-columns:repeat(2,1fr);gap:5px;width:clamp(170px,22vw,226px);right:max(3%,env(safe-area-inset-right));pointer-events:none}
+#touch button{height:var(--row);padding:0;margin:0;position:relative;font-size:16px;pointer-events:auto}
+#touch button:before{content:"";position:absolute;inset:-2px}
+[data-k]{-webkit-touch-callout:none}
+main [data-k].held76{background:#745930!important;border-color:#ffe5a4;box-shadow:inset 0 0 12px #ffdc8044}
+#skills30 #special37,#skills30 #quick37{position:fixed;right:max(3%,env(safe-area-inset-right));width:clamp(170px,22vw,226px);min-height:44px}
+#quick37{bottom:calc(5% + clamp(144px,22.8vh,204px) + 16px)}
+#special37{bottom:calc(5% + clamp(144px,22.8vh,204px) + 65px)}
+}
+@media (max-height:480px) and (any-pointer:coarse){
+#skills30 #special37,#skills30 #quick37{right:calc(max(3%,env(safe-area-inset-right)) + clamp(170px,22vw,226px) + 6px);width:104px}
+#special37{bottom:calc(5% + 52px)}#quick37{bottom:5%}
+}
+@media(max-width:540px) and (any-pointer:coarse){#pad{width:clamp(130px,39vw,170px)}#touch{width:44vw}#touch button{font-size:14px}}
+</style><header><div id=bars><small>✦ &nbsp; Knight of the Vale · V7.6</small><div class=bar><i id=hp></i></div><div class=bar style="width:80%"><i id=sta></i></div><div class=bar style="width:72%"><i id=mp71 style="background:linear-gradient(#83cafa,#2853a0)"></i></div><div id=mana71 style="font-size:13px"></div><small id=potions></small><button id=open30>M · Map</button><button id=bagBtn60>U · Bag</button><button id=kitBtn60>C · Gear</button><button id=quests70>T · Quests</button><button id=open74>Y · Legacy</button><div id=season></div><div id=skills30 style="flex-wrap:wrap"><button id=special37 data-k=b>B · Special</button><button id=quick37 data-k=n>N · Item</button><button hidden id=rideBtn data-k=v>V Ride</button><button hidden id=jumpBtn data-k=" ">Jump</button><button hidden id=sun30 data-k=f></button><button hidden id=dash30 data-k=r></button></div></div><div id=quest><div id=nav31><small id=heading31></small><div id=dial31><div id=needle31>N</div><div id=arrow31>▲</div></div></div><small id=chapter>Ⅰ &nbsp; The Silent Bell</small><div id=task>Speak to Mara at the well</div><small id=range></small></div></header>
 <button id=pause>Ⅱ</button><div id=title><small>Fallen Kingdom</small><div></div>Ravenbrook<div></div></div>
 <div id=line></div><div id=prompt></div><div id=enemy hidden><span id=ename>The Hollow Warden</span><div class=bar><i id=ehp></i></div></div>
 <footer>WASD &nbsp; Move　 Shift &nbsp; Run　 Drag / ← → &nbsp; Look　 E &nbsp; Interact　 K &nbsp; Slash　 H Heavy　 I &nbsp; Dodge　 J &nbsp; Block　 O &nbsp; Heal　 Q &nbsp; Follow　 Esc &nbsp; Menu</footer>
@@ -6186,18 +6204,12 @@ document.addEventListener('touchmove',e=>{
 if(e.touches.length>1||e.scale!=null&&e.scale!==1)cancel(e)
 },opts)
 }
-R.domElement.onpointerdown=e=>{if(lookId!==null||paused)return;lookId=e.pointerId;sound();drag=[e.clientX,e.clientY];R.domElement.setPointerCapture(e.pointerId)}
-R.domElement.onpointermove=e=>{if(drag&&lookId===e.pointerId){cam+=(e.clientX-drag[0])*.006;pitch=clamp(pitch+(e.clientY-drag[1])*.005,ranged60()?-.65:-.28,.76);drag=[e.clientX,e.clientY]}}
-R.domElement.onpointercancel=R.domElement.onlostpointercapture=e=>{if(e.pointerId===lookId){lookId=drag=null}}
-for(let b of document.querySelectorAll('[data-k]')){b.onpointerdown=e=>{if(e.pointerType==="touch")e.preventDefault();b.setPointerCapture(e.pointerId);press(b.dataset.k)};b.onpointercancel=b.onlostpointercapture=()=>keys[b.dataset.k]=0}
-let pad=$('pad')
-function steer(e){let r=pad.getBoundingClientRect(),radius=r.width*.30,u=e.clientX-r.left-r.width/2,v=e.clientY-r.top-r.height/2,m=Math.max(radius,Math.hypot(u,v));jx=u/m;jz=-v/m;$('stick').style.transform='translate('+jx*radius+'px,'+-jz*radius+'px)'}
-pad.onpointerdown=e=>{if(padId!==null)return;padId=e.pointerId;pad.setPointerCapture(e.pointerId);steer(e)};pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))steer(e)};pad.onpointercancel=pad.onlostpointercapture=e=>{if(e.pointerId!==padId)return;padId=null;jx=jz=0;$('stick').style.transform=''}
+const input76=controls76()
 function step(dt){tick74(dt);
 if(ranged60())pitch=clamp(pitch+((keys.arrowdown||0)-(keys.arrowup||0))*dt*.85,-.65,.76)
 clock+=dt;seasons34(dt);checkAltar43();stagger34(dt);cam+=((keys.arrowright||0)-(keys.arrowleft||0))*dt*2.1
 broken53-=dt;parry32-=dt;rip32-=dt;guardCD32-=dt
-atk-=dt/(cast37?cast37.a[1]:(fists68()?.39:speed32[blade()])*(heavy32?1.66:1));advance37(dt);dodge-=dt;iframes-=dt;cool-=dt;stun=Math.max(0,stun-dt);flash-=dt
+atk-=dt/(cast37?cast37.a[1]:(fists68()?.39:speed32[blade()])*(heavy32?1.66:1));advance37(dt);dodge-=dt;iframes-=dt;cool-=dt;stun=Math.max(0,stun-dt);flash-=dt;input76.step()
 glow29=Math.max(0,glow29-dt)
 if(drink29>=0){
 let old=drink29;drink29+=dt
@@ -6205,7 +6217,7 @@ if(old<.72&&drink29>=.72){hp=Math.min(maxHP(),hp+heal60());heals--;fx40('flask',
 if(drink29>=1.39)drink29=-1
 }
 shield=!two74()&&guard68()&&broken53<=0&&!dizzy&&drink29<0&&!!keys.j&&st>1&&atk<=0&&dodge<=0
-let [u,v]=direction(),m=Math.hypot(u,v),run=drink29<0&&(keys.shift||Math.hypot(jx,jz)>.96)&&m&&!shield
+let [u,v]=direction(),m=Math.hypot(u,v),run=drink29<0&&(keys.shift||input76.running())&&m&&!shield
 velocity=riding?(run?(owns(3)?18:15):9):drink29>=0?1.55:dodge>0?roll74():atk>0?1.4:shield?2.05:run?6.6:3.95
 if(dizzy||cast37){u=v=m=0;run=false}
 else if(below&&push<1&&drink29<0&&keys.e&&distance(0,10)<2.25){u=v=m=0}
@@ -6308,7 +6320,7 @@ if(dizzy)$('prompt').textContent=''
 if(clock>=msgUntil)$('line').textContent=''
 trailTick37();effects38.draw();view74();R.render(below?vault:S,C)}
 let prev=performance.now()
-function loop(now){mix40();if(show35){preview35();prev=now;requestAnimationFrame(loop);return}let dt=Math.min(.1,(now-prev)/1000);prev=now;if(film74&&paused)film74=null;if(scene68)film72(dt);else if(film74){film74.t-=dt;if(film74.t<=0)film74=null;draw()}else if(resting38){restFrame38(dt)}else if(!paused){while(dt>0&&!paused&&!film74){let h=Math.min(.016,dt);step(h);dt-=h}draw()}requestAnimationFrame(loop)}
+function loop(now){input76.frame();mix40();if(show35){preview35();prev=now;requestAnimationFrame(loop);return}let dt=Math.min(.1,(now-prev)/1000);prev=now;if(film74&&paused)film74=null;if(scene68)film72(dt);else if(film74){film74.t-=dt;if(film74.t<=0)film74=null;draw()}else if(resting38){restFrame38(dt)}else if(!paused){while(dt>0&&!paused&&!film74){let h=Math.min(.016,dt);step(h);dt-=h}draw()}requestAnimationFrame(loop)}
 g.time34??=16
 g.goods??=[]
 g.rescued??=[]
