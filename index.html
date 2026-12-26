@@ -75,16 +75,26 @@ input{font-size:max(16px,1em)}
 #skip68{position:absolute;top:3%;right:4%;pointer-events:auto;min-height:44px}
 #film68[hidden]{display:none}
 </style><div id=film68 hidden><div id=shade68></div><div id=caption68></div><button id=skip68>Skip · Esc</button></div>
-<script src="story68.js"></script><script src="vale67.js"></script><script src="satchel66.js"></script><style>.cols63 img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 4px #000a)}.cols63 aside img{width:min(26vh,80%);margin:auto;background:radial-gradient(#b89d622b,transparent 70%)}@media(max-width:590px){.cols63 aside img{width:25%;float:right}}</style><link rel="stylesheet" href="touch65.css"><section id=pack60 hidden><article><nav><button data-tab="Inventory">Inventory</button><button data-tab="Equipment">Equipment</button><button data-tab="Close" style="margin-left:auto">Close ×</button></nav><div id=body60></div></article></section>
+<script src="quests70.js"></script><style>
+#bars #quests70{display:inline-block;pointer-events:auto;touch-action:manipulation;color:#ffdb8d;font:14px Georgia;padding:7px;min-height:38px}
+#log70{width:min(760px,95vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#151611;color:#efe6d0;border:1px solid #b59960;padding:0 20px 20px}
+#log70,#log70 *{touch-action:pan-y;pointer-events:auto}
+#log70 header{display:block;position:sticky;inset:0 auto auto 0;width:100%;padding:15px 0 8px;background:#151611;border-bottom:1px solid #82714c}
+#log70 button{min-height:44px;padding:8px 13px;font:16px Georgia;background:#302d22;border:1px solid #89734d;color:#ffe5ac}
+#log70 [data-close]{float:right}#log70 nav{display:flex;flex-wrap:wrap;gap:4px}
+#log70 h2,#log70 h3{font:normal 25px Georgia;margin:6px 0 12px}#log70 article{width:100%;max-width:none;text-align:left;padding:18px;background:linear-gradient(110deg,#343123,#191914);margin:10px 0;border-left:2px solid #ac925e}
+#log70 p{font:16px/1.4 Georgia;color:#d4ccbb;margin:10px 0}#log70 small,#log70 strong{color:#edcc88}#log70 article button{margin-top:12px}#log70 [aria-pressed=true]{background:#6b5633}
+@media(max-height:480px){#log70 header{position:static}}
+</style><dialog id=log70 aria-label="Quest journal"></dialog><script src="story71.js"></script><script src="vale67.js"></script><script src="satchel66.js"></script><style>.cols63 img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 4px #000a)}.cols63 aside img{width:min(26vh,80%);margin:auto;background:radial-gradient(#b89d622b,transparent 70%)}@media(max-width:590px){.cols63 aside img{width:25%;float:right}}</style><link rel="stylesheet" href="touch65.css"><section id=pack60 hidden><article><nav><button data-tab="Inventory">Inventory</button><button data-tab="Equipment">Equipment</button><button data-tab="Close" style="margin-left:auto">Close ×</button></nav><div id=body60></div></article></section>
 <section hidden id=journal><div id=book><button id=close30 style="float:right">Return · M</button>
 <div id=mapOnly38><small>RAVENBROOK</small><h2>The Outer Vale</h2>
 <button id=zoom39>Local</button><svg id=atlas viewBox="-200 -200 400 400"></svg><p>▲ You　◇ Shrine　◆ Grace　◎ Destination · Tap a region or local shrine to track it</p></div>
 <div id=restContent38><small>RESTING AT GRACE</small><h2 id=restName38></h2>
 <small id=wallet></small><p id=kit></p><button id=restBack38>‹ Back</button>
 <div id=restHome38><button id=seed62></button><details><summary>Travel between Graces</summary><div id=travel39></div></details><button id=golevels38>Level up</button><button id=goarmory32>Equipment &amp; abilities</button><button id=goroutes38>Quests &amp; destinations</button><button id=boss52>Inspect bosses</button><button id=inspect>Inspect armor</button><div id=time38></div><small id=camp31></small><p id=persist>Progress saves in this browser</p></div>
-<div id=levels38 hidden><div id=stats30></div></div><div id=armory32 hidden></div><div id=routes38 hidden><div id=lands39></div><div id=field></div><div id=list30></div></div></div></div></section>
-<dialog id=bond style="background:#172627;color:#ffe6ae;border:1px solid #bf9e62;padding:28px;text-align:center"><form method=dialog><small>THE FORGOTTEN STEED</small><h2>Name your steed</h2><p>Iona · Oh, she likes you. What'll you call her?</p><input id=horseName maxlength=32 style="user-select:text;touch-action:auto;font:18px Georgia;padding:10px"><p><button value=save>Confirm</button> <button value=later>Later</button></p></form></dialog><style>#shop{background:#132122;color:#f4dcac;border:1px solid #ac8954;text-align:center;width:min(90vw,370px)}#stock button,#field button{display:block;width:100%;margin:4px 0}#stock button:disabled{opacity:.48}#season{font-size:12px;color:#ffdb94}#lands39 button,#travel39 button{width:100%;margin:4px 0}#atlas [data-zone],summary{cursor:pointer}</style><dialog id=shop><small>RAVENBROOK · TRADERS</small><h2>Market stall</h2><p id=welcome41></p><div id=stock></div><form method=dialog><button>Leave market</button></form></dialog><div id=gallery hidden style="position:fixed;inset:0;z-index:99;text-align:center;touch-action:none;color:#ebd7ab;letter-spacing:3px;padding:3vh;text-shadow:0 2px 5px black"><small id=label36>RAVENBROOK　 /　 THE GILDED LION</small><div id=pager36 hidden><div id=note36 style="letter-spacing:normal;font-size:14px;margin-top:6px"></div><button id=prev36 aria-label="Previous item" style="position:absolute;left:2%;top:46%">‹</button><button id=next36 aria-label="Next item" style="position:absolute;right:2%;top:46%">›</button></div><div style="position:absolute;bottom:4%;left:0;width:100%"><button id=zoom35>Detail</button> <button id=turn35>Turn</button> <button id=exit35>Return · C</button></div></div><main><div id=horizon38><div id=tape38></div><span id=focus38>▼</span><span id=goal38>◆</span><span id=restPin38>✦</span></div>
-<header><div id=bars><small>✦ &nbsp; Knight of the Vale · V4.3</small><div class=bar><i id=hp></i></div><div class=bar style="width:80%"><i id=sta></i></div><small id=potions></small><button id=open30>M · Map</button><button id=bagBtn60>U · Bag</button><button id=kitBtn60>C · Gear</button><div id=season></div><div id=skills30 style="flex-wrap:wrap"><button id=special37 data-k=b>B · Special</button><button id=quick37 data-k=n>N · Item</button><button hidden id=rideBtn data-k=v>V Ride</button><button hidden id=jumpBtn data-k=" ">Jump</button><button hidden id=sun30 data-k=f></button><button hidden id=dash30 data-k=r></button></div></div><div id=quest><div id=nav31><small id=heading31></small><div id=dial31><div id=needle31>N</div><div id=arrow31>▲</div></div></div><small id=chapter>Ⅰ &nbsp; The Silent Bell</small><div id=task>Speak to Mara at the well</div><small id=range></small></div></header>
+<div id=levels38 hidden><div id=stats30></div><button id=upgrade71></button></div><div id=armory32 hidden></div><div id=routes38 hidden><div id=lands39></div><div id=field></div><div id=list30></div></div></div></div></section>
+<dialog id=bond style="background:#172627;color:#ffe6ae;border:1px solid #bf9e62;padding:28px;text-align:center"><form method=dialog><small>THE FORGOTTEN STEED</small><h2>Name your steed</h2><p>Iona · Oh, she likes you. What'll you call her?</p><input id=horseName maxlength=32 style="user-select:text;touch-action:auto;font:18px Georgia;padding:10px"><p><button value=save>Confirm</button> <button value=later>Later</button></p></form></dialog><style>#shop{background:#132122;color:#f4dcac;border:1px solid #ac8954;text-align:center;width:min(90vw,370px)}#stock button,#field button{display:block;width:100%;margin:4px 0}#stock button:disabled{opacity:.48}#season{font-size:12px;color:#ffdb94}#lands39 button,#travel39 button{width:100%;margin:4px 0}#atlas [data-zone],summary{cursor:pointer}</style><dialog id=shop><small>RAVENBROOK · TRADERS</small><h2>Market stall</h2><p id=welcome41></p><div id=stock></div><form method=dialog><button>Leave market</button></form></dialog><div id=gallery hidden style="position:fixed;inset:0;z-index:99;text-align:center;touch-action:none;color:#ebd7ab;letter-spacing:3px;padding:3vh;text-shadow:0 2px 5px black"><small id=label36>RAVENBROOK　 /　 THE GILDED LION</small><div id=pager36 hidden><div id=note36 style="letter-spacing:normal;font-size:14px;margin-top:6px"></div><button id=prev36 aria-label="Previous item" style="position:absolute;left:2%;top:46%">‹</button><button id=next36 aria-label="Next item" style="position:absolute;right:2%;top:46%">›</button></div><div style="position:absolute;bottom:4%;left:0;width:100%"><button id=zoom35>Detail</button> <button id=turn35>Turn</button> <button id=exit35>Return · C</button></div></div><main><div hidden id=aim71 style="position:fixed;transform:translate(-50%,-50%);font:26px Georgia;color:white;pointer-events:none;text-shadow:0 0 4px black">⊕</div><div id=horizon38><div id=tape38></div><span id=focus38>▼</span><span id=goal38>◆</span><span id=restPin38>✦</span></div>
+<header><div id=bars><small>✦ &nbsp; Knight of the Vale · V4.3</small><div class=bar><i id=hp></i></div><div class=bar style="width:80%"><i id=sta></i></div><div class=bar style="width:72%"><i id=mp71 style="background:linear-gradient(#83cafa,#2853a0)"></i></div><div id=mana71 style="font-size:13px"></div><small id=potions></small><button id=open30>M · Map</button><button id=bagBtn60>U · Bag</button><button id=kitBtn60>C · Gear</button><button id=quests70>T · Quests</button><div id=season></div><div id=skills30 style="flex-wrap:wrap"><button id=special37 data-k=b>B · Special</button><button id=quick37 data-k=n>N · Item</button><button hidden id=rideBtn data-k=v>V Ride</button><button hidden id=jumpBtn data-k=" ">Jump</button><button hidden id=sun30 data-k=f></button><button hidden id=dash30 data-k=r></button></div></div><div id=quest><div id=nav31><small id=heading31></small><div id=dial31><div id=needle31>N</div><div id=arrow31>▲</div></div></div><small id=chapter>Ⅰ &nbsp; The Silent Bell</small><div id=task>Speak to Mara at the well</div><small id=range></small></div></header>
 <button id=pause>Ⅱ</button><div id=title><small>Fallen Kingdom</small><div></div>Ravenbrook<div></div></div>
 <div id=line></div><div id=prompt></div><div id=enemy hidden><span id=ename>The Hollow Warden</span><div class=bar><i id=ehp></i></div></div>
 <footer>WASD &nbsp; Move　 Shift &nbsp; Run　 Drag / ← → &nbsp; Look　 E &nbsp; Interact　 K &nbsp; Slash　 H Heavy　 I &nbsp; Dodge　 J &nbsp; Block　 O &nbsp; Heal　 Q &nbsp; Follow　 Esc &nbsp; Menu</footer>
@@ -4035,12 +4045,12 @@ let x=s*6.2
 post(null,black,x,1.34,j,.056,2.7,.056);box(null,black,x-s*.39,2.72,j,.84,.068,.068);lantern(x-s*.75,2.23,j,j===17)}
 const sites=[
 [0,18,'Ravenbrook','The Silent Bell','Defeat the Warden and ring the bell','Village shrine'],
-[0,105,'Briarwood','Fangs in the pines','Hunt three wolves along the south trail','Thornblade · 33 damage'],
+[0,105,'Briarwood','Fangs in the pines','Hunt three wolves along the south trail','Thornblade · 19 base damage'],
 [-120,0,'Ruined Church','Ashes of Saint Orra','Banish the two church wraiths','Sunburst · F'],
-[120,0,'Alderwick','A smith’s debt','Recover the lost hammer in the eastern quarry','Kingsguard · 42 damage'],
+[120,0,'Alderwick','A smith’s debt','Recover the lost hammer in the eastern quarry','Kingsguard · 24 base damage'],
 [120,105,'Highwatch','The last beacon','Slay the tower sentinel and light the brazier','Windstep · R'],
 [-120,105,'Moonstones','Three echoes','Touch the three blue stones around the circle','Extra flask'],
-[0,-122,'Frosthold','The broken crown','Defeat the three keep guardians','Frostbrand · 51 damage']]
+[0,-122,'Frosthold','The broken crown','Defeat the three keep guardians','Frostbrand · 29 base damage']]
 const roads30=[[0,24,0,105],[-120,0,-28,0],[28,0,120,0],[-120,105,120,105],[-120,-122,-120,105],[120,-122,120,105],[-120,-122,120,-122],[120,0,173,0],[0,105,0,182]]
 let pathMat=tiled(road,1,9)
 pathMat.color.setHex(0x78694d)
@@ -5480,6 +5490,7 @@ if(free(p.x,p.z+v))p.z+=v}
 let save30={first68:true,coins:0,ranks:[0,0,0,0],done:[],items:[],kills:[],track:0},slot='ravenbrook.vale.3'+(second68?'.story':'')
 try{let data=JSON.parse(localStorage.getItem(slot));if(data)save30=data}catch{}
 let g=save30,done=i=>g.done.includes(i),maxHP=()=>100+15*g.ranks[0]+(g.charm===4?25:0),maxST=()=>100+12*g.ranks[1],armor=defense60,flasks=()=>g.exile68&&!g.flask68?0:3+Number(done(5))+(g.charges62||0),blade=()=>bag60.extra?stock60[bag60.extra][3]:known32(g.weapon)?g.weapon:done(6)?3:done(3)?2:done(1)?1:0,damage=power60,weapons=['Knight sword','Thornblade','Kingsguard','Frostbrand']
+g.mp71??=maxMP71()
 const bag60=g.pack60??={owned:[],seen:{},rank:{},ore:0,herbs:0,suit:g.bell!=null?'knight':'wrap',guard:'kite',extra:'',count:0}
 const stock60={
 wrap:['Linen wrap','Armor',0],knight:['Vale plate','Armor',9],wolf:['Wolfsbane mail','Armor',13],sun:['Gilded cuirass','Armor',17],ash:['Ashen regalia','Armor',21],
@@ -5489,7 +5500,7 @@ rod:['Rime wand','Wand',32,0],staff:['Pyre staff','Wand',48,2],bow:['Yew longbow
 dew:['Dew pendant','Talisman',12],oak:['Oak heart','Talisman',25],hawk:['Hawk eye','Talisman',8]}
 const rank60=id=>bag60.rank[id]||0,main60=()=>bag60.extra||'w'+blade(),ranged60=()=>['rod','staff','bow'].includes(bag60.extra)
 function heal60(){return 45+Math.floor(bag60.herbs/3)*3+(g.charm===3?12:0)}
-function power60(){if(fists68())return 13+4*g.ranks[2];return (stock60[bag60.extra]?.[2]??base32[blade()])+4*g.ranks[2]+5*rank60(main60())+(g.charm===5?8:0)}
+function power60(){if(fists68())return 10+2*g.ranks[2];return weapon71(main60(),stock60[bag60.extra]?.[2]??base32[blade()])}
 function defense60(){return Math.min(79,6*g.ranks[3]+(g.charm===2?10:0)+(owns(1)?8:0)+stock60[bag60.suit][2]+2*rank60(bag60.suit))}
 function block60(){return 1-(stock60[bag60.guard][2]+rank60(bag60.guard)*4)/100}
 function give60(id){
@@ -5961,7 +5972,11 @@ else if(fight&&enemyHP>0&&distance(A.x,A.z)<6){enemyHP=Math.max(0,enemyHP-55);st
 $('seed62').onclick=()=>{
 if(!resting38||!g.seeds62)return
 g.seeds62--;g.charges62=(g.charges62||0)+1;heals=flasks();store30();chime();book()}
+$('upgrade71').onclick=upgrade71
 function book(){
+$('upgrade71').disabled=g.coins<300
+$('upgrade71').textContent='Magic '+maxMP71()+' → '+(maxMP71()+20)+' · 300 coins'
+
 $('seed62').disabled=!g.seeds62
 $('seed62').textContent='Add flask charge · '+(g.seeds62||0)+' / 1 Golden Seed'
 if(resting38){journeys39();field34()}
@@ -5969,7 +5984,7 @@ let lvl=1+g.ranks.reduce((a,b)=>a+b,0)
 $('wallet').textContent='Level '+lvl+'   ·   '+g.coins+' coins'
 $('stats30').innerHTML=['Health','Stamina','Damage','Durability'].map((n,i)=>{
 let cost=15+g.ranks[i]*10
-return '<div>'+n+'  '+[maxHP(),maxST(),damage(),armor()+'% resist'][i]+'<button data-stat="'+i+'" '+(cost>g.coins||g.ranks[i]>=8?'disabled':'')+'>'+(g.ranks[i]>=8?'Max':'+ '+[15,12,4,'6%'][i]+' · '+cost+' coins')+'</button></div>'}).join('')
+return '<div>'+n+'  '+[maxHP(),maxST(),damage(),armor()+'% resist'][i]+'<button data-stat="'+i+'" '+(cost>g.coins||g.ranks[i]>=8?'disabled':'')+'>'+(g.ranks[i]>=8?'Max':'+ '+[15,12,2,'6%'][i]+' · '+cost+' coins')+'</button></div>'}).join('')
 $('kit').textContent=name60(main60())+'  ·  '+flasks()+' flasks'+(done(2)?'  ·  F Sunburst (55 area damage)':'')+(done(4)?'  ·  R Windstep (dash)':'')
 $('list30').innerHTML=sites.map(([x,z,n,l,d,r],i)=>'<button data-site="'+i+'" class="'+(g.track===i?'sel':'')+'">'+((i?done(i):quest===3)?'✓ ':'')+n+' · '+l+'<span>'+d+' · '+r+'</span></button>').join('')
 $('camp31').textContent='Checkpoint · '+(g.camp?.[2]||'Ravenbrook')+'   /   ◆ Roadside fire'
@@ -6011,7 +6026,7 @@ wisps38.forEach((w,j)=>{w.scale.y=.55+.32*sin(t*3+j*2);w.position.y=.09+w.scale.
 function sit38(name){
 if(below||dead||paused||atk>0||dodge>0||air||drink29>=0||dizzy)return false
 foot33();keys={};jx=jz=0;shield=false;guard=pace=0
-if(g.exile68&&!g.flask68){g.flask68=true;heals=flasks();store30()}resting38=true;paused=true;seat38=0;restName38=name
+if(g.exile68&&!g.flask68){g.flask68=true;heals=flasks();store30()}g.mp71=maxMP71();resting38=true;paused=true;seat38=0;restName38=name
 document.querySelector('main').hidden=true
 document.querySelectorAll('.mob31').forEach(b=>b.hidden=true)
 $('journal').className='rest38';$('journal').hidden=false
@@ -6072,7 +6087,7 @@ if(!resting38)return
 let i=+b.dataset.stat,c=15+10*g.ranks[i]
 if(g.coins<c||g.ranks[i]>=8)return
 g.coins-=c;g.ranks[i]++;if(!i)hp+=15;if(i===1)st+=12;store30();fx40('magic',.43,1.16);book()}
-function revive30(){hush41();for(let a of hazards39.splice(0))a.o.removeFromParent();reset37();last43=-10;hunter.hp=0;inside43=armed43=false;foot33();immune=dizzy=strain=quiet=0;queuedRoll=false
+function revive30(){g.mp71=maxMP71();hush41();for(let a of hazards39.splice(0))a.o.removeFromParent();reset37();last43=-10;hunter.hp=0;inside43=armed43=false;foot33();immune=dizzy=strain=quiet=0;queuedRoll=false
 broken53=rip32=parry32=guardCD32=0
 pulse=0;ring30.visible=false
 reset();quest=g.bell||0;delete g.embers;if(g.boss){enemyHP=0;foe.root.visible=false}
@@ -6081,10 +6096,11 @@ if(g.camp)P.set(g.camp[0],0,g.camp[1])
 for(let s of shots31)s.o.removeFromParent();shots31=[]
 for(let m of mobs){m.o.position.set(m.x,0,m.z);m.alert=m.wind=m.back=0;m.o.visible=false;if(m.model50)cancel53(m);m.rage43=false;m.vocal41=0;if(m.hp)m.hp=m.life}
 grace31=3
-say('U · Inventory　 C · Equipment　 M · Map',4)}
+say('T · Quests　 U · Bag　 C · Gear　 M · Map',4)}
 
 function target(){if(!below&&places55[g.dest39-8])return task55(places55[g.dest39-8]);if(!below&&lands39[g.dest39])return focus39(lands39[g.dest39])
 if(!below&&g.route34===-1)return [-71,-127,g.veyr?'Sir Veyr defeated':hunter.hp?'Defeat Sir Veyr':night?(inside43?'Step out and re-enter the ring':'Enter the Midnight Altar'):'Midnight Altar · Return at night']
+if(!below&&g.route34>=2)return [...stops[g.route34].slice(0,2),camps34[g.route34-2].guards.some(m=>m.hp)?'Defeat the bandits':'Free the captive']
 if(!below&&g.route34!=null)return stops[g.route34]
 
 if(!below&&g.hunt!=null&&!g.found.includes(g.hunt)){let [x,z,n]=loot32[g.hunt];return [x,z,'Find '+n]}
@@ -6092,9 +6108,7 @@ if(!below&&g.track)return destination(g.track)
 if(below)return !enemyHP?[0,17,'Return to the bell tower']:!fight?[0,10,push<1?'Push open the iron doors':'Enter the vault']:[A.x,A.z,'Defeat the Hollow Warden']
 
 
-if(quest===3)return [0,0,'Bell restored · Free exploration']
-if(enemyHP)return seals57()<required57?next57():[0,-18,gate57()]
-return [0,-18.3,'Ring the village bell']}
+return main70()}
 function interact(use=false){
 if(below){
 if(!enemyHP&&distance(0,17)<2.4){if(use){cellar(false);say('Ring the village bell.')}return 'Climb to the tower'}
@@ -6126,7 +6140,7 @@ return ''}
 function direction(){
 let a=(keys.d||0)-(keys.a||0)+jx,b=(keys.w||0)-(keys.s||0)+jz,m=Math.max(1,Math.hypot(a,b))
 return [(cos(cam)*a+sin(cam)*b)/m,(sin(cam)*a-cos(cam)*b)/m]}
-function press(k){if(scene68){if(k==="escape"||k==="enter")end68();return}
+function press(k){if($('log70').open){if(k==='t'||k==='escape')close70();return}if(k==='t')return journal70();if(scene68){if(k==="escape"||k==="enter")end68();return}
 if(tab60&&!show35){if(k==='escape'||k==='u'&&tab60==='Inventory'||k==='c'&&tab60==='Equipment')menu60('Close');else if(k==='u'||k==='c')menu60(k==='u'?'Inventory':'Equipment');return}
 if(!paused&&(k==='c'||k==='u')){menu60(k==='u'?'Inventory':'Equipment');return}
 if(!$('gallery').hidden){if(item36>=0&&(k==='arrowleft'||k==='arrowright')){gallery36(item36+(k==='arrowleft'?-1:1));return}if(k==='escape'||k==='c')close35();return}
@@ -6165,6 +6179,7 @@ if(k==='e'){interact(true);if(paused)return}
 if(guard68()&&k==='j'&&guardCD32<=0&&dodge<=0&&atk<=0){fx40('clang',.14,.72);parry32=.18;guardCD32=.6}
 let cost=fists68()?(k==='h'?22:9):k==='h'?32:blade()===4?11:blade()===5?21:16
 if((k==='k'||k==='h')&&atk<=0&&dodge<=0&&st>=cost){
+if(ranged60()&&!pay71(false,k==='h'))return
 if(clock-last43>2||clock<last43){next43=heavyNext43=0}
 last43=clock
 if(k==='h'){cut43=heavyNext43?4:3;heavyNext43^=1}
@@ -6197,13 +6212,14 @@ if(e.touches.length>1||e.scale!=null&&e.scale!==1)cancel(e)
 },opts)
 }
 R.domElement.onpointerdown=e=>{if(lookId!==null||paused)return;lookId=e.pointerId;sound();drag=[e.clientX,e.clientY];R.domElement.setPointerCapture(e.pointerId)}
-R.domElement.onpointermove=e=>{if(drag&&lookId===e.pointerId){cam+=(e.clientX-drag[0])*.006;pitch=clamp(pitch+(e.clientY-drag[1])*.005,-.28,.76);drag=[e.clientX,e.clientY]}}
+R.domElement.onpointermove=e=>{if(drag&&lookId===e.pointerId){cam+=(e.clientX-drag[0])*.006;pitch=clamp(pitch+(e.clientY-drag[1])*.005,ranged60()?-.65:-.28,.76);drag=[e.clientX,e.clientY]}}
 R.domElement.onpointercancel=R.domElement.onlostpointercapture=e=>{if(e.pointerId===lookId){lookId=drag=null}}
 for(let b of document.querySelectorAll('[data-k]')){b.onpointerdown=e=>{if(e.pointerType==="touch")e.preventDefault();b.setPointerCapture(e.pointerId);press(b.dataset.k)};b.onpointercancel=b.onlostpointercapture=()=>keys[b.dataset.k]=0}
 let pad=$('pad')
 function steer(e){let r=pad.getBoundingClientRect(),radius=r.width*.30,u=e.clientX-r.left-r.width/2,v=e.clientY-r.top-r.height/2,m=Math.max(radius,Math.hypot(u,v));jx=u/m;jz=-v/m;$('stick').style.transform='translate('+jx*radius+'px,'+-jz*radius+'px)'}
 pad.onpointerdown=e=>{if(padId!==null)return;padId=e.pointerId;pad.setPointerCapture(e.pointerId);steer(e)};pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))steer(e)};pad.onpointercancel=pad.onlostpointercapture=e=>{if(e.pointerId!==padId)return;padId=null;jx=jz=0;$('stick').style.transform=''}
 function step(dt){
+if(ranged60())pitch=clamp(pitch+((keys.arrowdown||0)-(keys.arrowup||0))*dt*.85,-.65,.76)
 clock+=dt;seasons34(dt);checkAltar43();stagger34(dt);cam+=((keys.arrowright||0)-(keys.arrowleft||0))*dt*2.1
 broken53-=dt;parry32-=dt;rip32-=dt;guardCD32-=dt
 atk-=dt/(cast37?cast37.a[1]:(fists68()?.39:speed32[blade()])*(heavy32?1.66:1));advance37(dt);dodge-=dt;iframes-=dt;cool-=dt;stun=Math.max(0,stun-dt);flash-=dt
@@ -6237,7 +6253,7 @@ let scale54=speed54>18?0:1/dt
 vx54+=(scale54*(P.x-oldX)-vx54)*Math.min(1,12*dt)
 vz54+=(scale54*(P.z-oldZ)-vz54)*Math.min(1,12*dt)
 fly60(dt);if(below){battle(dt,d);track54(dt)}else {wild(dt);world39(dt)}
-if(followW&&fight&&enemyHP&&!drag&&!keys.arrowright&&!keys.arrowleft){
+if(!ranged60()&&followW&&fight&&enemyHP&&!drag&&!keys.arrowright&&!keys.arrowleft){
 let gap=Math.atan2(A.x-P.x,P.z-A.z)-cam
 cam+=clamp(Math.atan2(sin(gap),cos(gap)),-dt*3,dt*3)*Math.min(1,d/2)
 }
@@ -6278,13 +6294,15 @@ let inside=!below&&Math.abs(P.x)>7.35&&Math.abs(P.x)<15.1&&Math.abs(P.z-10)<3.95
 if(inside)d=Math.min(d,2.15)
 hero.root.visible=d>.9
 C.position.set(P.x-dx*d,P.y+Math.min(inside?2.45:6,1.92+(riding?.85+air*.42:0)+d*Math.tan(pitch)+(duel?1.36:0)),P.z-dz*d)
-let offset=duel?1.58:inside?.44:below&&enemyHP&&distance(A.x,A.z)<10?.85:.35
+let offset=ranged60()?1.04:duel?1.58:inside?.44:below&&enemyHP&&distance(A.x,A.z)<10?.85:.35
 let X=cos(cam)*offset,Z=sin(cam)*offset
 if(!blocked(C.position.x+X,C.position.z+Z,.13,2)){C.position.x+=X;C.position.z+=Z}
-if(duel&&followW)C.lookAt(P.x+dx*1.35,1.39-1.8*pitch+A.y*.36,P.z+dz*1.35)
+if(duel&&followW&&!ranged60())C.lookAt(P.x+dx*1.35,1.39-1.8*pitch+A.y*.36,P.z+dz*1.35)
 else C.lookAt(P.x+dx*2+X*.65,P.y+1.54+(riding?.85+air*.42:0)-1.8*pitch,P.z+dz*2+Z*.65)
 if(!below)C.position.y=Math.max(C.position.y,height39(C.position.x,C.position.z)+.48);if(shakeW>0)C.position.y+=sin(clock*72)*shakeW*.36
 if(flash>0)C.position.x+=sin(clock*80)*flash*.21
+if(ranged60()){let origin=muzzle71(),v=vector71();C.position.copy(origin).addScaledVector(v,-d);C.position.y+=.43;if(!blocked(C.position.x+X,C.position.z+Z,.13,2)){C.position.x+=X;C.position.z+=Z}if(!below)C.position.y=Math.max(C.position.y,height39(C.position.x,C.position.z)+.42);C.lookAt(aim71())}
+C.updateMatrixWorld();hud71()
 let [a,b,t]=target(),dist=distance(a,b)
 marker.visible=halo.visible=g.dest39!=null||g.route34!=null||!!g.track||quest!==3||g.hunt!=null;marker.position.set(a,(below?0:height39(a,b))+2.78+.12*sin(clock*2.9),b);marker.rotation.y=clock*1.6;halo.position.copy(marker.position)
 for(let f of flames){f.l.intensity=12+sin(clock*17)*2;f.f.scale.y=.29+.08*sin(clock*12)}
@@ -6321,7 +6339,7 @@ g.goods??=[]
 g.rescued??=[]
 let strain=0,quiet=0,queuedRoll=false,recoilTime=0,sideHit=0,impactBack=0,dizzy=0,immune=0,night=false,storm34=0,charge34=false,saveClock=0,hoof=0
 const owns=i=>g.goods.includes(i)
-const market=[['Falcon sabre',55,'Fast blade · 38 damage'],['Brigandine',65,'8% more defense'],['Flask refill',10,'Restore every flask'],['Sunsteel tack',45,'Faster gallop and gold saddle']]
+const market=[['Falcon sabre',55,'Fast blade · 22 base damage'],['Brigandine',65,'8% more defense'],['Flask refill',10,'Restore every flask'],['Sunsteel tack',45,'Faster gallop and gold saddle']]
 const stops=[[4,13,'Ravenbrook market'],[112,-1,'Alderwick market'],[60,3,'East Road camp'],[-120,54,'Westwood camp'],[0,149,'Southwood camp']]
 const vendors35=[]
 function person34(x,z,col){return group(x,0,z)}
@@ -6447,10 +6465,11 @@ $('season').textContent=String(Math.floor(h)).padStart(2,'0')+' · '+(night?
 }
 $('shop').addEventListener?.('close',hush41)
 function goods34(){
-$('stock').innerHTML='<p>◈ '+g.coins+' coins</p>'+market.map(([n,c,d],i)=>'<button data-buy="'+i+'" '+(owns(i)||g.coins<c||i===2&&heals===flasks()?'disabled':'')+'>'+n+' · '+(owns(i)?'Owned':c+' coins')+'<br><small>'+d+'</small></button>').join('')
+$('stock').innerHTML='<p>◈ '+g.coins+' coins</p>'+ammo71()+market.map(([n,c,d],i)=>'<button data-buy="'+i+'" '+(owns(i)||g.coins<c||i===2&&heals===flasks()?'disabled':'')+'>'+n+' · '+(owns(i)?'Owned':c+' coins')+'<br><small>'+d+'</small></button>').join('')
 }
 $('stock').onclick=e=>{
 let b=e.target.closest('[data-buy]');if(!b||b.disabled)return
+if(b.dataset.buy==='arrows'){buy71();goods34();return}
 let i=+b.dataset.buy,c=market[i][1]
 if(g.coins<c||owns(i))return
 g.coins-=c
@@ -8247,7 +8266,7 @@ find60(-5,13,'Golden Seed')
 for(let l of lands39){
 let road=trails39[l.i*4+3],[x,z]=road[Math.floor(road.length*.47)]
 find60(x-3,z+3,'Golden Seed')}
-plant66()
+plant66();thin71()
 function life60(dt){
 for(let t of finds60){
 let done=bag60.seen[t.id]
@@ -8303,7 +8322,7 @@ if(type==='Shield')return (v+4*rank60(id))+'% less guard damage'
 if(type==='Talisman')return ['+12 flask healing','+25 maximum HP','+8 attack'][tal60.indexOf(id)]
 if(id[0]==='t')return effects32[+id[1]]
 let i=stock60[id]?.[3]??+id.slice(1)
-return (type||'Blade')+' · '+((v||base32[i])+5*rank60(id)+4*g.ranks[2])+' power · '+(['Wand','Bow'].includes(type)?({rod:'Frost needles',staff:'Cinder burst',bow:'Split volley'})[id]:moves37[i]?.[0]||'')}
+return (type||'Blade')+' · '+weapon71(id,v||base32[i])+' power · '+(['Wand','Bow'].includes(type)?({rod:'Frost needles',staff:'Cinder burst',bow:'Split volley'})[id]:moves37[i]?.[0]||'')}
 function equip60(id){
 let type=stock60[id]?.[1]
 if(type==='Armor')bag60.suit=id
@@ -8332,6 +8351,7 @@ if(d.forge&&vendor60?.smith&&worn60().slice(0,3).includes(d.forge)){
 let id=d.forge,n=rank60(id)+1
 if(b.ore<n)return render60('You need '+(n-b.ore)+' more stones.')
 if(n<=5&&id!=='wrap'){b.ore-=n;b.rank[id]=n;note=name60(id)+' upgraded to +'+n;fx40('anvil',.64)}}
+if(d.buy==='arrows'&&vendor60?.stock){buy71();return render60('Arrows held · '+(g.arrows71||0))}
 if(d.buy&&vendor60?.stock){
 let c=d.buy==='ore'?22:vendor60.stock[d.buy]
 if(!c||owned60().includes(d.buy))return
@@ -8349,40 +8369,12 @@ function salvo60(){
 if(atk>0||dodge>0||drink29>=0||air||cast37||dizzy)return
 if(cd37[blade()]>0)return say('Recovering · '+Math.ceil(cd37[blade()])+' s')
 if(st<24)return say('Recover stamina')
+if(!pay71(true,false))return
 st-=24;atk=1;hit=true;heavy32=false;bonus32=1;charge34=false;cut43=3;equip(true);cd37[blade()]=7
 let bow=bag60.extra==='bow'
 for(let a of bow?[-2,-1,0,1,2]:[-1,0,1])fire60(a*(bow?.095:.071),true)}
-function fire60(offset=0,special=false){
-let target=null,cap=bag60.extra==='bow'?34:26,dir=cam
-for(let m of below?[]:mobs){
-if(!m.hp||m===keeper33&&g.trail33<2)continue
-let p=m.o.position,d=distance(p.x,p.z)
-if(d<cap&&clear31(P.x,P.z,p.x,p.z)&&((p.x-P.x)*sin(cam)-(p.z-P.z)*cos(cam)>.36*d||d<3)){target=p;cap=d}}
-if(below&&fight&&enemyHP)target=A
-if(target)dir=Math.atan2(target.x-P.x,P.z-target.z)
-face=dir;dir+=offset;hit=true
-let bow=bag60.extra==='bow',ice=bag60.extra==='rod',speed=bow?31:ice?24:19
-let o=group(P.x,1.18+(below?0:height39(P.x,P.z)),P.z,below?vault:S)
-o.rotation.y=-dir
-if(bow){box(o,wood,0,0,0,.038,.038,1);shape(o,cone,iron,0,0,-.55,.094,.22,.094,-pi/2)}
-else{shape(o,needle59,ice?ice31:fireW,0,0,0,.19,.19,.48);orb(o,hot,0,0,-.24,.099,.099,.22)}
-missiles60.push({o,dx:sin(dir)*speed,dz:-cos(dir)*speed,t:bow?1.15:1.42,power:Math.round(strike32()*(special?(bow?.71:.89):1)),ice})
-if(!offset)fx40(bow?'blade1':'magic',.41,1.5)}
-function fly60(dt){
-for(let j=missiles60.length-1;j>=0;j--){
-let s=missiles60[j],p=s.o.position
-s.t-=dt
-for(let k=0;k<3&&s.t>0;k++){
-p.x+=s.dx*dt/3;p.z+=s.dz*dt/3
-if(blocked(p.x,p.z,.09)){s.t=0;break}
-if(!below)p.y=height39(p.x,p.z)+1.18
-if(below&&fight&&enemyHP&&Math.hypot(p.x-A.x,p.z-A.z)<1.03){
-s.t=0;enemyHP=Math.max(0,enemyHP-s.power);fx40('clang',.5);if(!enemyHP)fell30()}
-if(!below)for(let m of mobs)if(m.hp&&Math.hypot(p.x-m.o.position.x,p.z-m.o.position.z)<(m.elite?.96:.71)){
-prize(m,s.power);if(s.ice&&!m.elite)m.slow37=.84;s.t=0;break}}
-if(s.t<=0){s.o.removeFromParent();missiles60.splice(j,1)}}}
 const sceneFist68=orb(chest,skinMat60,0,0,0,.091,.086,.103);sceneFist68.visible=false
-revive30();draw();init68();requestAnimationFrame(loop)
+setup70();revive30();draw();init68();requestAnimationFrame(loop)
 
 function fell30(){reset57();clearShots54();cast54=false;fx40('armor',.54,.7,A);fx40('brute',.46,.56,A);for(let o of [...traceW,...sparksW])o.visible=false;action='';wind=0;foe.root.visible=false;g.coins+=500;give60('ash');store30();say('Hollow Warden defeated · +500 coins · Ashen regalia · Return to ring the bell',6);chime()}
 </script></body></html><!--The MIT License
