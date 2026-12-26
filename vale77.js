@@ -589,6 +589,14 @@ function init68(){
  $('storyslot68').onclick=()=>{let url=new URL(location.href);if(second68)url.searchParams.delete('story');else url.searchParams.set('story','1');location.href=url.href}
  $('storyslot68').textContent=second68?'Return to original save':'Story save · Separate progress'
  $('replay72').onclick=replayFilm72
+ if(g.exile68||g.first68){
+ // The broken seal stays on the road even when returning to a save.
+ let marks=group(0,height39(0,18)+.012,18,S)
+ for(let i=0;i<36;i++){
+ let a=i*pi/18
+ if(i%7!==0)box(marks,stone,1.23*sin(a),0,1.23*cos(a),.2,.019,.087,0,a,0)
+ if(i%3===0)box(marks,gold,1.09*sin(a),0,1.09*cos(a),.024,.02,.16,0,a,0)}
+ cast52(marks)}
  if(!g.first68)return
  let old=bag60.suit
  bag60.suit='knight';gear();bag60.suit=old
@@ -613,7 +621,7 @@ function init68(){
 }
 function end68(){
  if(!scene68)return
- cleanup72(scene68);let {seal,flare}=scene68
+ let awake80=scene68.changed;cleanup72(scene68);let {seal,flare}=scene68
  scene68=null;runW=stepW=0;seal.removeFromParent();flare.removeFromParent()
  seal.traverse(o=>{if(o.isMesh)o.geometry.dispose()})
  $('film68').hidden=true;document.querySelector('main').hidden=false
@@ -622,7 +630,8 @@ function end68(){
  heavy32=false;cut43=0;neck29.rotation.set(0,0,0)
  if(replay72)return
  delete g.first68;g.exile68=true;g.hunt=0
- revive30();pause(false);animateHero(.016,0,0);store30()
+ if(!awake80)revive30();else clock=0
+ pause(false);animateHero(.016,0,0);store30()
  say('A century later · Punch with K or Heavy with H. Tap Quests or press T to find your first weapon.',9)
  draw()
 }
@@ -893,19 +902,12 @@ function set72(q){
  q.links.push([o,o.position.clone(),s,j])}
  q.bits=Array.from({length:44},(_,i)=>shape(props,rock,[iron,gold,stone][i%3],0,0,0,.07,.12,.045))
  q.eye=new T.PointLight(0xff450d,0,4);props.add(q.eye);q.eye.position.set(0,2.9,-16.4)
- let crypt=q.crypt=new T.Scene();crypt.background=new T.Color(0x101820);crypt.add(new T.HemisphereLight(0xaddfff,0x938065,1.5))
- box(crypt,floorMat,0,-.17,0,16,.32,16);box(crypt,masonry,0,2,-4,14,5,.6)
- for(let s of [-1,1]){
- post(crypt,stone,2*s,2,-3,.38,5,.38)
- box(crypt,stone,2.7*s,.42,0,1,.84,2.65)
- for(let j=0;j<11;j++)box(crypt,stone,s*1.94*cos(j*.15),2+1.94*sin(j*.15),-3,.43,.33,.64,0,0,s*j*.15)}
- let blue=new T.PointLight(0xbddfff,31,9);blue.position.set(1,3,-1);crypt.add(blue)
  age77(q);hall.add(hero.root);q.kingRoot=king
  $('begin72').hidden=false;$('begin72').onclick=start72
  $('duel72').onpointerdown=e=>{let k=e.target.dataset.move;if(k){e.preventDefault();command72(k)}}
 }
 function cleanup72(q){
- q.scar.removeFromParent();foe.body.rotation.z=0;foe.blade.quaternion.identity()
+ q.crypt.removeFromParent();q.scar.removeFromParent();foe.body.rotation.z=0;foe.blade.quaternion.identity()
  for(let s of q.audio)try{s.stop()}catch{}
  neck29.rotation.set(0,0,0);q.props.removeFromParent();$('duel72').hidden=true
  foe.body.position.setScalar(0);foe.shield.visible=true;foe.root.rotation.x=0
@@ -1208,16 +1210,8 @@ function age77(q){
  for(let a of q.layers){cast52(a);a.visible=false}
  broken.add(...q.fall77)
  q.drift77.forEach(o=>o.visible=false);q.day77.intensity=0
- let room=group(0,0,0,q.crypt)
- box(room,masonry,0,1.06,.57,1.56,2.2,.6)
- for(let s of [-1,1]){
-  box(room,stone,s*.84,1.29,.44,.24,2.6,.76)
-  for(let j=0;j<14;j++)shape(room,rock,j%3?stone:0x516048,s*(1.12+.65*sin(j*4)),.051,-1.4+1.62*cos(j*7),.18,.088,.112,j,j,0)
- }
- box(room,stone,0,2.53,.48,2.16,.29,.88)
- for(let j=-5;j<=5;j++)box(room,gold,.127*j,1.46+.24*cos(j*.48),.252,.041,.26,.026,0,0,-j*.15)
- cast52(room)
- q.ring77=group(0,.023,-.32,q.crypt)
+ q.crypt=group(0,height39(0,18),18,S)
+ q.ring77=group(0,.023,0,q.crypt)
  q.glow77=new T.MeshBasicMaterial({color:0xa77eff,transparent:true})
  for(let j=0;j<32;j++)box(q.ring77,q.glow77,1.19*sin(j*pi/16),0,1.19*cos(j*pi/16),.186,.008,j%4?.019:.121,0,j*pi/16)
  cast52(q.ring77)
@@ -1225,15 +1219,17 @@ function age77(q){
 }
 function wake77(q,t,r,cue,show,caption){
  if(!q.changed){
-  q.crypt.add(hero.root);bag60.suit='wrap';gear();q.changed=true
+  bag60.suit='wrap';g.exile68=true
+  revive30();P.set(0,0,18);groundActors39();terrain39();sky.position.copy(P)
+  q.changed=true;hero.root.visible=true
   hero.body.scale.setScalar(1);hero.root.rotation.set(0,0,0);hero.body.rotation.set(0,0,0)
-  P.set(0,0,0);equip(false);hero.shield.visible=false;sceneFist68.visible=true
+  equip(false);hero.shield.visible=false;sceneFist68.visible=true
   hero.arm.rotation.set(0,0,0)
  }
  let breath=sin((t-68)*3.8),wake=r(68.9,70.2),brace=r(70.1,71.45),push=r(71.45,72.84),stand=r(72.82,74.56),settle=r(74.5,75.45)
  let lean=-.12+.21*wake-.93*brace+.35*push+.49*stand+.014*breath
  let y=.204+.009*breath+.21*push+.47*stand
- let z=-.38*push-.16*stand
+ let z=(-.38*push-.16*stand)*(1-settle)
  hero.body.position.set(0,y-.88,z)
  waist.rotation.set(lean,.075*sin(t*2)*brace*(1-stand),-.115*brace*(1-stand))
  neck29.rotation.set(-.7+.59*wake-.28*brace+.39*stand+.033*breath,.49*(r(69.38,70.35)-r(70.35,71.3))-.34*(r(74.55,75.4)-r(75.45,76.4)),0)
@@ -1247,8 +1243,8 @@ function wake77(q,t,r,cue,show,caption){
   span(l.upper,hip,knee);span(l.lower,knee,foot);l.shoe.position.copy(foot)
   l.shoe.rotation.set(-1.05*(1-plant),-.15*s,0)
   let shoulder=V(.353*s,1.365,0),hand=V(.444*s,1.008,-.414)
-  let floor=chest.worldToLocal(V(.48*s,.093,-.395))
-  let support=s<0?floor:chest.worldToLocal(knee.clone().add(hero.body.position).add(V(.023,.134,-.03)))
+  let floor=chest.worldToLocal(V(.48*s,.093,-.395).add(P))
+  let support=s<0?floor:chest.worldToLocal(knee.clone().add(P).add(hero.body.position).add(V(.023,.134,-.03)))
   hand.lerp(support,brace*(1-r(s<0?71.7:72.6,s<0?72.94:74.35)))
   hand.lerp(V(s*.453,.846,-.21),stand)
   hand.lerp(V(.255*s,1.34+.06*s,-.32),settle)
@@ -1263,9 +1259,11 @@ function wake77(q,t,r,cue,show,caption){
  if(cue(71.36))fx40('tap',.39,.59)
  if(cue(72.15))fx40('walk2',.42,.77)
  if(cue(74.68))fx40('bell',.45,.68)
- $('shade68').style.opacity=Math.max(1-r(68,68.65),r(76.32,77.25))
- caption.textContent=t<70.67?'ONE HUNDRED YEARS LATER':t<74.86?'':'FALLEN KINGDOM   ·   THE CENTURY CURSE'
- if(t<70.62)return show(q.crypt,.41-.14*wake,.81,-1.23-.22*wake,0,.93,-.14)
- let pull=r(70.62,76.5)
- show(q.crypt,1.59-.91*pull,.64+1.01*pull,-2.16-1.35*pull,0,.58+.61*stand,-.36)
+ $('shade68').style.opacity=1-r(68,68.65)
+ caption.textContent=t<70.67?'ONE HUNDRED YEARS LATER':t<74.86?'':'RAVENBROOK  ·  THE BROKEN SEAL'
+ let turn=r(71.5,77.15),lift=r(69.9,74.7),angle=pi-.24+.24*wake-(pi-.077)*turn
+ let radius=1.29+.81*lift+2.464*turn
+ let x=radius*sin(angle),zCam=radius*cos(angle)
+ show(S,P.x+x,P.y+.81+.94*lift+.375*turn,P.z+zCam,P.x+.228*turn,P.y+.93+.53*stand,P.z-.14-.32*push-1.54*turn)
+
 }
