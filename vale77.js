@@ -646,12 +646,14 @@ function frame68(dt){
  C.position.set(2.8*(1-rise),1.25+rise,19.2+rise*3);C.lookAt(0,.42+rise*.95,17.6)
  R.render(S,C);return
  }
- let run=ramp(2.45,2.5),fall=ramp(9.6,1.15),curse=ramp(12,3.4)
+ let run=ramp(2.45,2.5),fall=ramp(9.6,.42)-ramp(10.02,.48),curse=ramp(12,3.4)
  let contacts=[5.18,6.96,9.32],i=t<6.1?0:t<8?1:2,a=contacts[i],delta=t-a
  let press=ramp(a-.51,.51)-ramp(a+.22,.55)
  let recoil=ramp(a+.16,.27)-ramp(a+.43,.44)
- P.set(.04,curse*.94,-4-7.35*run-.21*press+.32*recoil+fall*2.45)
+ P.set(.04,curse*.94,-4-7.35*run-.21*press+.32*recoil+fall*.55)
  A.set(0,0,-17+2.69*run+.23*press-.18*recoil)
+ let slip=ramp(7.1,.39)-ramp(7.66,.52)
+ P.x+=.64*slip;A.x-=.26*slip
  let stride=t>2.45&&t<4.95?dt*3.1:0
  runW=stride?.78:0;stepW=t*7
  atk=delta<-.83||delta>.86?0:1-ramp(a-.83,1.66)
@@ -661,7 +663,7 @@ function frame68(dt){
  if(t<4.35||t>10.45){action=t>10.45?'Bell breaker':'';phase=ramp(10.45,1.87)*.93}
  poseW(dt);animateHero(Math.max(.001,dt),0,-stride)
  hero.blade.visible=true
- waist.rotation.x+=.35*recoil+.38*fall-.72*curse
+ hero.body.position.y-=.24*slip;waist.rotation.x-=.51*slip;waist.rotation.x+=.35*recoil+.38*fall-.72*curse
  neck29.rotation.x=-.26*curse
  let contact=V([.03,-.08,.1][i],[1.57,1.31,1.86][i],-12.73)
  function bind(blade){if(!blade.parent)return
@@ -689,6 +691,7 @@ function frame68(dt){
  flare.color.setHex(0x60cfff);flare.position.copy(seal.position);flare.position.x+=.7;flare.intensity=20+curse*54}
  let shake=.105*flash*sin(82*t),aspect=Math.min(1,C.aspect/1.35)
  if(t<4.3){C.position.set(1.1+run*2,2.1,Math.min(6,P.z+4.2));C.lookAt(0,1.83,-14)}
+ else if(t>8.84&&t<9.84){C.position.set(2.08/aspect,1.57+shake,-12.28);C.lookAt(0,1.84,-12.73)}
  else if(t<10.5){C.position.set((4.25+.56*cos(t*2))/aspect,1.23+.63*sin(t)+shake,-11.9+sin(t*1.6));C.lookAt(0,1.52,-12.78)}
  else if(t<12.7){C.position.set(-1.7,1.41,-11);C.lookAt(0,2.61,-14)}
  else{C.position.set(4*cos(t*.68)/aspect,2+curse*2.5,P.z+4*sin(t*.68)/aspect);C.lookAt(0,1.05+P.y,P.z)}
@@ -844,6 +847,12 @@ function command72(k){
  if(k==='k'||k==='h'){heavy32=k==='h';cut43=q.swings++%4;atk=1;q.lock=heavy32?.85:.52;fx40('blade0',.6)}
 }
 function set72(q){
+ q.scar=group(0,0,0,torsoW);q.scar.visible=false
+ let glow=new T.MeshBasicMaterial({color:0xbefaff})
+ let seam=[[-.12,1.94],[-.045,1.84],[-.082,1.8],[.025,1.71],[-.02,1.69],[.065,1.59]]
+ seam.slice(1).forEach(([x,y],i)=>{
+ let [a,b]=seam[i],dx=x-a,dy=y-b
+ box(q.scar,glow,(a+x)/2,(b+y)/2,-.253,.015,Math.hypot(dx,dy)+.004,.015,0,0,Math.atan2(-dx,dy))})
  q.time=0;q.audio=[];q.lock=q.swings=q.hits=q.parries=0
  let hall=q.hall=new T.Scene(),king=group(0,.52,-3,hall),rig=q.king=town35.figure(king,9,'Elder',0x572037)
  hall.background=new T.Color(0x100d11);hall.fog=new T.FogExp2(0x1e1720,.048)
@@ -896,6 +905,7 @@ function set72(q){
  $('duel72').onpointerdown=e=>{let k=e.target.dataset.move;if(k){e.preventDefault();command72(k)}}
 }
 function cleanup72(q){
+ q.scar.removeFromParent();foe.body.rotation.z=0;foe.blade.quaternion.identity()
  for(let s of q.audio)try{s.stop()}catch{}
  neck29.rotation.set(0,0,0);q.props.removeFromParent();$('duel72').hidden=true
  foe.body.position.setScalar(0);foe.shield.visible=true;foe.root.rotation.x=0
@@ -953,48 +963,94 @@ function film72(dt){
  if(t<40.5){
  let local=t-30
  // Slow the last bind and recover before the control handoff.
- if(local>8.8&&local<9.85)local=9.32+(local-9.32)*.46
- dodge=local>7.35&&local<7.94?7.94-local:0
+ if(local>8.8&&local<9.85)local=9.32+Math.pow((local-9.32)/.525,3)*.525
+ dodge=0
  q.t=local-dt;frame68(dt)
  return}
- if(t<50){
+ if(t<48.9){
  q.duel=true;q.t=0;$('duel72').hidden=false
- let u=(t-40.5)%2.35
+ let beat=t<42.6?0:t<44.4?1:t<46.75?2:3
+ let u=t-[40.5,42.6,44.4,46.75][beat],hit=[.65,.89,1.15,.65][beat]
+ let lunge=r(40.5,40.9)*Math.exp(-9*(u-hit)**2),side=.56*sin((t-40.5)*1.45)*r(40.5,41)*(1-r(48,48.9))
  q.lock-=dt;dodge=Math.max(0,dodge-dt);atk=Math.max(0,atk-dt/(heavy32?.85:.52))
- P.set(0,0,-11.35+sin(pi*dodge/.61)*1.1);A.set(0,0,-14.45)
- action='Crosscut';phase=Math.min(1.95,u);poseW(dt);animateHero(dt,0,0)
- if(t>48.9){
- let kick=sin(pi*clamp((t-48.9)/1.1,0,1)),leg=armorW[0].parts
- let hip=V(-.155,.87,.04),knee=V(-.155,.49+.45*kick,-.41*kick),foot=V(-.15,.12+.63*kick,-.91*kick)
- span(leg[0],hip,knee);span(leg[1],knee,foot);leg[2].position.copy(foot)
- A.z+=1.19*kick;waist.rotation.x+=.4*kick
- if(cue(49.45))fx40('hit',.8,.64)}
+ P.set(side,0,-11.35+sin(pi*dodge/.61)*1.1-.44*sin(pi*atk));A.set(side*.65,0,-14.45+.64*lunge)
+ action=['Crosscut','Impale','Bell breaker','Crosscut'][beat];phase=Math.min(1.95,u);poseW(dt);animateHero(dt,0,0)
+ q.flare.position.set(side,1.46,-12.48)
  if(atk>0&&atk<.55&&!q.landed){q.hits++;q.landed=true;fx40('clang',.7,1.1);q.flare.intensity=33}
  if(atk>.8)q.landed=false
- if(u>=.65&&u-dt<.65){if(dodge>.06){q.parries++;fx40('blade1',.4)}else{q.flare.intensity=40;fx40('hit',.58);q.lock=.32;atk=0}}
+ if(u>=hit&&u-dt<hit){if(dodge>.06){q.parries++;fx40('blade1',.4)}else{q.flare.intensity=40;fx40('hit',.58);q.lock=.32;atk=0}}
  q.flare.intensity*=Math.exp(-dt*7)
  foe.body.rotation.z=.13*q.flare.intensity/40
  caption.textContent='Strike K · Heavy H · Roll I　 |　 Hits '+q.hits+'　 Dodges '+q.parries
- return show(vault,3.4,2.3,-8.8,0,1.36,-13)}
+ return show(vault,3.4+.42*sin(t*1.5),2.3-.55*lunge,-8.8,side,1.36,-13)}
  q.duel=false;$('duel72').hidden=true;foe.body.rotation.z=0
+ if(t>=52&&q.dropped){
+ let d=t-52
+ q.dropped.position.copy(q.release);q.dropped.position.x+=Math.min(.86,d*1.5)
+ q.dropped.position.y=Math.max(.09,q.release.y-5*d*d)
+ q.dropped.quaternion.copy(q.startAngle).slerp(new T.Quaternion().setFromAxisAngle(V(0,1,0),-.73),r(52,52.5))
+ if(cue(52.53))fx40('clang',.48,.81)}
+ if(t<53.5){
+ let kick=r(48.9,49.2)-r(49.23,49.61),push=r(49.2,49.53)-r(49.56,50.13)
+ let strike=r(49.58,50.1),catching=r(50.38,51.4),pull=r(51.6,53.5)
+ let shock=r(50.1,50.29)-r(50.46,51.19)
+ P.set(0,.38*push+.35*(strike-catching),-11.35+1.04*push-1.74*strike)
+ A.set(0,0,-14.43+.94*kick-.18*shock)
+ action='Bell breaker';phase=.42+.86*strike
+ dodge=0;heavy32=true;cut43=3;atk=(1-strike)*r(49.38,49.6)+.44*strike
+ poseW(dt);animateHero(dt,0,0)
+ hero.shield.visible=false;foe.shield.visible=false;hero.blade.visible=true
+ waist.rotation.x+=.46*push; pivotW.rotation.x+=.28*shock-.19*strike
+ let leg=armorW[0].parts
+ if(kick>0){
+ let hip=V(-.155,.87,.04),knee=V(-.155,.49+.45*kick,-.41*kick),foot=V(-.15,.12+.63*kick,-.91*kick)
+ span(leg[0],hip,knee);span(leg[1],knee,foot);leg[2].position.copy(foot)}
+ let mask=torsoW.localToWorld(V(-.04,1.79,-.26)),h=hero.blade.getWorldPosition(V())
+ let target=mask.clone().lerp(V(.35,1.83,-13.59),catching)
+ let dir=target.clone().sub(h).normalize().applyQuaternion(hero.blade.parent.getWorldQuaternion(new T.Quaternion()).invert())
+ hero.blade.quaternion.slerp(new T.Quaternion().setFromUnitVectors(V(0,0,-1),dir),strike)
+ let grip=hero.blade.localToWorld(V(0,0,-.82)).lerp(V(0,1.54,P.z),pull)
+ if(catching>0){
+ let parts=armorW.find(l=>l.s<0).parts,shoulder=V(-.355,.364,0).applyQuaternion(pivotW.quaternion).add(V(0,1.03,0))
+ let hand=foe.shield.position.clone().lerp(foe.body.worldToLocal(grip.clone()),catching)
+ let elbow=joint(shoulder,hand,V(-1,-1,0),.5)
+ span(parts[3],shoulder,elbow);span(parts[4],elbow,hand);q.grip.visible=true;q.grip.position.copy(foe.body.localToWorld(hand))}
+ if(t>=52){
+ if(!q.dropped){
+ q.dropped=hero.blade.clone();q.props.add(q.dropped)
+ hero.blade.updateWorldMatrix(true,false)
+ hero.blade.matrixWorld.decompose(q.dropped.position,q.dropped.quaternion,q.dropped.scale)
+ q.release=q.dropped.position.clone();q.startAngle=q.dropped.quaternion.clone()}
+ hero.blade.visible=false}
+ if(cue(49.2))fx40('hit',.85,.62)
+ if(cue(49.79))fx40('blade0',.86,.76)
+ if(cue(50.1)){fx40('clang',1,.59);q.origin=mask.clone()}
+ if(cue(51.4))fx40('chain',.85,1.4)
+ q.scar.visible=t>=50.1
+ let d=t-50.1,flash=d<0?0:Math.exp(-10*d)
+ sparksW.forEach((o,j)=>{o.visible=d>=0&&d<.66
+ if(o.visible)o.position.copy(q.origin||mask).add(V(sin(j*7)*3,1+j%4-8*d,cos(j)*2).multiplyScalar(d))})
+ q.flare.position.copy(mask).lerp(grip,catching);q.flare.color.setHex(0x99ddff);q.flare.intensity=5+flash*47+12*catching
+ caption.textContent=t<50?'':'“Your king condemned me to a thousand years of darkness.”'
+ if(t<49.95)return show(vault,4.6,1.28,-11,0,1.62,-12.65)
+ let focus=mask.clone().lerp(grip,catching)
+ return show(vault,1.32+pull*3.38,focus.y+.14-.18*flash,-12.18,focus.x,focus.y,focus.z)}
  if(t<60){
  let lift=r(53,56),fade=r(57.2,59.65)
- if(cue(50.1))fx40('clang',1,.59)
- if(cue(51.4))fx40('chain',.85,1.4)
  if(cue(54))fx40('magic',.9,.6)
  if(cue(59))fx40('bell',1,.46)
  caption.textContent=t<54.25?'“Your king condemned me to a thousand years of darkness.”':'“Let us see what a single century does to you.”'
  dodge=atk=0;action='Bell breaker';phase=.79+.49*r(50,51.5)
  P.set(0,lift*.98,-11.45-1.65*r(51,53.5));A.set(0,0,-14.43)
  poseW(dt);animateHero(dt,0,0)
- hero.shield.visible=false;hero.blade.visible=t<51.4
+ hero.shield.visible=false;hero.blade.visible=false
  foe.shield.visible=false;hero.body.scale.setScalar(1-fade)
  let grip=V(0,1.54+P.y,P.z),hand=foe.body.worldToLocal(grip.clone())
  let shoulder=V(-.355,1.4,0),elbow=joint(shoulder,hand,V(-1,-1,0),.5)
  let parts=armorW.find(l=>l.s<0).parts
  if(t>52){span(parts[3],shoulder,elbow);span(parts[4],elbow,hand);q.grip.visible=true;q.grip.position.copy(grip)}
  q.bits.forEach((o,i)=>{
- let d=Math.max(0,t-(i%2?50:51.4))
+ let d=Math.max(0,t-(i%2?53.5:53.55))
  o.visible=d>0;o.position.set(sin(i*8)*d,Math.max(.08,1.3+d*(i%6)-6*d*d),-11.7+cos(i*13)*d)
  o.rotation.set(i+d*3,i+d,i)
  if(t>57){o.position.set((.2+fade)*sin(i+t*4),P.y+i%9*.19+fade*2,P.z+(.2+fade)*cos(i+t*4));o.scale.setScalar(.09*(1-fade))}})
