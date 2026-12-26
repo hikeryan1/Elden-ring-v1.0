@@ -119,7 +119,7 @@ const endings74=['The Crown Restored · The heir inherits the bell. A new watch 
 const relic74=['Kiln','Hoarfrost','Antler','Brine','Sickle','Shroud','Lion','Eclipse','Briar','Midnight','Bronze','Gale','Hollow']
 const tint74=[0xff7134,0x85ecff,0x97cc5b,0x61eadd,0xffce69,0xcd9dff,0xff5050,0x858cff,0x9fb75b,0x929dff,0xd49754,0xc0efff,0xfed585]
 function index74(m){return m===foe?12:m.model50?.i??(roam.includes(m)?10+roam.indexOf(m):-1)}
-function win74(i){if(i>=0&&!legacy74.wins.includes(i)){legacy74.wins.push(i);award75(i);$('open74').textContent='Y · Legacy ✦'}}
+function win74(i){if(i===12&&ready81&&below&&!enemyHP)queue81(foe);if(i>=0&&!legacy74.wins.includes(i)){legacy74.wins.push(i);award75(i);$('open74').textContent='Y · Legacy ✦'}}
 function slot74(i){return legacy74?.slots[i]||bag60.suit}
 function def74(){return Math.round(pieces74.reduce((v,_,i)=>v+(.2+(i===1?.2:0))*(stock60[slot74(i)][2]+2*rank60(slot74(i))),0))+(legacy74?.mail>=0?4+legacy74.mail%5:0)}
 function weight74(){return pieces74.reduce((v,_,i)=>v+stock60[slot74(i)][2]*.5,0)+(fists68()?0:blade()===5?14:6)+(guard68()?7:0)+(legacy74.mail>=0?6:0)}
@@ -362,7 +362,7 @@ function setup74(){
  cast52(o);wagons74.push({p,o})}
  for(let m of mobs)if(g.kills.includes(m.id)||m.zone39&&won57(m))win74(index74(m))
  if(g.boss)win74(12);if(g.veyr)win74(9)
- init75();$('open74').onclick=()=>book74()
+ ready81=true;init75();$('open74').onclick=()=>book74()
 }
 function music74(i){
  if(!audio||!master40||!window.score74)return
@@ -411,6 +411,10 @@ function tick74(dt){
  if(a.fall){a.fall=Math.min(1,a.fall+dt*2);a.rotation.x=a.fall*1.54;a.position.y=-.2*a.fall}}
 }
 function view74(){
+ if(pending81&&!scene68){begin81();return}
+ if(!below&&legacy74.wins.includes(12)){
+ festival81??=festivalBuild81()
+ party81(festival81.sites.find(([x,z])=>distance(x,z)<39),clock)}
  if(dead)music74(-1);if(legacy74.end===1)bell.visible=false;if(room74()){sun.intensity=.16;hemi34.intensity=.45;S.fog.density=.035;S.fog.color.setHex(0x142330)}else{sea74.envMapIntensity=pond74.envMapIntensity=night?.14:storm34?1.65:.75}
  if(two74()){hero.shield.visible=false;sceneFist68.visible=true}else if(!g.exile68)sceneFist68.visible=false
  if(!below&&legacy74?.map!=null)$('chapter').textContent='The lost century'
@@ -442,7 +446,7 @@ if(!dot74)n=impact74(m,n);m.recoil37=.25;m.kind37=kind
 if(!fists68()||cast37)burst37(kind,m.o.position.x,m.k===3?.52:1,m.o.position.z,.43+.06*(kind%5),face,true)
 m.flinch=.16;m.hp=Math.max(0,m.hp-n);enemy41(m,m.hp?"hurt":"fall");fx40(m.k===2?'clang':'hit',.5,m.hp?1:.74,m.o.position)
 if(m.hp)return
-win74(index74(m));stop59(m);if(m.model50)cancel53(m);m.bind37=m.slow37=m.recoil37=0;m.o.rotation.z=0
+queue81(m);win74(index74(m));stop59(m);if(m.model50)cancel53(m);m.bind37=m.slow37=m.recoil37=0;m.o.rotation.z=0
 if(g.charm===1)hp=Math.min(maxHP(),hp+10)
 let c=[12,18,32,9][m.k];g.coins+=c;m.o.visible=false;m.resp=65
 let drop=drop60(m);if(m.q){g.kills.push(m.id);if(!g.track&&m.q<8)g.track=m.q}
@@ -848,6 +852,7 @@ function start72(){
  }).catch(()=>{})}}
 }
 function command72(k){
+ if(scene68?.victory){if(k==="escape")finish81();return}
  let q=scene68
  if(k==='escape')return end68()
  if(!q.started)return start72()
@@ -986,6 +991,7 @@ function exchange79(q,t,dt){
 }
 
 function film72(dt){
+ if(scene68?.victory)return victory81(scene68,dt)
  let q=scene68
  if(!q.started||document.hidden)return
  let elapsed=q.time+=dt
@@ -1266,4 +1272,125 @@ function wake77(q,t,r,cue,show,caption){
  let x=radius*sin(angle),zCam=radius*cos(angle)
  show(S,P.x+x,P.y+.81+.94*lift+.375*turn,P.z+zCam,P.x+.228*turn,P.y+.93+.53*stand,P.z-.14-.32*push-1.54*turn)
 
+}
+
+let pending81,festival81,ready81=false
+function queue81(m){
+ let i=index74(m)
+ if(i<0||scene68||pending81?.i===12)return
+ pending81={i,actor:m===foe?foe.root:m.o,name:m===foe?'The Hollow Warden':m.title||'The Thorn Rider'}
+}
+function begin81(){
+ let q=pending81;pending81=null
+ film74=null;keys={};jx=jz=0
+ q.victory=true;q.started=true;q.time=0;scene68=q
+ q.stage=q.i===12?vault:S
+ let p=q.actor.position
+ q.root=group(p.x,p.y,p.z,q.stage)
+ q.body=q.actor.clone();q.body.position.setScalar(0);q.body.visible=true;q.root.add(q.body)
+ q.yaw=q.actor.rotation.y
+ q.light=new T.PointLight(tint74[q.i],0,9);q.light.position.y=1.4;q.root.add(q.light)
+ q.mat=new T.MeshBasicMaterial({color:tint74[q.i]})
+ q.particles=Array.from({length:55},()=>shape(q.root,rock,q.mat,0,0,0,.026,.057,.026))
+ document.querySelector('main').hidden=true;$('film68').hidden=false;$('begin72').hidden=true
+ $('duel72').hidden=true;$('skip68').onclick=finish81
+ $('shade68').style.opacity=0
+ music74(-1)
+}
+function finish81(){
+ let q=scene68;if(!q?.victory)return
+ q.root.removeFromParent();q.mat.dispose()
+ if(festival81)festival81.root.visible=false
+ if(q.restore81){
+ for(let [o,v] of q.restore81)o.visible=v
+ sky.position.copy(P)
+ }
+ scene68=null;$('film68').hidden=true;document.querySelector('main').hidden=false
+ $('caption68').textContent='';$('shade68').style.opacity=0
+ if(q.i===12)say('The Hollow Warden has fallen · Leave the cellar and ring the village bell',7)
+ draw()
+}
+function festivalBuild81(){
+ let root=group(),sites=[[0,10,'Ravenbrook',0],[120,4,'Alderwick',0],...places55.map(t=>[...t.at(0,7),t.name,t.yaw])]
+ let lamp=new T.PointLight(0xffae58,32,10);lamp.position.y=2.35;root.add(lamp)
+ let dancers=Array.from({length:8},(_,i)=>{
+ let o=group(0,0,0,root)
+ return {o,rig:town35.figure(o,i,'Keeper',[0x903645,0x397989,0xa77334,0x65529a][i%4])}})
+ for(let s of [-1,1])post(root,wood,s*3.6,1.9,-2,.07,3.8,.07)
+ for(let j=-8;j<=8;j++){
+ let y=3.14+.009*j*j
+ box(root,wood,j*.42,y,-2,.44,.024,.022,0,0,.043*j)
+ if(j%2===0){orb(root,light,j*.42,y-.19,-2,.13,.18,.13);post(root,gold,j*.42,y-.02,-2,.09,.065,.09)}
+ else shape(root,cone,red,j*.42,y-.22,-2,.17,.44,.055,pi,0,0)}
+ let confetti=Array.from({length:48},(_,i)=>box(root,[light,hot,red][i%3],0,0,0,.04,.083,.009))
+ let stars=group(0,0,0,root)
+ for(let j=0;j<20;j++){
+ let o=group(0,0,0,stars)
+ orb(o,hot,0,0,0,.17,.17,.17)
+ shape(o,cone,j%2?hot:light,3.6,3.6,0,.115,10.2,.115,0,0,-pi/4)}
+ return {root,sites,dancers,confetti,stars,lamp}
+}
+function party81(site,t,film=false){
+ let {root,dancers,stars,confetti,lamp}=festival81
+ root.visible=!!site;if(!site)return
+ let [x,z,name,yaw]=site
+ root.position.set(x,height39(x,z),z);root.rotation.y=yaw
+ lamp.intensity=26+4*sin(t*5)
+ dancers.forEach(({o,rig},i)=>{
+ let a=i*pi/4+t*.47,b=t*6.4+i*.72
+ o.position.set(2.17*sin(a),.13*Math.abs(sin(b)),2.17*cos(a))
+ o.rotation.y=a+pi+.32*sin(b*.5);rig.torso.rotation.z=.14*sin(b)
+ rig.head.rotation.x=-.19+.1*cos(b)
+ for(let l of rig.limbs){
+ l.arm.rotation.z=l.s*(1.86+.63*sin(b+l.s));l.fore.rotation.x=-.62+.34*cos(b)
+ l.thigh.rotation.x=.42*l.s*sin(b);l.shin.rotation.x=.56*Math.max(0,-l.s*sin(b))}})
+ confetti.forEach((o,i)=>{o.position.set(3*sin(i*13)+.45*sin(t+i),4.6-(i*.732+t*1.16)%4.6,2.5*cos(i*8));o.rotation.set(t*4,i+t,t+i)})
+ stars.visible=film||night
+ stars.children.forEach((o,i)=>{
+ let u=(t*(.31+i%4*.046)+i*.618)%1
+ o.position.set(37*sin(i*43)+21-49*u,49-49*u,-34-i%5*5)
+ o.scale.setScalar(Math.sin(pi*u))})
+}
+function victory81(q,dt){
+ let t=q.time+=dt,final=q.i===12,p=q.root.position
+ let r=(a,b)=>{let u=clamp((t-a)/(b-a),0,1);return u*u*(3-2*u)}
+ let cue=a=>t>=a&&t-dt<a
+ if(t>=(final?22:3.85))return finish81()
+ let cap=$('caption68'),shade=$('shade68')
+ if(!final||t<4.2){
+ let v=t/(final?1.44:1),fall=clamp((v-.63)/.85,0,1)**2
+ let side=q.i%3===0?1:q.i%3===1?-1:.34
+ q.body.rotation.set(.14*sin(v*6)*(1-fall)-1.49*fall,q.yaw,.24*side*sin(pi*fall),'YXZ')
+ q.body.position.y=.32*fall*q.body.scale.y
+ q.body.visible=v<2.03
+ let burst=r(1.47,2.05),fade=r(2.1,final?4:3.78)
+ q.light.intensity=(8+69*burst)*(1-fade)
+ q.particles.forEach((o,i)=>{
+ let a=i*2.4+v*.6,d=(.22+i%7*.18)*burst
+ o.position.set(sin(a)*d,.22+burst*(i%11*.13)+fade*(1+i%6),cos(a)*d)
+ o.rotation.set(i+t*3,t,i);o.scale.setScalar(.056*burst*(1-fade))})
+ if(cue(final?2.13:1.48))fx40('armor',.83,.55)
+ if(cue(final?2.85:2))fx40('bell',.82,final?.49:.88)
+ let a=q.yaw+2.16+.78*r(0,3.9),d=5.7-1.55*r(0,3.4)
+ C.position.set(p.x+d*sin(a),p.y+1.42+.9*r(0,3.8),p.z+d*cos(a))
+ C.lookAt(p.x,p.y+1.42-.84*fall+fade,p.z)
+ cap.textContent=v<1.46?'':q.name+'  ·  DEFEATED'
+ shade.style.opacity=final?r(3.8,4.2):0
+ return R.render(q.stage,C)}
+ festival81??=festivalBuild81()
+ let f=festival81,shot=Math.min(4,Math.floor((t-4.2)/3.56)),site=f.sites[[0,1,2,10,0][shot]]
+ if(q.shot!==shot){
+ q.restore81??=terrainChunks.map(c=>[c.o,c.o.visible])
+ q.shot=shot;fx40('bell',.46,.72+.11*shot)
+ for(let c of terrainChunks)c.o.visible=(c.x-site[0])**2+(c.z-site[1])**2<180**2}
+ party81(site,t,true)
+ let u=(t-4.2)/3.56-shot
+ let eye=f.root.localToWorld(V(2.2*sin(t*.78),shot===0?1.8:2.2+1.3*u,7.1))
+ C.position.copy(eye);C.lookAt(f.root.localToWorld(V(0,shot===0?7-5.6*u:1.72,0)))
+ sky.position.copy(eye);sky.material.uniforms.daylight.value=0;sky.material.uniforms.overcast.value=0
+ S.background.setHex(0x101933);S.fog.color.copy(S.background);S.fog.density=.003
+ hemi34.intensity=1;sun.intensity=.32;rain34.visible=false
+ cap.textContent=shot===0?'THE STARS RETURN':shot===4?'THE VALE IS FREE':site[2].toUpperCase()
+ shade.style.opacity=Math.max(1-r(4.2,4.65),r(21.25,22))
+ R.render(S,C)
 }
