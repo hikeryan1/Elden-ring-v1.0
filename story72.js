@@ -375,8 +375,8 @@ function film72(dt){
  return}
  if(t<21){
  q.stairs.add(hero.root);let a=(t-13)*.61
- P.set(2.8*sin(a),-.16*a/.17+.07,2.8*cos(a));face=facing=pi/2+a
- animateHero(dt,dt*1.72,0);hero.shield.visible=false;hero.blade.visible=false
+ P.set(2.8*sin(a),-.16*a/.17+.07,2.8*cos(a));face=facing=pi/2-a
+ animateHero(dt,dt*1.708*cos(a),-dt*1.708*sin(a));hero.shield.visible=false;hero.blade.visible=false
  q.torch.position.copy(hero.shield.getWorldPosition(V()));q.fire.intensity=18+2*sin(t*24)
  if(Math.floor(t*3)!==Math.floor((t-dt)*3))fx40('walk1',.43,.78)
  caption.textContent='THE BELL CELLAR'
