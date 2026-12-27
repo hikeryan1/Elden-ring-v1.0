@@ -661,6 +661,7 @@ function init68(){
  if(i%7!==0)box(marks,stone,1.23*sin(a),0,1.23*cos(a),.2,.019,.087,0,a,0)
  if(i%3===0)box(marks,gold,1.09*sin(a),0,1.09*cos(a),.024,.02,.16,0,a,0)}
  cast52(marks)}
+ if(title85)title85()
  if(!g.first68)return
  let old=bag60.suit
  bag60.suit='knight';gear();bag60.suit=old
@@ -2121,3 +2122,114 @@ function install84(){
 }
 function dual84(){return state84?.off&&state84.off!==main60()&&!scene68&&!ranged60()&&!fists68()&&!legacy74.two}
 
+// Paint the title before the world finishes loading. Isolate its styles from the HUD.
+let title85
+if(typeof document!=='undefined'&&typeof document.body?.appendChild==="function"&&typeof window.addEventListener==="function"&&typeof location!=='undefined'&&!replay72){
+ const host=document.createElement('div')
+ host.id='kingdomTitle';host.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#040609;overflow:hidden'
+ document.body.appendChild(host)
+ const root=host.attachShadow({mode:'open'})
+ let seed=35
+ function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ let peaks='',dust='',rays=''
+ for(let k=0;k<4;k++){
+ let base=470+k*108,d='M-20 930'
+ for(let j=-2;j<=162;j++){
+ let y=base+128*Math.sin(j*.021)+31*Math.sin(j*.13+k)+17*Math.sin(j*.49)-random()*32
+ d+='L'+j*10+' '+y.toFixed(1)}
+ peaks+='<path fill="'+['#394649','#233236','#121f25','#081014'][k]+'" d="'+d+'V930Z"/>'
+ }
+ for(let j=0;j<68;j++){
+ let x=j<34?random()*450:1150+random()*450,y=720+random()*135,h=38+random()*149+105*Math.abs(x-800)/800,w=9+random()*25
+ peaks+='<g transform="translate('+x+' '+y+')"><path fill="#0a1216" d="M0 200V-'+h+'h'+w+'V200Z M-3 -'+h+'l'+(w/2+3)+' -'+(w*2.6)+' '+(w/2+3)+' '+(w*2.6)+'Z"/><path stroke="#a0773e" opacity=".54" d="M'+w/2+' -'+(h-12)+'v8"/></g>'
+ }
+ for(let i=0;i<92;i++)dust+='<i style="left:'+random()*100+'%;top:'+random()*108+'%;animation-delay:-'+random()*14+'s;animation-duration:'+(6+random()*12)+'s"></i>'
+ for(let i=0;i<80;i++)rays+='<path transform="rotate('+i*4.5+')" d="M0 -105v-'+(i%10?3+random()*13:32)+'"/>'
+ root.innerHTML=`<style>
+ :host{color:#e7d6b2;font-family:Georgia,'Times New Roman',serif;text-align:center}
+ *{box-sizing:border-box}
+ .sky,.veil,.mount{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ .sky{background:radial-gradient(ellipse at 50% 30%,#52402455,transparent 40%),linear-gradient(#020407 0%,#111b21 42%,#526367 72%,#080d10)}
+ .veil{background:radial-gradient(ellipse at 50% 43%,transparent 18%,#02040766 65%,#020306ee),linear-gradient(transparent 38%,#03060888 66%,#020506e6)}
+ .mist{position:absolute;top:52%;width:140%;height:39%;left:-30%;background:radial-gradient(ellipse,#acbfc52b,transparent 60%);animation:drift 17s ease-in-out infinite alternate}
+ i{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffda87;box-shadow:0 0 6px #ffbf48;animation:rise 11s infinite linear;pointer-events:none}
+ .sigil{position:absolute;height:min(38vh,62vw);width:min(38vh,62vw);left:50%;top:21%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 6px #ffb72970);animation:pulse 5s ease-in-out infinite alternate}
+ .word{position:absolute;top:35%;width:100%;white-space:nowrap}
+ h1{margin:0;font-size:min(9.3vh,8.7vw);font-weight:400;letter-spacing:.063em;line-height:1.08;background:linear-gradient(#fff4cc 7%,#d4b678 44%,#a27b43 72%,#fbe8b7 93%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 5px #000)}
+ h1 span{font-size:1.21em}
+ .sub{font-size:clamp(10px,1.65vh,22px);letter-spacing:.39em;color:#d2b889;text-shadow:0 1px 4px #000}
+ .sub:before,.sub:after{content:'';display:inline-block;vertical-align:middle;width:8vw;height:1px;margin:0 1.5vw;background:linear-gradient(90deg,transparent,#baa16d)}
+ .sub:after{transform:rotate(180deg)}
+ nav{position:absolute;top:55%;width:100%;display:grid;justify-items:center}
+ button{cursor:pointer;background:none;color:#d9d1bf;border:0;letter-spacing:.055em;font:400 clamp(17px,2.8vh,30px) Georgia,serif;width:min(90vw,470px);height:clamp(43px,6.4vh,74px);position:relative;touch-action:manipulation;text-shadow:0 2px 4px #000}
+ button.on{color:#fff5cf;background:linear-gradient(90deg,transparent,#b58d4726 22%,#af874652,#b58d4726 78%,transparent);outline:none}
+ button.on:before,button.on:after{content:'';position:absolute;top:0;left:3%;width:94%;height:1px;background:linear-gradient(90deg,transparent,#cfb27c,transparent)}
+ button.on:after{top:auto;bottom:0}
+ footer{position:absolute;bottom:max(3%,env(safe-area-inset-bottom));width:100%;font:11px system-ui;letter-spacing:.2em;text-transform:uppercase;color:#afa792}
+ @keyframes rise{0%{opacity:0}30%{opacity:.83}100%{transform:translate(32px,-36vh);opacity:0}}
+ @keyframes drift{to{transform:translateX(21%)}}
+ @keyframes pulse{from{opacity:.73}to{opacity:1}}
+ @media(max-aspect-ratio:3/4){.word{top:36%}.sigil{top:22%;height:min(33vh,68vw);width:min(33vh,68vw)}nav{top:50%}.sub{margin-top:10px;font-size:clamp(9px,2.5vw,15px)}footer{letter-spacing:.12em}}
+ @media(max-height:510px){nav{top:52%}button{height:10vh;font-size:4.4vh}footer{font-size:9px;bottom:2%}.word{top:33%}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+ </style>
+ <div class="sky"></div>
+ <svg class="mount" viewBox="0 0 1600 900" preserveAspectRatio="none">${peaks}</svg>
+ <div class="mist"></div><div class="veil"></div>${dust}
+ <svg class="sigil" viewBox="-150 -150 300 300" fill="none" stroke="#c9974b">
+ <defs><linearGradient id="ore" x2=".8" y2="1"><stop stop-color="#e4b363"/><stop offset=".44" stop-color="#fff0b2"/><stop offset="1" stop-color="#a86424"/></linearGradient></defs>
+ <g opacity=".6">${rays}<circle r="100" stroke-dasharray="102 5 10 9"/><circle r="94" stroke-width=".55"/><path d="M-116 0H116M0-142V116M-74 0L0-104 74 0 0 104Z"/></g>
+ <g stroke="url(#ore)" stroke-width="2.4" stroke-linejoin="round">
+ <path d="M0-108l9 21-9 15-9-15Z M-28-61l-6-19 21 12 13-16 13 16 21-12-6 19Z"/>
+ <path fill="#161612" d="M-26-57Q-47-48-47-9Q-48 24-66 36V43Q0 60 66 43V36Q48 24 47-9Q47-48 26-57Z"/>
+ <path d="M-65 36Q0 50 65 36M-53 21Q0 34 53 21M-42-36Q0-28 42-36M-24-56Q-35-28-35 5M24-56Q35-28 35 5M-11 52Q0 82 11 52"/>
+ <path stroke="#ffeaa7" d="M9-56L-9-21 6-25-15 2 3-3-4 20 13 50M-15 2L-28 11-36 7-50 20"/>
+ <path d="M0 68L6 81 0 97-6 81Z"/></g></svg>
+ <div class="word"><h1><span>F</span>ALLEN <span>K</span>INGDOM</h1><div class="sub">THE CENTURY CURSE</div></div>
+ <nav aria-label="Title menu"></nav><footer aria-live="polite">Loading Ravenbrook…</footer>`
+ const nav=root.querySelector('nav'),foot=root.querySelector('footer')
+ let buttons=[],pos=0,ready=false
+ function select(j){if(!buttons.length)return;pos=(j+buttons.length)%buttons.length;buttons.forEach((b,i)=>b.classList.toggle('on',i===pos))}
+ function menu(items,note){
+ nav.replaceChildren();foot.textContent=note
+ buttons=items.map(([label,fn],i)=>{
+ let b=document.createElement('button');b.textContent=label
+ b.onpointerenter=b.onfocus=()=>select(i)
+ b.onclick=()=>{sound();fn()}
+ nav.appendChild(b);return b})
+ select(0)}
+ function keyboard(e){
+ e.stopImmediatePropagation()
+ if(!ready||e.type==='keyup'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='Tab'){e.preventDefault();select(pos+(e.shiftKey?-1:1));buttons[pos].focus();return}
+ e.preventDefault()
+ if(e.key==='Enter'||e.key===' ')buttons[pos].click()
+ else if(e.key==='Escape')home()
+ else if(['ArrowUp','w','W'].includes(e.key))select(pos-1)
+ else if(['ArrowDown','s','S'].includes(e.key))select(pos+1)
+ }
+ for(let k of ['keydown','keyup'])window.addEventListener(k,keyboard,true)
+ function launch(){
+ ready=false
+ for(let k of ['keydown','keyup'])window.removeEventListener(k,keyboard,true)
+ keys={};jx=jz=0;prev=performance.now()
+ if(scene68)start72()
+ else{paused=false;fx40('bell',.52,.78)}
+ host.style.pointerEvents='none'
+ if(host.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)host.animate([{opacity:1},{opacity:0}],{duration:550,fill:'forwards'}).onfinish=()=>host.remove()
+ else host.remove()
+ }
+ function options(){
+ menu([['Sound · '+['Off','Low','Full'][level40],()=>{$('vol40').click();options()}],
+ ['Graphics · '+(high?'High':'Performance'),()=>{$('quality').click();options();select(1)}],
+ ['Back',home]],'Settings')}
+ function home(){
+ let other=false
+ try{other=!!JSON.parse(localStorage.getItem('ravenbrook.vale.3'+(second68?'':'.story')))}catch{}
+ let items=[[g.first68?'New Game':'Continue',launch]]
+ items.push([other?'Switch Save':second68?'Original Save':g.first68?'Second Save':'New Game · Second Save',()=>$('storyslot68').click()])
+ if(!g.first68)items.push(['Replay Opening',replayFilm72])
+ items.push(['Settings',options])
+ menu(items,(second68?'Story save':'Original save')+'   ·   Tap or press Enter')}
+ title85=()=>{paused=true;ready=true;home()}
+}
