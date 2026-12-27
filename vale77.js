@@ -1636,7 +1636,7 @@ function motion83(){
  hero.body.position.y-=.058*limp
  hero.cape.rotation.x+=.26*(move-drag)
  hero.cape.rotation.z+=.064*drag*sin(clock*6+gait*pi)
- if(below||room74())return
+ if(below||room74()||roof84)return
  let a=hero.root.rotation.y,c=cos(a),s=sin(a),base=height39(P.x,P.z)
  for(let l of limbsV2){
  let foot=l.shoe.position,u=P.x+c*foot.x+s*foot.z,v=P.z-s*foot.x+c*foot.z
@@ -1858,19 +1858,22 @@ function buildVillage84(x,z,name,j){
  post(o,wood,s*1.69,1.65,1.65,.14,3.3,.14)
  post(o,wood,s*.39,1.54,1.97,.055,3.08,.055)}
  for(let b=0;b<10;b++)box(o,wood,0,.25+b*.3,1.97,.84,.077,.08)
- for(let b=0;b<7;b++)box(roof,b%2?wood:brown,0,3.1,b*.58-1.74,4,.19,.56)
+ for(let b=0;b<7;b++){
+ let board=box(roof,b%2?wood:brown,0,3.1,b*.58-1.74,4,.19,.58)
+ if(b===3)town.deck=board
+ }
  box(o,wood,0,.66,-.63,2.82,.19,.88)
  for(let s of [-1,1])box(o,wood,s*.91,.32,-.63,.17,.68,.66)
  for(let b=0;b<5;b++)post(o,gold,b*.43-.91,.86,-.62,.083,.21,.083)
  box(o,0x6c2523,0,2.4,-1.59,2.89,.62,.09);orb(o,light,0,2.4,-1.51,.16,.16,.08)
  let lamp=town.beacon=orb(roof,hot,0,.62,0,.13,.21,.13);lamp.visible=!state84.roofs[j]
  if(j===0||j===1||j%4===2){
- town.tower=group(0,0,0,roof)
+ town.tower=group(0,town.deck.position.y+town.deck.scale.y/2,0,roof)
  for(let side of [-1,1]){
  post(town.tower,wood,.36*side,2,-1.68,.052,4,.052)
  for(let k of [-1,1])post(town.tower,wood,1.76*side,2,1.76*k,.11,4,.11)}
- for(let h=0;h<12;h++)box(town.tower,wood,0,.3*h,-1.68,.76,.06,.06)
- box(town.tower,wood,0,4,0,4,.2,4)
+ for(let h=0;h<14;h++)box(town.tower,wood,0,.3*h,-1.68,.76,.06,.06)
+ town.platform=box(town.tower,wood,0,4,0,4,.2,4)
  for(let i=0;i<16;i++){let a=i*pi/8;box(town.tower,stone,2*sin(a),4.41,2*cos(a),.45,.7,.28,0,a,0)}
  }
  town.grave=group(-2,0,-1,o);box(town.grave,stone,0,.42,0,.53,.86,.18)
@@ -1887,19 +1890,28 @@ function makeFriend84(i,x,z,name){
  let msg=speak82(i?20:18,false);say(name+' · '+msg+' · Recruited',5);store30()
  })
 }
+function deckHeight86(t){
+ const deck=t.top?t.platform:t.deck
+ return deck.localToWorld(V(0,.5,0)).y
+}
+function descend86(){
+ const t=roof84
+ t.top=false;roof84=null
+ P.set(t.x,height39(t.x,t.z+2.42),t.z+2.42)
+}
 function villageUse84(use){
  let t=villages84.find(v=>distance(v.x,v.z)<3.4)
  if(roof84){
  if(use&&roof84.tower&&!roof84.top){
- roof84.top=true;P.set(roof84.x,7.2,roof84.z);fx40('walk2',.55)
+ roof84.top=true;P.set(roof84.x,deckHeight86(roof84),roof84.z);fx40('walk2',.55)
  if(!state84.towers?.[roof84.j]){(state84.towers??={})[roof84.j]=true;bag60.ore+=3;store30();say('Watchtower cache · 3 stones',3)}
  return 'Climb watchtower'}
  if(roof84.tower&&!roof84.top)return 'Climb watchtower'
- if(use){roof84.top=false;P.set(roof84.x,0,roof84.z+2.42);roof84=null}
+ if(use)descend86()
  return 'Climb down'}
  if(!t)return
- if(distance(t.x,t.z+2)<1.1&&state84.towns[t.j]!=='ruin'){
- if(use){foot33();roof84=t;P.set(t.x,3.2,t.z+.9)
+ if(distance(t.x,t.z+2)<1.1&&state84.towns[t.j]!=='ruin'&&t.repair==null){
+ if(use){foot33();roof84=t;t.top=false;P.set(t.x,deckHeight86(t),t.z+.9)
  if(!state84.roofs[t.j]){state84.roofs[t.j]=true;t.beacon.visible=false;bag60.ore+=2;g.coins+=34;chime();store30();say('Rooftop cache · 2 stones and 34 coins')}}
  return 'Climb ladder · rooftop'}
  if(state84.lost[t.j]&&distance(t.x-2,t.z-1)<1.46){
@@ -1925,7 +1937,8 @@ function villageTick84(dt){
  if(distance(t.x,t.z)<28)near=t
  let ruined=s.towns[t.j]==='ruin',progress=ruined?0:t.repair!=null?clamp((clock-t.repair)/6,0,1):1
  if(progress===1)t.repair=null
- if(t.tower)t.tower.visible=progress>.94
+ if(progress<1&&roof84===t)descend86()
+ if(t.tower)t.tower.visible=progress===1
  t.roof.position.y=-2.35*(1-progress);t.roof.rotation.z=.31*(1-progress)
  t.grave.visible=!!s.lost[t.j]
  let mourn=t.grave.visible&&!s.mourn[t.j],r=t.rig
@@ -2088,10 +2101,18 @@ function install84(){
  if(m.alert>0&&!m.wind&&distance(m.o.position.x,m.o.position.z)>3)steer31(m,Math.atan2(P.x-m.o.position.x,P.z-m.o.position.z),dt*2)}
  brain(m,dt)}
  let ground=groundActors39
- groundActors39=()=>{ground();if(roof84&&!below)P.y=height39(roof84.x,roof84.z)+(roof84.top?7.21:3.21)}
+ groundActors39=()=>{
+ ground()
+ if(!roof84||below)return
+ if(distance(roof84.x,roof84.z)>4){roof84=null;return}
+ if(riding)foot33()
+ P.y=deckHeight86(roof84)
+ }
  let go=move
  move=(p,u,v,r)=>{
- if(p===P&&roof84){p.x=clamp(p.x+u,roof84.x-1.69,roof84.x+1.69);p.z=clamp(p.z+v,roof84.z-1.69,roof84.z+1.69);return}
+ if(p===P&&roof84){let x=p.x+u-roof84.x,z=p.z+v-roof84.z
+ let scale=1/Math.max(1,(roof84.top?Math.hypot(x,z):Math.max(Math.abs(x),Math.abs(z)))/1.54)
+ p.x=roof84.x+x*scale;p.z=roof84.z+z*scale;return}
  go(p,u,v,r)}
  let animate=animateHero
  off84=group(0,0,0,hero.shield)
