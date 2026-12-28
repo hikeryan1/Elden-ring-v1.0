@@ -1800,13 +1800,13 @@ function deepThink84(m,dt){
  if(a.i===4&&atk>.87&&!a.copy){a.copy=true;a.cd=0;a.heavy=heavy32;a.cut=cut43}
  if(atk<=0)a.copy=false
  if(a.cd<=0&&!a.cast&&!m.move50&&!m.spell59){
- a.cast=.001;a.aim=P.clone();m.o.rotation.y=Math.atan2(p.x-P.x,p.z-P.z)
+ reset90(m);a.cast=.001;a.aim=P.clone();m.o.rotation.y=Math.atan2(p.x-P.x,p.z-P.z)
  a.fires.forEach((f,j)=>{f.position.set(P.x-a.c+(j%3-1)*2,.12,P.z+(Math.floor(j/3)-1)*2);f.visible=a.i===0})
  fx40('charge',.5,.7);say(['Firestorm · leave the sparks','Axe swing · roll','Royal decree · move','Stone rush · sidestep',a.heavy?'Mirrored heavy':'Mirrored cut',...skills87.slice(5)][a.i],1)}
  
  if(!a.cast){
  if(a.i===1&&d>3&&!loud&&m.lastSound){let u=m.lastSound.x-p.x,v=m.lastSound.z-p.z,k=Math.hypot(u,v)||1
- move(p,u/k*dt*4,v/k*dt*4,.4);m.o.rotation.y=Math.atan2(-u,-v);return}
+ advance90(m,14,dt,k,Math.atan2(u,v),true,rage);m.o.rotation.y=Math.atan2(-u,-v);return}
  if(loud)m.lastSound=P.clone()
  bossBrain50(m,dt);return}
  let old=a.cast,u=a.cast+=dt
@@ -2326,6 +2326,8 @@ function pin87(e){
  store30();book()
 }
 function attacks87(i){
+ return [...moves90(i),{n:'Movement · '+steps90[i][0],walk90:true,hint:'Movement study'}]}
+function moves90(i){
  let m=roster87()[i],school=m.model50?.i??i
  if(m.physical89)return [...m.physical89,...m.school89.map(k=>({n:schools89[i]+' '+names59[k],magic:k,hint:hints59[k]})),...(m.deep84?[{n:skills87[i-13],special:i-13}]:[])]
  let base=i===12?Object.keys(movesW):m.route?['Strike','Slam','Bolt','Volley']:tell53
@@ -2365,6 +2367,7 @@ function select87(i,j=0){
 function preview87(now=performance.now()){
  let v=viewer87,{q,model,arm,left,body,haft,rig}=v,k=q.k??8
  v.time+=Math.min(.08,(now-v.last)*.001)*v.rate;v.last=now
+ if(q.walk90)return previewWalk90(v)
  let frames=v.i===12&&movesW[q.n],wind=[.58,1.05,.43,.66,.83,.85,.7,.95,1.15,.62][k],end=wind+[.55,.45,.9,.65,.7,.65,.8,.8,.95,1.1][k]
  if(q.kind){wind=q.w;end=duration89(q)}
  if(q.magic!=null){wind=1.02;end=3}
@@ -3112,6 +3115,7 @@ function poseBeast89(root,d,kind,t,w,time,walk=0){
  let th=(j-7)*.365+time*.29,r=.81+(j-7)*.119+active*(tail?.62:0)
  link.position.set(r*sin(th),1.59+.59*sin(th*1.7),r*cos(th))}
  link.rotation.x=j<7?.92:0
+ if(kind&&root.swim90&&clock-root.lastSwim90<.42)link.position.lerp(root.swim90[j],1-ease((clock-root.lastSwim90)/.42))
  }}
  if(d)for(let s of [-1,1]){
  let wing=a['sail89'+s];wing.rotation.z=s*(.18+.22*flap+active*(kind==='gust'?.66*flap:.12))
@@ -3182,6 +3186,9 @@ function install89(){
  body.name='torso89'
  poseArms89(m.o,i,null,0)
  }
+ let decorate=glint52
+ glint52=()=>{decorate()
+ if(hunter.o.visible&&hunter.blend90)hooves.forEach((l,j)=>l.rotation.x=.57*sin((hunter.phase90||0)+[0,.57,pi,pi+.57][j])*hunter.blend90)}
  let start=begin59
  begin59=(m,k)=>{
  if(m.school89&&k==null){
@@ -3252,7 +3259,7 @@ function action89(m,dt){
  m.o.visible=!!m.hp&&d<65
  if(!m.hp)return
  if(grace31>0||d>(m.alert>0?40:32)){
- if(m.alert||m.move50){cancel53(m);m.alert=0;anim89(m.o,i,null,clock)}
+ if(m.alert||m.move50){reset90(m);cancel53(m);m.alert=0;anim89(m.o,i,null,clock)}
  if(m.o.visible&&(i===13||i===22))anim89(m.o,i,null,clock)
  return}
  if(!m.alert)enemy41(m,'alert')
@@ -3264,14 +3271,11 @@ function action89(m,dt){
  if(!q){
  let turn=ang+pi-m.o.rotation.y
  m.o.rotation.y+=clamp(Math.atan2(sin(turn),cos(turn)),-dt*5,dt*5)
- let los=clear31(p.x,p.z,P.x,P.z),moving=false
+ let los=clear31(p.x,p.z,P.x,P.z)
  m.next50=(m.next50??.7)-dt
- if(d>([1,5,15,19,20].includes(i)?6:i===13?4:2.76)||!los){
- moving=steer31(m,ang,dt*(i===21?2.9:i===9?8:rage?6:4.65))}
- let gait=moving?sin(m.stride*2.5):0
- anim89(m.o,i,null,clock,gait)
- if(b){b.scythe?.pose(null);if(i!==9)b.legs.forEach((l,j)=>l.rotation.x=gait*(j?-.45:.45))}
+ advance90(m,i,dt,d,ang,los,rage)
  if(m.next50>0||!los)return
+ reset90(m)
  let pool=m.physical89.filter(h=>d<=h.reach+.45||h.k===3&&d<10||h.k===4&&d<9||h.kind==='breach'&&d<18)
  let recent=m.last89??=[],fresh=pool.filter(h=>!recent.includes(h.kind))
  if(!pool.length||!fresh.length&&d>5||m.hits%4===3){
@@ -3371,4 +3375,142 @@ function pattern89(i,k,j,a,b,r,delay,mode,dx,dz,angle){
  }}
  u=sin(angle+turn);v=cos(angle+turn)
  return {a:x*v+z*u,b:z*v-x*u,r,delay:Math.max(0,delay),mode,dx:X*v+Z*u,dz:Z*v-X*u}
+}
+
+
+// name, speed, distance per cycle, lateral bias, cadence, preferred range, lean
+const steps90=[
+ ['Forge stomp',3.4,2.35,.09,3,2.55,.11],
+ ['Glacial glide',4.1,4,.68,1.4,6.4,-.06],
+ ['Hunting bounds',6.1,3.25,.55,5,2.35,.34],
+ ['Tidal weave',4.9,3,.85,2.6,3,.16],
+ ['Reaper sidestep',4.75,2.1,.92,3,2.8,.2],
+ ['Mist drift',3.85,5,-.86,1.1,6,-.11],
+ ['Armored advance',4.25,2.3,-.16,3.5,2.5,.17],
+ ['Starlit prowl',5.4,3.8,-.72,2.2,2.9,.26],
+ ['Lance approach',5.75,2.75,.34,2,3,.12],
+ ['Galloping pass',8,4.5,.56,1.6,3.25,.17],
+ ['Boxer shuffle',4.8,1.68,.77,5.2,2.15,.11],
+ ['Northwind rush',5.9,2.55,-.42,4.4,2.3,.23],
+ ['Bell guard',3.8,1.93,.9,2,2.2,.09],
+ ['Four-beat march',4.1,3.85,.22,1.4,4.3,.1],
+ ['Listening trudge',3.8,2.62,.18,2.6,2.6,.2],
+ ['Royal procession',3.6,3.1,-.42,1.6,5.6,-.04],
+ ['Vaulting charge',6.35,4.05,.39,4.2,2.65,.39],
+ ['Counterstep',4.6,2.25,-.66,3,2.45,.08],
+ ['Dueling glide',5.2,2.7,.61,2,2.8,.07],
+ ['Storm hover',5.5,4.5,.79,2.3,6.5,-.08],
+ ['Skitter',5.7,1.45,-1,5.8,5,.29],
+ ['Mountain stride',2.9,3.25,.07,2.1,3.2,.14],
+ ['Serpentine swim',5.3,6.1,.62,4.3,3.1,0],
+ ['Shield march',3.95,2.5,.28,2.6,2.7,.05]]
+function advance90(m,i,dt,d,ang,los,rage){
+ let [,speed,len,bias,hz,range]=steps90[i],p=m.o.position
+ let t=m.beat90=(m.beat90||0)+dt,phase=m.phase90||0
+ let wave=sin(t*hz),near=d<=range,side=bias,pace=1
+ if([0,6,14,21,23].includes(i))pace=.62+.62*Math.abs(cos(phase))
+ if([2,11,16,20].includes(i))pace=.44+1.08*Math.max(0,wave+.28)
+ if([1,3,4,8,10,11,17,19,20].includes(i))side*=wave
+ if(i===22)side*=cos(phase)
+ if(i===13)side*=sin(phase)
+ if(i===7||i===9||i===18)side*=m.hits%2?-1:1
+ if(i===17)side*=cos(phase)
+ if(!los)side=0
+ else if(near){
+ if([1,5,15,19,20].includes(i)){
+ side=Math.sign(side||1)*(d<range-1?2.54:1.57);pace*=.67}
+ else if([4,7,9,10,17,18].includes(i)){
+ side=Math.sign(side||1)*(d<1.8?2.4:1.53);pace*=i===9?.78:.57}
+ else pace=0}
+ let amount=dt*pace*speed*(rage?1.18:1)
+ m.phase90=phase
+ if(!Number.isFinite(m.stride))m.stride=0
+ let moved=amount>0&&steer31(m,ang+side,amount)
+ if(moved)phase=m.phase90=(phase+amount*2*pi/len)%(2*pi)
+ let blend=m.blend90=(m.blend90||0)+((moved?1:0)-(m.blend90||0))*Math.min(1,dt*9)
+ walk90(m,m.o,i,phase,blend,side,t)
+}
+function walk90(m,o,i,f,mix,side,time){
+ let a=bones89(o),b=m.model50,pick=n=>o===m.o?n:copy83(m.o,o,n)
+ let stride=sin(f)*mix,beat=cos(f),sway=beat*mix
+ anim89(o,i,null,time,stride)
+ if(i===22){
+ let head=a.skull89
+ head.position.x+=.63*stride;head.position.y-=.61*mix
+ head.rotation.y-=.36*sway
+ let swimming=rootState90(a.spine89)
+ for(let j=0;j<33;j++){
+ let l=a['link89'+j],p=l.position,w=f-j*.345
+ let x=.94*sin(w),y=2.12+.19*cos(w*1.8),z=.72+(j-6)*.394
+ if(j<6){let u=j/6;x=head.position.x*(1-u)+x*u;y=head.position.y*(1-u)+y*u;z=head.position.z*(1-u)+.72*u}
+ p.x+=(x-p.x)*mix;p.y+=(y-p.y)*mix;p.z+=(z-p.z)*mix
+ l.rotation.y=-.66*cos(w)*mix
+ l.rotation.x+=(j<6?.68-l.rotation.x:-l.rotation.x)*mix
+ swimming[j].copy(p)}
+ return}
+ if(i===13){
+ a.spine89.rotation.z=.048*sway
+ a.skull89.position.y+=.15*cos(2*f)*mix
+ a.skull89.position.x+=.18*stride
+ for(let j=10;j<19;j++)a['link89'+j].position.x+=.085*(j-9)*mix*sin(f-.43*j)
+ for(let s of [-1,1])for(let j=0;j<2;j++){
+ let foot=a['foot89'+s+':'+j],k=f+(s<0?pi:0)+j*pi*.5
+ foot.rotation.x=.33*sin(k)*mix;foot.position.y=1.72+.25*Math.max(0,cos(k))*mix}
+ return}
+ if(!b){
+ for(let s of [-1,1]){
+ let leg=a['leg'+(s<0?0:1)]
+ leg.rotation.z=s*.12*mix
+ a['arm'+s].rotation.x+=(i===10?1.04:.58)*mix+s*.27*stride}
+ return}
+ if(i===4&&o===m.o)b.scythe.pose(null)
+ let root=pick(b.root),body=pick(b.torso),float=[1,5,19].includes(i)
+ let bounce=float?.22+.12*sin(time*steps90[i][4]):[2,16].includes(i)?.25*Math.max(0,-beat):.066*beat*beat
+ root.position.y=bounce*mix
+ body.rotation.set(steps90[i][6]*mix,-.19*stride+side*.24*mix,.084*sway-.1*side*mix)
+ b.legs.forEach((leg,j)=>{
+ let l=pick(leg),s=j?1:-1
+ l.rotation.x=float?.21*mix+s*.09*stride:s*stride*(i===20?.26:.51)
+ l.rotation.z=i===9?s*.39:side*.21*stride*s})
+ if(i===9){
+ hooves.forEach((leg,j)=>pick(leg).rotation.x=.57*sin(f+[0,.57,pi,pi+.57][j])*mix)
+ pick(warhorse).position.y=.107*mix*(1-beat)
+ root.position.y=pick(warhorse).position.y
+ b.legs.forEach(l=>pick(l).rotation.x=.53)}
+}
+function reset90(m){
+ let i=index74(m),b=m.model50
+ m.blend90=0
+ if(i===13||i===22){
+ let a=bones89(m.o);a.spine89.rotation.z=0
+ if(i===13)for(let s of [-1,1])for(let j=0;j<2;j++)a['foot89'+s+':'+j].position.y=1.72
+ else for(let j=0;j<33;j++)a['link89'+j].rotation.y=0
+ }else if(b){
+ b.root.position.y=0;b.torso.rotation.set(0,0,0)
+ b.legs.forEach((l,j)=>l.rotation.set(i===9?.53:0,0,i===9?(j?.39:-.39):0))
+ if(i===9){warhorse.position.y=0;hooves.forEach(l=>l.rotation.x=0)}
+ }else if(m.route)for(let j=0;j<2;j++)bones89(m.o)['leg'+j].rotation.z=0
+}
+function rootState90(root){
+ root.lastSwim90=clock
+ return root.swim90??=Array.from({length:33},()=>V(0,0,0))
+}
+function previewWalk90(v){
+ let i=v.i,o=v.model,m=roster87()[i],t=v.time,[,speed,len,bias,hz]=steps90[i],f=t*speed*2*pi/len
+ let side=bias*(i===22?cos(f):sin(hz*t))
+ o.position.x=.24*side
+ if(i!==12)walk90(m,o,i,f,1,side,t)
+ else{
+ let pick=n=>copy83(foe.root,o,n)
+ v.body.rotation.y=.14*sin(f)
+ for(let {s,parts:[thigh,shin,foot]} of armorW){
+ let hip=V(s*.155,.87,0),ankle=V(s*.22+.09*cos(f),.12+.155*Math.max(0,s*cos(f)),s*(.075+.22*sin(f)))
+ let knee=joint(hip,ankle,V(s*.2,0,-1),.415)
+ span(pick(thigh),hip,knee);span(pick(shin),knee,ankle);pick(foot).position.copy(ankle)}
+ }
+ show35.rotation.y=v.yaw
+ lens35.aspect=innerWidth/innerHeight;lens35.updateProjectionMatrix()
+ lens35.position.set(0,1.65,v.zoom*-Math.max(1,.85/lens35.aspect));lens35.lookAt(0,1.1,0)
+ if(study88){study88.start(show35,lens35,t);study88.finish()}
+ R.render(stage35,lens35)
 }
