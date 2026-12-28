@@ -2732,7 +2732,7 @@ function install87(){
  zone84(5+j,...free84(x,z,4),n);let a=zones84.at(-1);keep87(a)
  if(g.cycle84){a.m.life=Math.round(a.m.life*(1+.35*g.cycle84));if(a.m.hp)a.m.hp=a.m.life}
  if(!a.m.hp)win74(18+j)})
- survey87();arsenal87();install89();bossBrain50=action89
+ survey87();arsenal87();install89();install91();bossBrain50=action89
  bar87=document.createElement('div');bar87.hidden=true;bar87.style.cssText='position:fixed;bottom:19%;left:40%;width:20%;text-align:center;color:#ffe9bc;pointer-events:none;padding:5px'
  document.body.appendChild(bar87)
  let atlas=$('atlas');atlas.addEventListener?.('click',pin87,true)
@@ -3513,4 +3513,128 @@ function previewWalk90(v){
  lens35.position.set(0,1.65,v.zoom*-Math.max(1,.85/lens35.aspect));lens35.lookAt(0,1.1,0)
  if(study88){study88.start(show35,lens35,t);study88.finish()}
  R.render(stage35,lens35)
+}
+
+// Animal locomotion uses distance traveled, including movement during wolf hunts.
+function wildlife91(an){
+ let {o,rabbit:r}=an,fur=r?0xa48b72:0x865039,cream=r?0xe3d8c5:0xd2b692
+ o.clear()
+ o.scale.setScalar(r?.38:1)
+ let torso=group(0,0,0,o),neck=group(0,r?.57:.98,-.34,torso)
+ orb(torso,fur,0,r?.46:.91,0,.253,r?.29:.33,.57)
+ orb(torso,cream,0,r?.35:.81,-.06,.244,.216,.49)
+ orb(torso,cream,0,r?.54:1,.56,.101,.12,.12)
+ if(!r)orb(neck,fur,0,.25,-.12,.169,.42,.184,-.44)
+ let head=group(0,r?.13:.56,r?-.12:-.27,neck)
+ orb(head,fur,0,0,0,.17,.19,.235)
+ orb(head,cream,0,-.072,-.19,.12,.11,r?.091:.18)
+ orb(head,0x241915,0,-.066,r?-.27:-.35,.082,.065,.042)
+ let legs=[]
+ for(let s of [-1,1]){
+ orb(head,0x181313,.145*s,.034,-.092,.037,.04,.04)
+ orb(head,fur,.16*s,r?.31:.18,.071,.076,r?.29:.162,.05,.23,0,-s*(r?.19:.72))
+ if(!r)for(let j=0;j<3;j++){
+ let a=V(s*(.085+.078*j),.13+.161*j,.02+.074*j)
+ span(post(head,0xb89970,0,0,0,.025,1,.025),a,a.clone().add(V(s*.082,.17,.08)))
+ if(j)span(post(head,0xb89970,0,0,0,.018,1,.018),a,a.clone().add(V(.01*s,.15,-.11)))}
+ for(let h of [-1,1]){
+ let hip=V(s*.144,r?.44:.85,h*.335)
+ orb(torso,fur,hip.x,hip.y,hip.z,.126,r&&h>0?.266:.208,r&&h>0?.21:.158)
+ legs.push({s,h,hip,upper:post(o,fur,0,0,0,.077,1,.077),lower:post(o,fur,0,0,0,.042,1,.042),
+ foot:orb(o,r?cream:0x392b24,0,0,0,.059,.057,r?.147:.084)})}}
+ return {legs,neck,torso,phase:an.i*.13}
+}
+function gait91(an,dist,dt){
+ let {o,rabbit:r}=an,p=o.position,rig=an.rig91??=wildlife91(an)
+ p.y=height39(p.x,p.z)
+ let speed=dist/Math.max(.0001,dt),fast=ease((speed-1)/2),scale=o.scale.x
+ let len=r?.46+.59*fast:1.16+.94*fast
+ rig.phase=(rig.phase+dist/len)%1
+ let f=rig.phase,mix=Math.min(1,speed/.65),stance=.66-.14*fast
+ rig.neck.rotation.x=.06*sin(clock*2+an.i)+.052*mix*cos(f*4*pi)-.22*fast
+ rig.torso.rotation.z=.027*mix*sin(f*2*pi)
+ for(let {s,h,hip,upper,lower,foot} of rig.legs){
+ let phase=(f+(s>0?.5:0)+(h>0?.25+.25*fast:0))%1
+ let swing=clamp((phase-stance)/(1-stance),0,1)
+ let offset=(phase<stance?phase-stance*.5:stance*(.5-ease(swing)))*len*mix/scale
+ let x=hip.x,z=hip.z+offset,y=.057+(.135+.092*fast)*sin(pi*swing)**2*mix
+ let a=o.rotation.y
+ y+=(height39(p.x+scale*(cos(a)*x+sin(a)*z),p.z+scale*(cos(a)*z-sin(a)*x))-p.y)/scale
+ let ankle=V(x,y,z),knee=hip.clone().lerp(ankle,.48)
+ knee.z+=h*((r?.094:.071)+.126*sin(pi*swing)*mix)
+ span(upper,hip,knee);span(lower,knee,ankle);foot.position.copy(ankle);foot.position.z-=r?.068:.027}
+}
+function install91(){
+ let hunt=hunt74
+ hunt74=(an,dt)=>{
+ let {o,i,x,z,rabbit:r}=an,p=o.position,ox=p.x,oz=p.z,prev=o.rotation.y
+ if(!hunt(an,dt)){
+ let d=distance(ox,oz)
+ flee43(an,d)
+ let alarm=an.flee91=d<6.8||an.flee91&&d<9
+ let u=alarm?ox-P.x:x+3*sin(clock*.4+i)-ox,v=alarm?oz-P.z:z+3*cos(clock*.4+i)-oz
+ let turn=Math.atan2(u,v)+pi-prev,delta=Math.atan2(sin(turn),cos(turn))
+ let rate=(r?10:6)*dt
+ o.rotation.y+=clamp(delta,-rate,rate)
+ let pace=(alarm?(r?3.25:5.2):r?.66:.94)*Math.max(.09,cos(delta))
+ if(Math.hypot(u,v)>.14)move(p,-sin(o.rotation.y)*dt*pace,-cos(o.rotation.y)*dt*pace,.22)
+ }else if(o.visible){
+ let delta=o.rotation.y-prev;o.rotation.y=prev+clamp(Math.atan2(sin(delta),cos(delta)),-dt*9,dt*9)}
+ if(o.visible)gait91(an,Math.hypot(p.x-ox,p.z-oz),dt)
+ return true}
+ // Crates and barrels have known heights. Never skip a tree or a wall.
+ let safe,walk=move,collision=blocked
+ move=(p,u,v,r)=>{
+ if(p!==P||riding||below||roof84||air<.8)return walk(p,u,v,r)
+ if(!collision(P.x,P.z,r))safe=[P.x,P.z]
+ const clear=(x,z)=>{
+ if(!collision(x,z,r))return true
+ if(Math.abs(x)>210||Math.abs(z)>210)return false
+ let low=false
+ for(let b of cells.get(grid(x,z))||[]){
+ let dx=x-b.x,dz=z-b.z
+ if(Math.abs(dx*b.c-dz*b.s)>=b.w+r||Math.abs(dx*b.s+dz*b.c)>=b.d+r)continue
+ if(b.w===.385&&b.d===.515||air>.94&&b.w===.36&&b.d===.36&&Math.abs(b.x)<=6.88&&Math.abs(b.x)>=5.68)low=true
+ else return false}
+ return low}
+ if(clear(P.x+u,P.z))P.x+=u
+ if(clear(P.x,P.z+v))P.z+=v}
+ let input=press,ride=ride33,ground=groundActors39,paint=draw,landing=0
+ let water=()=>region84(P.x)?.pool&&P.z<4
+ press=k=>{
+ if(!riding&&!paused&&!dead&&!scene68&&!film74&&!show35&&!tab60&&!$('shop').open&&!$('bond').open){
+ if(k===' '){
+ if(!water()&&!air&&!vy33&&dodge<=0&&atk<=0&&!cast37&&drink29<0&&!dizzy&&recovery<=0){
+ safe=null;vy33=7.05;air=.001;landing=0;queuedRoll=false;fx40('walk1',.26,1.17)}
+ return}
+ if(air&&['i','v','e','r','f','o','b','n'].includes(k))return}
+ return input(k)}
+ ride33=(dt,dist)=>{
+ if(riding)return ride(dt,dist)
+ if(!air&&!landing)return
+ if(air){
+ air+=vy33*dt-10*dt*dt;vy33-=20*dt
+ if(safe&&air<.8){
+ if(!below&&collision(P.x,P.z,.31)&&distance(...safe)<2.5)[P.x,P.z]=safe
+ safe=null}
+ if(air<=0||water()){
+ air=vy33=0;landing=.16;fx40(water()?'splash':'walk2',.51,.76)}}
+ let tuck=ease(air/.86),dip=landing?.13*sin(pi*landing/.16):0
+ landing=Math.max(0,landing-dt)
+ hero.body.position.y-=dip
+ for(let {s,upper,lower,shoe} of limbsV2){
+ let hip=V(s*.139,.88,0),ankle=shoe.position
+ ankle.lerp(V(s*.19,s>0?.48:.28,s>0?-.24:.32),tuck)
+ ankle.y+=dip;shoe.rotation.x-=tuck*(s>0?.15:.58)
+ let knee=joint(hip,ankle,V(.09*s,0,-1),.439)
+ span(upper,hip,knee);span(lower,knee,ankle)}}
+ groundActors39=()=>{ground();if(!riding&&air&&!scene68)P.y+=air}
+ draw=()=>{paint();$('jumpBtn').hidden=!!scene68||!!water()}
+ let style=document.createElement('style')
+ style.textContent=`#skills30 #jumpBtn{min-height:42px;min-width:70px}
+ @media(any-pointer:coarse){
+ #skills30 #jumpBtn{position:fixed;right:calc(max(3%,env(safe-area-inset-right)) + clamp(170px,22vw,226px) + 9px);bottom:calc(5% + clamp(48px,7.6vh,68px) + 5px);height:clamp(48px,7.6vh,68px);width:clamp(72px,10vw,100px);font-size:16px;pointer-events:auto}}
+ @media(any-pointer:coarse) and (max-height:480px){#skills30 #jumpBtn{bottom:calc(5% + 103px)}}
+ @media(any-pointer:coarse) and (max-width:540px){#skills30 #jumpBtn{right:3%;bottom:calc(5% + clamp(144px,22.8vh,204px) + 116px)}}`
+ document.head?.appendChild(style)
 }
