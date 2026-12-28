@@ -472,7 +472,7 @@ function tick74(dt){
  if(a.fall){a.fall=Math.min(1,a.fall+dt*2);a.rotation.x=a.fall*1.54;a.position.y=-.2*a.fall}}
 }
 function view74(){
- if(pending81&&!scene68){
+ if(pending81&&!scene68){if(veil88)veil88.mesh.visible=false;
  if(cine84?.fin){cine84.mark.rotation.x=cine84.rot;cine84=null}
  begin81();return}
  if(!below&&legacy74.wins.includes(12)){
@@ -481,7 +481,8 @@ function view74(){
  if(dead)music74(-1);if(legacy74.end===1||legacy74.end===3)bell.visible=false;if(room74()){sun.intensity=.16;hemi34.intensity=.45;S.fog.density=.035;S.fog.color.setHex(0x142330)}else{sea74.envMapIntensity=pond74.envMapIntensity=night?.14:storm34?1.65:.75}
  if(two74()){hero.shield.visible=false;sceneFist68.visible=true}else if(!g.exile68)sceneFist68.visible=false
  if(!below&&legacy74?.map!=null)$('chapter').textContent='The lost century'
- if(view87()||refresh84())return
+ if(view87()||refresh84()){if(veil88)veil88.mesh.visible=false;return}
+ battle88()
  if(!film74)return
  let {i,t,p}=film74,f=1-t/3.55,a=i*1.77+f*(i%2?1.9:-1.35),r=6.7-3*f
  while(r>1.7&&blocked(p.x+sin(a)*r,p.z+cos(a)*r,.15,2))r-=.25
@@ -2342,8 +2343,8 @@ function select87(i,j=0){
  rig.scale.setScalar(2.15/h);rig.position.y=-bounds.min.y*rig.scale.y
  let list=attacks87(i),q=list[j]
  Object.assign(v,{i,j,q,list,model,rig,arm:pick(b?.arms[1]||m.arm||m.bones?.arm1),left:pick(b?.arms[0]||m.shield||m.bones?.['arm-1']),body:pick(b?.torso||(i===12?pivotW:m.body)),haft:pick(b?.scythe?.haft),time:0,parts:[],last:performance.now()})
- for(let n=0;n<16;n++)v.parts.push(new T.Mesh(needle59,v.ink))
- v.ink.color.setHex(tint74[i]);show35.add(...v.parts)
+
+ v.ink.color.setHex(tint74[i])
  v.copies=[]
  if(q.special===7||q.special===10)for(let j of [-1,1]){
  let ghost=visual83(model);ghost.scale.multiplyScalar(.69);ghost.position.set(j*1.12,0,.48);ghost.traverse(o=>{if(o.isMesh)o.material=v.ink});show35.add(ghost);v.copies.push(ghost)}
@@ -2385,29 +2386,9 @@ function preview87(now=performance.now()){
  model.position.z=k===3?-1.2*u:0;model.position.y=k===4||q.special===0?u:0
  }
  for(let ghost of v.copies){ghost.position.y=-1.65*(1-f);ghost.visible=t<end;ghost.rotation.y=.37*sin(t*5)}
- for(let [n,o] of v.parts.entries()){
- let a=n*pi/8,r=.4+p*1.7,x=r*sin(a),z=r*cos(a),y=.12,h=.18
- o.visible=t<end&&(q.magic!=null||q.special!=null||k>=5)&&!frames
- if(!o.visible)continue
- switch(q.magic??(q.special!=null?[1,4,7,0,4,7,1,2,1,3,8][q.special]:[,,,,,6,7,6,2,4][k])){
- case 0:x=0;z=1-n*.24;h=.1+Math.max(0,sin(pi*(p*2-n/11)))*.85;break
- case 1:case 7:y=.15+Math.max(0,1-p*2+n%5*.14)*2.45;break
- case 2:x*=.72;z=z*.72-.6;h=.72*u;break
- case 3:x=(n-8)*.21;z=.5-3*p;break
- case 4:x=(n%8-4)*.36;z=n<8?0:x;if(n>=8)x=0;break
- case 5:x=.55*sin(t*5+n);z=-1.3+.35*cos(a);h=.5*u;break
- case 6:if(n>=(k===5?1:5))o.visible=false;x=sin((n-2)*.32)*p*2;z=-2.4*p;y=1.3;break
- case 8:x=(n<8?-1:1)*(2-2*p);z=n%8*.34-1.6;break
- case 9:x=(n%8-4)*.38;z=x*(n<8?1:-1);break}
- if(q.special===5){x=1.7*(1-f)*sin(a);z=1.7*(1-f)*cos(a);y=1.3*f}
- if(q.special===6){x=.08*sin(n);z=-1;y=n*.22;h=.24}
- if(q.special===8){x=.2*sin(a);y=1.8*(1-f)+1.1*sin(pi*f);z=-1.5*f+.2*cos(a);h=.35}
- if(q.special===9)model.position.y=-1.4*u
- o.position.set(x,y+h,z);o.scale.set(.083,h+.02,.083);o.rotation.y=t*4
- }
  show35.rotation.y=v.yaw
  lens35.aspect=innerWidth/innerHeight;lens35.updateProjectionMatrix()
- lens35.position.set(0,1.65,v.zoom*-Math.max(1,.85/lens35.aspect));lens35.lookAt(0,1.1,0);R.render(stage35,lens35)
+ lens35.position.set(0,1.65,v.zoom*-Math.max(1,.85/lens35.aspect));lens35.lookAt(0,1.1,0);studySpell88(v,t,wind,end,frames);R.render(stage35,lens35)
 }
 function close87(){
  let v=viewer87;stage35.remove(show35);show35=null;viewer87=null;v.ink.dispose();v.panel.remove()
@@ -2764,4 +2745,222 @@ if(typeof document.addEventListener==='function'){
  let script=document.createElement('script')
  script.src='voices87.js'
  document.head.appendChild(script)
+}
+
+// One streaming mesh per stage. Each stroke has a soft, noise-eroded edge and a hot core.
+let veil88,study88
+function painter88(){
+ const max=3500,geo=new T.BufferGeometry(),stride=11,data=new Float32Array(max*4*stride)
+ const buf=new T.InterleavedBuffer(data,stride).setUsage(T.DynamicDrawUsage)
+ for(let [k,n,j] of [['position',3,0],['uv',2,3],['pigment',4,5],['grain',2,9]])geo.setAttribute(k,new T.InterleavedBufferAttribute(buf,n,j))
+ const idx=[]
+ for(let j=0;j<max*4;j+=4)idx.push(j,j+1,j+2,j,j+2,j+3)
+ geo.setIndex(idx)
+ let seed=731,noise=new Uint8Array(128*128*4)
+ for(let j=0;j<noise.length;j++)noise[j]=(seed=seed*16807%2147483647)%256
+ const tex=new T.DataTexture(noise,128,128)
+ tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.magFilter=tex.minFilter=T.LinearFilter;tex.needsUpdate=true
+ const mat=new T.ShaderMaterial({transparent:true,side:T.DoubleSide,depthWrite:false,uniforms:{mist:{value:tex},time88:{value:0}},
+ vertexShader:`attribute vec4 pigment; attribute vec2 grain;
+ varying vec4 dye;varying vec2 st88;varying vec2 param88;
+ void main(){st88=uv;dye=pigment;param88=grain;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform sampler2D mist;uniform float time88;
+ varying vec4 dye;varying vec2 st88;varying vec2 param88;
+ void main(){
+ vec2 p=st88*2.-1.;
+ float kind=param88.x;
+ float d=dot(p,p);
+ if(d>1.)discard;
+ float core=exp(-d*8.);
+ float a=(1.-d)*(1.-d);
+ vec3 col=dye.rgb;
+ if(kind>0.5){
+ vec2 u=st88*0.035+vec2(param88.y,-time88*0.017);
+ float n=texture2D(mist,u).r*.57+texture2D(mist,u*2.76).g*.29+texture2D(mist,u*6.1).b*.14;
+ float f=1.-d+n*1.15-.82;
+ a=smoothstep(.03,.85,f);
+ if(kind<1.5){col*=.68+n*.45;}
+ else{col=mix(col*.65,vec3(1.,.94,.72),smoothstep(.48,1.,f)*.93);a*=1.-.45*st88.y;}
+ }else{col=mix(col,vec3(1.),core*.83);a=mix(a,core,.43);}
+ gl_FragColor=vec4(col,dye.a*a);
+ #include <colorspace_fragment>
+ }`})
+ mat.forceSinglePass=true
+ let mesh=new T.Mesh(geo,mat);mesh.frustumCulled=false;mesh.renderOrder=8
+ let count=0,time=0,eye=V(),right=V(),up=V(),side=V(),axis=V(),look=V(),ink=new T.Color()
+ function start(parent,camera,t){
+ if(mesh.parent!==parent)parent.add(mesh)
+ time=mat.uniforms.time88.value=t;count=0
+ camera.updateMatrixWorld();parent.updateWorldMatrix(true,false)
+ let inverse=parent.matrixWorld.clone().invert()
+ eye.copy(camera.position).applyMatrix4(inverse)
+ right.setFromMatrixColumn(camera.matrixWorld,0).transformDirection(inverse)
+ up.setFromMatrixColumn(camera.matrixWorld,1).transformDirection(inverse)
+ }
+ function quad(x,y,z,a,b,w,h,c,alpha,kind,j){
+ if(count>=max||alpha<.005||w<=0||h<=0)return
+ ink.setHex(c)
+ let ptr=count++*4*stride
+ for(let n=0;n<4;n++){
+ let u=+(n===1||n===2),v=+(n>=2),r=(u*2-1)*w,s=(v*2-1)*h
+ data[ptr++]=x+a.x*r+b.x*s;data[ptr++]=y+a.y*r+b.y*s;data[ptr++]=z+a.z*r+b.z*s
+ data[ptr++]=u;data[ptr++]=v;data[ptr++]=ink.r;data[ptr++]=ink.g;data[ptr++]=ink.b;data[ptr++]=alpha;data[ptr++]=kind;data[ptr++]=j*.137
+ }}
+ function puff(x,y,z,w,h,c,a,k=0,j=0){quad(x,y,z,right,up,w,h,c,a,k,j)}
+ function line(x,y,z,X,Y,Z,w,c,a){
+ axis.set(X-x,Y-y,Z-z);let h=axis.length();if(h<.0001)return
+ axis.normalize();look.set(eye.x-x,eye.y-y,eye.z-z);side.crossVectors(axis,look).normalize()
+ quad((x+X)/2,(y+Y)/2,(z+Z)/2,side,axis,w,h*.89,c,a,0,0)}
+ function bolt(x,y,z,h,c,r,j){
+ let u=x,v=z,b=y,phase=Math.floor(time*17)+j
+ for(let n=1;n<=15;n++){
+ let X=x+.146*r*(sin(n*14+phase)+sin(n*3.7)),Y=y+h*n/15,Z=z+.11*r*cos(n*6.8+phase)
+ line(u,b,v,X,Y,Z,.114*r,c,.61);line(u,b,v,X,Y,Z,.036*r,0xedffff,1)
+ if(n%4===2){let dx=.43*r*sin(n+j);line(u,b,v,u+dx,b-.45*r,v+.3*r,.033*r,c,.95);line(u+dx,b-.45*r,v+.3*r,u+dx*2,b-.6*r,v+.26*r,.018*r,c,.85)}
+ u=X;b=Y;v=Z}}
+ function orb(x,y,z,r,c,j){
+ puff(x,y,z,r*2,r*2,c,.25);puff(x,y,z,r*.59,r*.65,c,.97,2,j)
+ for(let n=0;n<12;n++){
+ let a=time*6+n*2.4,d=r*(.5+.37*sin(n*8-time*3))
+ line(x+d*sin(a),y+.58*d*cos(a+j),z+d*cos(a),x+d*sin(a+.65),y+.58*d*cos(a+.65+j),z+d*cos(a+.65),.1*r,c,.88)}}
+ function trail(x,y,z,dx,dz,r,c,j){
+ for(let n=10;n>=0;n--){
+ let f=n*.1,d=r*(1-.76*f),w=r*f*.26*sin(time*24+j+n)
+ puff(x-r*dx*f*5+w,y+w+.16*f*r,z-r*dz*f*5-w,d,d,c,.8-.57*f,2,j+n)}
+ line(x,y,z,x-2.6*r*dx,y,z-2.6*r*dz,r*.34,0xfff9ed,.98)
+ puff(x,y,z,r*1.65,r*1.65,c,.42)}
+ function field(x,y,z,r,t,life,i,j=0,mode=0,dx=0,dz=0){
+ if(t<-.98||t>life+.2)return
+ let c=tint74[i],charge=clamp(1+t/.94,0,1),progress=clamp(t/life,0,1),fade=clamp((life+.18-t)/.28,0,1)
+ let ice=[1,11,17,21].includes(i),water=[3,22].includes(i),storm=i===19,fire=[0,12,13].includes(i),blood=[6,18].includes(i)
+ let nmax=high?23:15
+ // Broken seams follow the actual danger radius while gathering energy inward.
+ for(let n=0;n<nmax;n++){
+ let a=2*pi*n/nmax+.035*sin(j+time*3+n),b=a+.29,d=r*(.975+.027*cos(n*72+j+time*4)),w=.09+.06*sin(n*27+time*8)
+ let X=x+d*sin(a),Z=z+d*cos(a)
+ line(X,y+.085,Z,x+d*sin(b),y+.08,z+d*cos(b),r*w,c,(.44+.56*charge)*fade)
+ if(n%3===0)line(X,y+.085,Z,x+d*.59*sin(a+.13),y+.114,z+d*.59*cos(a+.13),r*.064,c,.76*charge*fade)
+ }
+ puff(x,y+.12,z,r*1.18,r*.34,c,charge*.46*fade)
+ if(t<0){
+ for(let n=0;n<8;n++){
+ let f=(time*1.5+n*.381)%1,a=j+n*2.4+time*2,d=r*(1-f*.92)
+ puff(x+d*sin(a),y+r*(.1+f*.47),z+d*cos(a),r*.065,r*.138,c,charge*(1-f*.65))}
+ if(mode===2&&!storm){let Y=y+.18-t*5*r;line(x,Y,z,x,Y+2*r,z,r*.36,c,.9);puff(x,Y,z,r*.46,r*.54,c,.98,2,j)}
+ if(storm&&t>-.24)bolt(x,y,z,r*2,c,r*.48,j)
+ return}
+ if(mode===1)trail(x,y+r*.72,z,dx,dz,r*.54,c,j)
+ if(storm&&t<.29)bolt(x,y,z,5*r,c,r,j)
+ let f=progress,alpha=fade*(1-.69*f)
+ puff(x,y+.44*r,z,r*1.7,r*1.42,c,.7*alpha)
+ for(let n=0;n<(high?17:10);n++){
+ let a=n*2.4+j,h=.55+.45*sin(j*12+n*41),d=r*(.1+.7*h),X=x+sin(a)*d,Z=z+cos(a)*d
+ let lift=r*(.12+f*(3+h*2)-3.25*f*f)
+ if(n%3===0)puff(X,y+r*(.15+f*.8),Z,r*.68,r*.47,fire?0x5b4940:water?0xbbf7ff:0x837b93,.59*fade,1,n+j)
+ if(ice){
+ let H=r*(.46+h*1.63)*Math.min(1,f*5+.14)
+ line(X,y,Z,X+.19*r*sin(a),y+H,Z+.19*r*cos(a),r*.19,c,fade)
+ line(X,y+.1,Z,X+.16*r*sin(a),y+.94*H,Z+.16*r*cos(a),r*.046,0xd8ffff,fade)
+ }else if(water||blood){
+ let D=d*(.54+f),k=water?.056:.085
+ line(x+sin(a)*D,y+lift,z+cos(a)*D,x+sin(a)*(D-.1*r),y+lift-.28*r,z+cos(a)*(D-.1*r),r*k,c,fade)
+ puff(X,y+.11*r,Z,r*.4,r*.22,c,alpha,1,n)
+ }else if(fire){
+ let H=r*(.2+1.78*((n*.37+time*2)%1))
+ puff(X+.22*r*sin(time*8+n),y+H,Z,r*(.32+h*.25),r*(.61+h*.54),c,alpha,2,n+j)
+ }else{
+ let b=a+f*3.7,D=d*(1-f*.68)
+ line(x+D*sin(b),y+lift,z+D*cos(b),x+D*sin(b+.57),y+lift+.18*r,z+D*cos(b+.57),r*.08,c,fade)
+ puff(X,y+lift*.53,Z,r*.4,r*.58,c,.47*alpha,1,n+j)}
+ let D=d*(.36+f*1.24),Y=y+r*(.07+f*(3.8+h)-3.5*f*f)
+ line(x+D*sin(a),Y,z+D*cos(a),x+(D-.08*r)*sin(a),Y-.12*r,z+(D-.08*r)*cos(a),r*.023,fire?0xffca59:c,fade)
+ }}
+ function finish(){geo.setDrawRange(0,count*6);mesh.visible=count>0
+ if(count){buf.clearUpdateRanges();buf.addUpdateRange(0,count*4*stride);buf.needsUpdate=true}}
+ return {start,finish,mesh,field,trail,orb,bolt,puff,line}
+}
+function battle88(){
+ const v=veil88??=painter88()
+ v.start(below?vault:S,C,clock)
+ for(let m of casting59){
+ let q=m.spell59,i=index74(m)
+ if(!q||i<0||q.w!==below)continue
+ q.core.visible=false
+ let p=q.core.position
+ v.orb(p.x,p.y,p.z,Math.min(1,q.t*3,(q.end-q.t)*3),tint74[i],i)
+ for(let [j,h] of q.parts.entries()){
+ h.shard.visible=h.pulse.visible=h.ring.visible=false
+ let p=h.o.position
+ if(h.o.visible)v.field(p.x,p.y,p.z,h.r,q.t-h.at,h.life,i,j,h.mode,h.dx/9,h.dz/9)
+ }}
+ for(let s of below?wardenShots54:shots31){
+ if(!s.power53)continue
+ let i=below?12:index74(s.source)
+ if(i<0)continue
+ let p=s.o.position,d=Math.hypot(s.dx,s.dz)||1
+ s.o.visible=false;v.trail(p.x,p.y,p.z,s.dx/d,s.dz/d,.46,tint74[i],i)}
+ if(below){
+ for(let m of marks57)if(m.o.visible){
+ for(let child of m.o.children)child.visible=false
+ let p=m.o.position;v.field(p.x,0,p.z,m.r,-m.time,.31,12,1)}
+ }else{
+ for(let m of roster87()){
+ let q=m.move50,r=m.ring53,i=index74(m)
+ if(!q||!r?.visible||![6,8].includes(q.k))continue
+ let p=r.position;r.visible=false
+ let t=q.t-(q.k===8?1.15:.7)
+ v.field(p.x,p.y,p.z,r.scale.x,t,.45,i,2)}
+ for(let h of hazards39)if(h.visual50&&h.m){
+ h.o.visible=false;v.field(h.u,height39(h.u,h.v),h.v,3.2,.18-h.t,.2,index74(h.m))}
+ let a=region84(P.x)
+ if(a?.cast&&a.m.hp){
+ let p=a.aim,b=a.m.o.position,i=a.i,t=a.cast-.9
+ a.fires.forEach(f=>f.visible=false)
+ if(a.fx)a.fx.visible=i===8
+ let y=a.pool?2.08:0
+ if(![1,3,4].includes(i))v.field(p.x,y,p.z,i===0?3.6:i===9?3.4:2.48,t,.53,i+13)
+ if(i===5)for(let j=0;j<18;j++){
+ let f=(clock*1.3+j/18)%1
+ v.puff(p.x+(b.x-p.x)*f+sin(j*2.4),.45+3*f+sin(f*pi),p.z+(b.z-p.z)*f+cos(j*2.4),.18,.27,0xe00c25,.95,2,j)}
+ if(i===6&&t>-.56)v.bolt(p.x,0,p.z,13,0x84c8ff,1.32,4)
+ if(i===0&&t>=0)for(let j=0;j<6;j++)v.puff(p.x+2.1*sin(j),1.4,p.z+2.1*cos(j),1,2.3,0xff5516,.86,2,j)
+ }}
+ v.finish()
+}
+function studySpell88(v,t,wind,end,frames){
+ let i=v.i,{magic,special,k}=v.q,c=tint74[i],p=study88??=painter88()
+ p.start(show35,lens35,t)
+ if(!frames&&t<end){
+ if(magic!=null){
+ let scale=.25,x=0,z=-.69,angle=pi,u=0,w=-1,k=magic
+ p.orb(.33,1.8,-.46,.33*Math.min(t*4,1,(end-t)*4),c,i)
+ function mark(a,b,r,delay=0,mode=0,dx=0,dz=0){
+ let elapsed=t-wind-delay,life=mode===1?.82:.31,f=clamp(elapsed/life,0,1)
+ p.field((a+dx*f)*scale,.04,z+(b-z+dz*f)*scale,r*scale,elapsed,life,i,delay*12,mode,dx/9,dz/9)}
+ function local(a,b,r,d=0,mode=0){mark(x+w*a+u*b,z-u*a+w*b,r,d,mode)}
+ if(v.q.n==='Twin eruptions'){local(-1,0,2);local(1,0,2,.54)}else
+switch(k){
+case 0:for(let j=-3;j<=3;j++)local(0,j*1.55,1.28,(j+3)*.084);break
+case 1:for(let j=0;j<5;j++)local(j?3.15*sin(j*2.4):0,j?3.15*cos(j*2.4):0,1.97,j*.18,2);break
+case 2:for(let j=0;j<6;j++)local(2.95*sin(pi*j/3),2.95*cos(pi*j/3),1.36);local(0,0,2.45,.56);break
+case 3:for(let j=-3;j<=3;j++)mark(x+w*j*1.5-u*4,z-u*j*1.5-w*4,1.04,0,1,u*8,w*8);break
+case 4:for(let j=-3;j<=3;j++){local(j*1.45,0,1.1,(j+3)*.095);local(0,j*1.45,1.1,.72+(3-j)*.095)}break
+case 5:for(let j=0;j<3;j++)local(0,0,1.82,j*.53,3);break
+case 6:for(let j=-2;j<=2;j++){let a=angle+j*.37;mark(x-4*u,z-4*w,.84,0,1,10*sin(a),10*cos(a))}break
+case 7:for(let j=0;j<9;j++)local(3.5*sin(j*2*pi/9),3.5*cos(j*2*pi/9),1.49,.45,2);local(0,0,1.48);break
+case 8:for(let s of [-1,1])for(let j=-2;j<=2;j++)mark(x+w*s*5+u*j*1.65,z-u*s*5+w*j*1.65,1.02,0,1,-w*s*6,u*s*6);break
+case 9:for(let j=-3;j<=3;j++){local(j*1.4,j*1.4,1.26,0,2);if(j)local(j*1.4,-j*1.4,1.26,0,2)}local(0,0,2.15,.64);break
+}
+ }else if(k===5||k===7){
+ let f=clamp((t-wind)*2,0,1)
+ if(t<wind)p.orb(.34,1.5,-.58,.32*t/wind,c,i)
+ else for(let j of k===5?[0]:[-2,-1,0,1,2])p.trail(.34+j*f*.52,1.5-f*.53,-.58-f*1.57,j*.24,-1,.18*(1-f*.67),c,j)
+ }else if(special!=null||k>=6){
+ let r=special===0?1.08:.66
+ p.field(0,.03,-.8,r,t-wind,.55,i,1)
+ if(special===6&&t>.45)p.bolt(0,0,-.8,3.2,c,.56,1)
+ if(special===9)v.model.position.y=-1.4*sin(pi*t/end)
+ if(special===8){let f=clamp(t/wind,0,1);p.puff(.34,1.5*(1-f)+sin(f*pi),-.5-f,.38,.38,0x7b7269,.99,1,5)}
+ }}
+ p.finish()
 }
