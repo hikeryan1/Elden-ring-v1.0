@@ -2341,7 +2341,10 @@ function select87(i,j=0){
  model.visible=true;model.position.setScalar(0);model.rotation.set(0,0,0)
  for(let piece of relics52[i]?.pieces||[]){let o=pick(piece);if(o)o.visible=true}
  let rig=group(0,0,0,show35);rig.add(model)
- if(m.physical89)anim89(model,i,null,0)
+ if(m.physical89){
+ if(b){let base=pick(b.root);base.position.y=0;base.rotation.y=0
+ if(i!==9)for(let leg of b.legs)pick(leg).rotation.set(0,0,0)}
+ anim89(model,i,null,0)}
  if(i===13||i===22){if(v.i!==i)v.yaw=-.99}
  else if(v.i===13||v.i===22)v.yaw=-.45
  model.updateMatrixWorld(true)
@@ -3211,19 +3214,22 @@ function poseArms89(root,i,q,t){
  let a=bones89(root),body=a.torso89
  if(!body)return
  let kind=q?.kind||'',w=q?.w||1,prep=ease(t/(w*.8)),f=ease((t-w+.22)/.32),hold=prep*(1-ease((t-w-.12)/.44))
- let sweep=kind==='double'?sin((t-w)*pi/.31)*hold:(2*f-1)*hold
+ // Center each arc on contact and keep the return stroke continuous.
+ let arc=ease((t-w+.21)/.42)
+ let sweep=kind==='double'?sin(clamp((t-w)/.31,-.5,1.5)*pi)*hold:(2*arc-1)*hold
+ let staff=[1,5,15,19,20].includes(i)
  let cast=kind==='cast',over=['hammer','crush','quake','pounce','dive','cleave'].includes(kind),stab=q?.k===3
  let side=kind==='retreat'?-1:1
- body.rotation.set((over?.35*f-.1:stab?.16:cast?-.12:.03)*hold,(over?.16:stab?.33:.52)*sweep*side,kind==='cleave'?-.19*sweep:0,'YXZ')
+ body.rotation.set((over?.35*f-.1:stab?.16:cast?-.12:.03)*hold,(over?.12:stab?.18:staff?.28:.34)*sweep*side,kind==='cleave'?-.19*sweep:0,'YXZ')
  for(let s of [-1,1]){
  let left=s<0,hand=a['hand89'+s],shoulder=V(.377*s,1.37,0),v=hand.position
- v.set(.475*s,1.03,-.36)
+ v.set(.48*s,1.06,-.435)
  let pitch=.19,yaw=0
  if(left){
  v.z-=hold*(kind==='bash'?.37:.12);v.y+=hold*(cast?.52:.19)
  v.x-=hold*.092
  }else if(over||cast){
- v.y+=hold*(cast?.81:1-.99*f);v.z-=.21*hold;v.x+=.1*hold
+ v.y+=hold*(cast?.71:.84-.86*f);v.z-=hold*(cast?.06:.09+.14*f);v.x+=.115*hold
  pitch+=hold*(cast?.87:1.02-2.28*f)
  yaw=kind==='cleave'?.75*sweep:0
  }else if(stab){
@@ -3231,13 +3237,20 @@ function poseArms89(root,i,q,t){
  v.x+=.11*hold;pitch-=.37*hold
  }else{
  let lift=kind==='upper'?f:kind==='sweep'?.02:kind==='staff'?.72:.46
- v.y+=hold*(lift*.66-.03);v.x+=hold*.22*(1-f);v.z-=.29*hold
+ v.y+=hold*(lift*.56-.03)
+ v.x+=.09*hold-.17*side*sweep
+ v.z-=hold*(.23-.12*Math.abs(sweep))
  pitch+=hold*(kind==='upper'?1.46*f-.96:kind==='lash'?.45-.97*f:kind==='sweep'?-.55:-.24)
- yaw=side*sweep*(kind==='rake'?.86:1.21)
+ yaw=side*sweep*(kind==='rake'?.86:staff?.91:1.06)
+ if(staff)pitch+=hold*(.12-.16*arc)
  }
  v.sub(shoulder).clampLength(.26,.74).add(shoulder)
  v.x=s*Math.max(.39,Math.abs(v.x))
- let elbow=joint(shoulder,v,V(s*.92,-.57,.14),.38);elbow.x=s*Math.max(.412,Math.abs(elbow.x))
+ // Keep elbows outside the breastplate and behind the wrist.
+ let elbow=joint(shoulder,v,V(s*.72,-.95,.06),.38)
+ elbow.x=s*Math.max(.43,Math.abs(elbow.x))
+ elbow.z=clamp(elbow.z,v.z+.085,-.045)
+ if(!left)yaw=clamp(yaw,-1.08,1.08)
  span(a['upper89'+s],shoulder,elbow);span(a['fore89'+s],elbow,v);a['elbow89'+s].position.copy(elbow)
  hand.rotation.set(pitch,yaw,0,'YXZ')
  }}
