@@ -2341,6 +2341,7 @@ function select87(i,j=0){
  model.visible=true;model.position.setScalar(0);model.rotation.set(0,0,0)
  for(let piece of relics52[i]?.pieces||[]){let o=pick(piece);if(o)o.visible=true}
  let rig=group(0,0,0,show35);rig.add(model)
+ if(i===12)guardPose93(model,0,0)
  if(m.physical89){
  if(b){let base=pick(b.root);base.position.y=0;base.rotation.y=0
  if(i!==9)for(let leg of b.legs)pick(leg).rotation.set(0,0,0)}
@@ -2417,17 +2418,7 @@ haft.rotation.set(-.19-.71*reach-.69*chop+.34*lift,0,-.67+.33*lift+.31*chop+.29*
  model.rotation.y=k===9?4*pi*p:0
  model.position.z=k===3?-1.2*u:0;model.position.y=k===4||q.special===0?u:0
  }
- if(v.i===12){
- for(let {s,parts:[,,,sleeve,cuff]} of armorW){
- let shoulder=V(s*.355,.364,0).applyQuaternion(body.quaternion).add(V(0,1.03,0))
- let hand=(s>0?arm:left).position
- if(s<0)hand.set(-.55,1.1,-.48)
- hand.z=Math.min(hand.z,shoulder.z-.19,-.33)
- hand.sub(shoulder).clampLength(.32,.665).add(shoulder)
- let elbow=joint(shoulder,hand,V(.79*s,-.88,.78),.34)
- span(copy83(foe.root,model,sleeve),shoulder,elbow)
- span(copy83(foe.root,model,cuff),elbow,hand)
- }}
+ if(v.i===12)guardArms93(model,body,arm,left)
  if(v.i!==12&&v.i!==4){
  model.rotation.y=q.kind==='spin'?pi*2*ease((t-wind+.31)/.91):0
  model.position.y=k===4&&v.i!==13&&v.i!==22?1.17*sin(pi*clamp(t/wind,0,1)):0
@@ -3515,11 +3506,7 @@ function previewWalk90(v){
  if(i!==12)walk90(m,o,i,f,1,side,t)
  else{
  let pick=n=>copy83(foe.root,o,n)
- v.body.rotation.y=.14*sin(f)
- for(let {s,parts:[thigh,shin,foot]} of armorW){
- let hip=V(s*.155,.87,0),ankle=V(s*.22+.09*cos(f),.12+.155*Math.max(0,s*cos(f)),s*(.075+.22*sin(f)))
- let knee=joint(hip,ankle,V(s*.2,0,-1),.415)
- span(pick(thigh),hip,knee);span(pick(shin),knee,ankle);pick(foot).position.copy(ankle)}
+ guardPose93(o,f,1)
  }
  show35.rotation.y=v.yaw
  lens35.aspect=innerWidth/innerHeight;lens35.updateProjectionMatrix()
@@ -3650,4 +3637,33 @@ function install91(){
  @media(any-pointer:coarse) and (max-height:480px){#skills30 #jumpBtn{bottom:calc(5% + 103px)}}
  @media(any-pointer:coarse) and (max-width:540px){#skills30 #jumpBtn{right:3%;bottom:calc(5% + clamp(144px,22.8vh,204px) + 116px)}}`
  document.head?.appendChild(style)
+}
+
+
+function guardArms93(model,body,arm,left){
+ for(let {s,parts:[,,,sleeve,cuff]} of armorW){
+ let shoulder=V(s*.355,.364,0).applyQuaternion(body.quaternion).add(V(0,1.03,0))
+ let hand=(s>0?arm:left).position
+ if(s<0)hand.set(-.55,1.1,-.48)
+ hand.z=Math.min(hand.z,shoulder.z-.19,-.33)
+ hand.sub(shoulder).clampLength(.32,.665).add(shoulder)
+ let elbow=joint(shoulder,hand,V(.79*s,-.88,.78),.34)
+ span(copy83(foe.root,model,sleeve),shoulder,elbow)
+ span(copy83(foe.root,model,cuff),elbow,hand)
+ }
+}
+function guardPose93(o,f,mix){
+ let pick=n=>copy83(foe.root,o,n),body=pick(pivotW),arm=pick(foe.arm),left=pick(foe.shield)
+ let [tw,lean,dip,yaw,tilt,guard,reach,height]=readyW
+ let swing=sin(f)*mix
+ pick(foe.body).position.y=0
+ body.rotation.set(-lean*.43,-tw*.44+.09*swing,-.065*tw,'YXZ')
+ arm.rotation.set(tilt+.055*swing,yaw,0,'YXZ')
+ arm.position.set(.345-.18*yaw,height+.036*swing,-reach-.06+.045*swing)
+ left.rotation.set(0,.89-guard+.12*tw,0)
+ guardArms93(o,body,arm,left)
+ for(let {s,parts:[thigh,shin,foot]} of armorW){
+ let hip=V(s*.155,.87,0),ankle=V(s*.22+.09*cos(f)*mix,.12+.155*mix*Math.max(0,s*cos(f)),s*(.075+.22*swing))
+ let knee=joint(hip,ankle,V(s*.2,0,-1),.415)
+ span(pick(thigh),hip,knee);span(pick(shin),knee,ankle);pick(foot).position.copy(ankle)}
 }
